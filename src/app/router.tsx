@@ -2,6 +2,7 @@ import { signal } from '@preact/signals';
 import type { App } from './boot';
 import { DevData } from './screens/DevData';
 import { Home } from './screens/Home';
+import { Words } from './screens/Words';
 import { TtsSpike } from './spike/TtsSpike';
 
 /**
@@ -22,6 +23,8 @@ export function Router({ app }: { app: App }) {
   switch (route.value) {
     case '/spike/tts': // скрытая страница спайка озвучки (C-28, C-77)
       return <TtsSpike speech={app.platform.speech} />;
+    case '/words':
+      return <Words app={app} />;
     case '/dev/data': // скрытая страница тестовых данных для проверки бэкапа
       return <DevData app={app} />;
     default:

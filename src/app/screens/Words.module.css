@@ -1,0 +1,57 @@
+.tabs,
+.pos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tabs {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.tabs button,
+.pos button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: #fff;
+  color: var(--text);
+}
+
+.tabs button.picked,
+.pos button.picked {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row .pos {
+  margin-top: 0.4rem;
+}
+
+.unknown {
+  color: var(--warn);
+  font-size: 0.85rem;
+}
+
+.suggested {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.confirmed {
+  color: var(--ok);
+  font-size: 0.85rem;
+}

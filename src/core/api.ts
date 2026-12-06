@@ -17,6 +17,8 @@ export type {
   SessionRecord as Session,
 } from './storage/records';
 export type { DueQuery } from './knowledge/knowledge';
+export type { LexiconQuery } from './lexicon/lexicon';
+export type { ItemRecord as LexiconEntry } from './storage/records';
 
 /** Версия контракта ядра для модулей. */
 export type CoreApiVersion = 1;
