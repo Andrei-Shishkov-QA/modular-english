@@ -1,0 +1,97 @@
+import type { DbDefinition, Migration } from '@ports/storage';
+import {
+  attemptSchema,
+  itemSchema,
+  knowledgeSchema,
+  sessionSchema,
+  settingSchema,
+} from './records';
+
+/**
+ * Схема базы (ADR-0003). Версия схемы = номер версии IndexedDB.
+ * Правила: старую миграцию после выпуска не редактируют, только добавляют новую;
+ * у каждой миграции есть тест (migrations.test.ts).
+ */
+
+export const DB_NAME = 'modular-english';
+
+export const STORES = {
+  items: 'items',
+  knowledge: 'knowledge',
+  attempts: 'attempts',
+  sessions: 'sessions',
+  settings: 'settings',
+} as const;
+
+export const IDX = {
+  itemsByEnKey: 'by_user_enKey',
+  itemsByUpdated: 'by_user_updated',
+  itemsByRuKey: 'by_ruKey',
+  knowledgeByDue: 'by_user_due',
+  knowledgeByStatus: 'by_user_status',
+  attemptsByAnswered: 'by_user_answered',
+  attemptsByItem: 'by_user_item',
+  attemptsByPrompt: 'by_user_prompt',
+  attemptsBySession: 'by_session',
+  sessionsByStarted: 'by_user_started',
+} as const;
+
+const v1: Migration = {
+  version: 1,
+  description: 'Начальная схема: 5 хранилищ (контент — файлы приложения, C-74)',
+  structure(s) {
+    s.createStore({
+      name: STORES.items,
+      keyPath: 'id',
+      indexes: [
+        { name: IDX.itemsByEnKey, keyPath: ['userId', 'enKey'], unique: true },
+        { name: IDX.itemsByUpdated, keyPath: ['userId', 'updatedAt'] },
+        { name: IDX.itemsByRuKey, keyPath: 'ruKeys', multiEntry: true },
+      ],
+    });
+    s.createStore({
+      name: STORES.knowledge,
+      keyPath: ['userId', 'itemRef'],
+      indexes: [
+        { name: IDX.knowledgeByDue, keyPath: ['userId', 'fsrs.due'] },
+        { name: IDX.knowledgeByStatus, keyPath: ['userId', 'status'] },
+      ],
+    });
+    s.createStore({
+      name: STORES.attempts,
+      keyPath: 'id',
+      indexes: [
+        { name: IDX.attemptsByAnswered, keyPath: ['userId', 'answeredAt'] },
+        { name: IDX.attemptsByItem, keyPath: ['userId', 'itemRef'] },
+        { name: IDX.attemptsByPrompt, keyPath: ['userId', 'promptKey'] },
+        { name: IDX.attemptsBySession, keyPath: 'sessionId' },
+      ],
+    });
+    s.createStore({
+      name: STORES.sessions,
+      keyPath: 'id',
+      indexes: [{ name: IDX.sessionsByStarted, keyPath: ['userId', 'startedAt'] }],
+    });
+    s.createStore({ name: STORES.settings, keyPath: 'id', indexes: [] });
+  },
+};
+
+/** Все миграции по порядку. Новая версия схемы = новая запись в конце. */
+export const MIGRATIONS: readonly Migration[] = [v1];
+
+export const SCHEMA_VERSION = MIGRATIONS.length;
+
+export const DB_DEFINITION: DbDefinition = {
+  name: DB_NAME,
+  version: SCHEMA_VERSION,
+  migrations: MIGRATIONS,
+};
+
+/** Проверка записей текущей версии — для восстановления бэкапа. */
+export const RECORD_SCHEMAS = {
+  [STORES.items]: itemSchema,
+  [STORES.knowledge]: knowledgeSchema,
+  [STORES.attempts]: attemptSchema,
+  [STORES.sessions]: sessionSchema,
+  [STORES.settings]: settingSchema,
+} as const;
