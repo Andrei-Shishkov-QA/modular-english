@@ -1,17 +1,35 @@
+import type { Clock } from '@ports/clock';
+import type { Files } from '@ports/files';
+import type { Random } from '@ports/random';
 import type { Speech } from '@ports/speech';
+import type { Storage } from '@ports/storage';
+import { createWebClock } from '@services/web/clock';
+import { createWebFiles } from '@services/web/files';
+import { createWebRandom } from '@services/web/random';
 import { createWebSpeech } from '@services/web/speech';
+import { createWebStorage } from '@services/web/storage';
 
 /**
  * Точка выбора реализаций сервисов (ADR-0005). Сейчас — браузер (web),
  * потом здесь же появится ветка для нативной оболочки (Capacitor).
- * На шаге 2 подключена только озвучка; остальные сервисы — шаг 3.
+ * Вход (Auth) создаётся после запуска ядра — ему нужны настройки устройства (boot.ts).
  */
 export interface Platform {
+  storage: Storage;
+  clock: Clock;
+  random: Random;
+  files: Files;
   /** Необязательный сервис: может отсутствовать (правило 6). */
   speech: Speech | undefined;
 }
 
 export function createPlatform(): Platform {
   const speech = createWebSpeech();
-  return { speech: speech.isAvailable() ? speech : undefined };
+  return {
+    storage: createWebStorage(),
+    clock: createWebClock(),
+    random: createWebRandom(),
+    files: createWebFiles(),
+    speech: speech.isAvailable() ? speech : undefined,
+  };
 }
