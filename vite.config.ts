@@ -60,6 +60,11 @@ export default defineConfig({
         globPatterns: ['**/*.{html,js,css,png,svg,webmanifest,json}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // Новая версия включается сразу после скачивания, а не ждёт, пока закроют
+        // все окна приложения (на iPhone их почти никогда не закрывают). Страница
+        // после этого перезагружается сама (registerType: 'autoUpdate').
+        skipWaiting: true,
+        clientsClaim: true,
       },
     }),
   ],
