@@ -33,6 +33,11 @@ export function Home({ app }: { app: App }) {
       <p data-testid="data-counts">
         {c ? `Попыток: ${c.attempts} · сессий: ${c.sessions} · слов: ${c.items}` : 'Считаю…'}
       </p>
+      <p>
+        <a href="#/words" data-testid="words-link">
+          Мои слова{c ? ` (${c.items})` : ''} — импорт из Duocards
+        </a>
+      </p>
       <p class={persisted ? styles['ok'] : styles['warn']} data-testid="persistence">
         {persisted
           ? 'Браузер обещал не стирать данные. Бэкап всё равно полезен.'

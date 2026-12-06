@@ -13,6 +13,7 @@ import {
 import type { CoreDeps } from './context';
 import { createJournal } from './journal/journal';
 import { createKnowledge } from './knowledge/knowledge';
+import { createLexicon } from './lexicon/lexicon';
 import { DB_DEFINITION, IDX, STORES } from './storage/schema';
 import { createSessions } from './sessions/sessions';
 import { deviceSettings, userSettings } from './settings/settings';
@@ -43,6 +44,7 @@ function userCore(deps: CoreDeps, userId: string) {
     sessions,
     journal: createJournal(deps, userId, sessions),
     knowledge: createKnowledge(deps, userId),
+    lexicon: createLexicon(deps, userId),
     /** Сколько записей у пользователя — для экрана и проверки бэкапа. */
     async counts(): Promise<Counts> {
       const n = async (store: string, index: string | null) =>

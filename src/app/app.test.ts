@@ -3,6 +3,7 @@ import { createFakeServices } from '@services/fake';
 import { applyBackup, downloadBackup, pickBackup } from './backup-flow';
 import { boot } from './boot';
 import { addTestAttempts } from './dev-data';
+import { describeReport, importFromFile } from './words-flow';
 import type { Platform } from './platform';
 
 function platform(): Platform & ReturnType<typeof createFakeServices> {
@@ -65,5 +66,25 @@ describe('бэкап на экране', () => {
     await downloadBackup(app);
     p.files.toPick.push({ name: 'b.json', text: p.files.saved[0]?.text ?? '' });
     expect(await pickBackup(app)).toMatchObject({ kind: 'ready', currentHasData: true });
+  });
+});
+
+describe('импорт слов на экране', () => {
+  it('выбран CSV — отчёт; не Duocards — ошибка; ничего не выбрано — ничего', async () => {
+    const p = platform();
+    const app = await boot(p, '0.0.4');
+    expect(await importFromFile(app)).toEqual({ kind: 'none' });
+    p.files.toPick.push({ name: 'x.csv', text: 'a;b\n' });
+    expect(await importFromFile(app)).toMatchObject({ kind: 'error', message: /Duocards/ });
+    p.files.toPick.push({
+      name: 'd.csv',
+      text: 'front,back\nissue,проблема\ndefect,проблема\n,x\n',
+    });
+    const r = await importFromFile(app);
+    if (r.kind !== 'done') throw new Error(r.kind);
+    expect(describeReport(r.report)).toBe(
+      'Записей в файле: 3. Добавлено 2, дополнено новыми значениями 0, уже было 0, связано синонимов 1, не прочитано 1.',
+    );
+    expect(app.dataVersion.value).toBe(1);
   });
 });
