@@ -1,5 +1,6 @@
 import { signal } from '@preact/signals';
-import type { Platform } from './platform';
+import type { App } from './boot';
+import { DevData } from './screens/DevData';
 import { Home } from './screens/Home';
 import { TtsSpike } from './spike/TtsSpike';
 
@@ -17,11 +18,13 @@ window.addEventListener('hashchange', () => {
   route.value = routeFromHash(window.location.hash);
 });
 
-export function Router({ platform }: { platform: Platform }) {
+export function Router({ app }: { app: App }) {
   switch (route.value) {
     case '/spike/tts': // скрытая страница спайка озвучки (C-28, C-77)
-      return <TtsSpike speech={platform.speech} />;
+      return <TtsSpike speech={app.platform.speech} />;
+    case '/dev/data': // скрытая страница тестовых данных для проверки бэкапа
+      return <DevData app={app} />;
     default:
-      return <Home version={__APP_VERSION__} />;
+      return <Home app={app} />;
   }
 }

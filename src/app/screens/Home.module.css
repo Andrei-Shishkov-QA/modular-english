@@ -8,3 +8,51 @@
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+.h2 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.ok {
+  color: var(--ok);
+  font-size: 0.9rem;
+}
+
+.warn {
+  color: var(--warn);
+  font-size: 0.9rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.buttons button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.6rem;
+  background: #fff;
+  color: var(--accent);
+}
+
+.buttons button:disabled {
+  opacity: 0.5;
+}
+
+.danger {
+  border-color: var(--warn) !important;
+  color: var(--warn) !important;
+}
+
+.card {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: #fff;
+}

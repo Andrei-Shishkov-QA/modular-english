@@ -24,6 +24,8 @@
 
 ### Интерфейсы (сокращённо)
 
+> Полные интерфейсы — в `src/services/ports/`; уточнения шага 3 (Storage.open с миграциями, `isPersisted`, `destroy`, результат `Files.saveText`, `Auth.adoptProfile`) — ADR-0010.
+
 ```ts
 interface Storage {
   get<T>(store: StoreName, key: Key): Promise<T | undefined>;

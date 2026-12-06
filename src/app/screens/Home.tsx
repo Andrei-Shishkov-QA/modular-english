@@ -1,14 +1,44 @@
+import { useSignal } from '@preact/signals';
+import { useEffect } from 'preact/hooks';
+import type { Counts } from '@core/backup/backup';
 import { Page } from '@ui/Page';
+import type { App } from '../boot';
+import { BackupPanel } from './BackupPanel';
 import styles from './Home.module.css';
 
-export function Home({ version }: { version: string }) {
+export function Home({ app }: { app: App }) {
+  const counts = useSignal<Counts | null>(null);
+  const userId = app.user.value.id;
+  const version = app.dataVersion.value;
+
+  useEffect(() => {
+    void app.core
+      .forUser(userId)
+      .counts()
+      .then((c) => (counts.value = c));
+  }, [userId, version]);
+
+  const c = counts.value;
+  const persisted = app.core.persistence.persisted;
+
   return (
     <Page title="Модульный английский">
       <p class={styles['version']} data-testid="app-version">
-        Версия {version}
+        Версия {app.core.appVersion}
       </p>
       <p>Тренажёр английских конструкций до автоматизма.</p>
-      <p class={styles['note']}>Это скелет приложения. Первые занятия появятся в версии 0.1.0.</p>
+      <p class={styles['note']}>Первые занятия появятся в версии 0.1.0.</p>
+
+      <h2 class={styles['h2']}>Мои данные</h2>
+      <p data-testid="data-counts">
+        {c ? `Попыток: ${c.attempts} · сессий: ${c.sessions} · слов: ${c.items}` : 'Считаю…'}
+      </p>
+      <p class={persisted ? styles['ok'] : styles['warn']} data-testid="persistence">
+        {persisted
+          ? 'Браузер обещал не стирать данные. Бэкап всё равно полезен.'
+          : 'Браузер может стереть данные, если сайт долго не открывать. Скачивайте бэкап.'}
+      </p>
+      <BackupPanel app={app} />
     </Page>
   );
 }
