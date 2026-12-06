@@ -51,3 +51,10 @@ test('скрытая страница спайка озвучки открыва
   }
   await expect(page.getByText('Спайк TTS — отчёт')).toBeVisible();
 });
+
+test('сервис-воркер включает новую версию сразу, не ждёт закрытия окон', async ({ request }) => {
+  // Регрессия v0.0.2: новая версия скачивалась, но ждала, пока закроют все окна приложения.
+  const sw = await (await request.get('sw.js')).text();
+  expect(sw).toContain('self.skipWaiting()');
+  expect(sw).toContain('clientsClaim()');
+});
