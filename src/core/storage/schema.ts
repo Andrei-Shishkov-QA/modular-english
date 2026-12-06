@@ -76,8 +76,26 @@ const v1: Migration = {
   },
 };
 
+/**
+ * v2 (C-82, ADR-0013): угаданная часть речи действует сразу — слова, импортированные в v0.0.4
+ * без подтверждения, получают слоты по своей части речи. Таблица записана здесь, а не взята
+ * из lexicon/pos.ts: выпущенная миграция не должна меняться вместе с кодом.
+ */
+const V2_SLOTS: Record<string, string[]> = { noun: ['noun_phrase'], verb: ['verb_phrase'] };
+const v2: Migration = {
+  version: 2,
+  description: 'Словарь: слоты по угаданной части речи без подтверждения',
+  data: {
+    [STORES.items]: (r) => {
+      const item = r as { pos: string | null; slotTags: string[] };
+      if (item.slotTags.length > 0 || !item.pos) return item;
+      return { ...item, slotTags: V2_SLOTS[item.pos] ?? [] };
+    },
+  },
+};
+
 /** Все миграции по порядку. Новая версия схемы = новая запись в конце. */
-export const MIGRATIONS: readonly Migration[] = [v1];
+export const MIGRATIONS: readonly Migration[] = [v1, v2];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
 

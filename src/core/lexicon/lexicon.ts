@@ -8,7 +8,7 @@ import { slotTagsFor, type Pos } from './pos';
 
 /**
  * Словарь пользователя (ADR-0003, ADR-0011): импорт Duocards без дублей,
- * подтверждение части речи, поиск слов для слотов (для модулей, ADR-0004).
+ * исправление части речи, поиск слов для слотов (для модулей, ADR-0004).
  */
 
 export interface LexiconQuery {
@@ -76,20 +76,15 @@ export function createLexicon(deps: CoreDeps, userId: string) {
       });
     },
 
-    /** Выбрать часть речи одного слова (подтверждение пользователем, C-57). */
+    /** Выбрать часть речи вручную (C-57, C-82). */
     setPos: (id: string, pos: Pos) => update([id], (i) => confirm(i, pos)),
 
-    /** Подтвердить все уверенные предложения разом; спорные («unknown») не трогает. */
-    async confirmSuggested(): Promise<number> {
-      const ids = (await all()).filter((i) => i.posStatus === 'suggested').map((i) => i.id);
-      return update(ids, (i) => confirm(i, (i.pos ?? 'other') as Pos));
-    },
-
-    /** Слова для слота: только подтверждённые и выученные (ADR-0004: ctx.core.lexicon.find). */
+    /**
+     * Слова для слота (ADR-0004: ctx.core.lexicon.find): выученные, с подходящей частью речи —
+     * угаданной или выбранной (C-82).
+     */
     async find(q: LexiconQuery): Promise<ItemRecord[]> {
-      const found = (await all()).filter(
-        (i) => i.learned && i.posStatus === 'confirmed' && i.slotTags.includes(q.slotTag),
-      );
+      const found = (await all()).filter((i) => i.learned && i.slotTags.includes(q.slotTag));
       return q.limit === undefined ? found : found.slice(0, q.limit);
     },
   };

@@ -11,9 +11,9 @@ export const POS_LABELS: [Pos, string][] = [
 ];
 
 const STATUS: Record<ItemRecord['posStatus'], string> = {
-  unknown: 'проверьте',
-  suggested: 'предложено',
-  confirmed: 'подтверждено',
+  unknown: 'угадано, спорное',
+  suggested: 'угадано',
+  confirmed: 'выбрано вами',
 };
 
 /** Строка словаря: слово, перевод и выбор части речи одним нажатием. */

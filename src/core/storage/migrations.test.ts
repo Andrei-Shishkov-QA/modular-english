@@ -84,11 +84,53 @@ describe.each(storages)('миграция v1 (начальная схема): %s
   });
 });
 
+describe.each(storages)('миграция v2 (слоты по угаданной части речи): %s', (_name, make) => {
+  it('слова из v0.0.4 без подтверждения получают слоты; подтверждённые не трогаются; бэкап — так же', async () => {
+    const s = make();
+    const name = `mig-v2-${n++}`;
+    const item = (id: string, pos: string | null, posStatus: string, slotTags: string[]) => ({
+      id,
+      userId: U,
+      enKey: id,
+      updatedAt: 1,
+      ruKeys: [],
+      pos,
+      posStatus,
+      slotTags,
+    });
+    await s.open({ name, version: 1, migrations: MIGRATIONS.slice(0, 1) });
+    await s.transaction([STORES.items], 'readwrite', async (tx) => {
+      await tx.put(STORES.items, item('noun', 'noun', 'suggested', []));
+      await tx.put(STORES.items, item('verb', 'verb', 'unknown', []));
+      await tx.put(STORES.items, item('adj', 'adj', 'suggested', []));
+      await tx.put(STORES.items, item('none', null, 'unknown', []));
+      await tx.put(STORES.items, item('mine', 'noun', 'confirmed', ['noun_phrase']));
+    });
+    const old = await s.exportAll(U);
+    await s.open({ name, version: 2, migrations: MIGRATIONS.slice(0, 2) });
+    const tags = async () =>
+      Object.fromEntries(
+        (await s.query<{ id: string; slotTags: string[] }>(STORES.items, null)).map((i) => [
+          i.id,
+          i.slotTags,
+        ]),
+      );
+    expect(await tags()).toEqual({
+      adj: [],
+      mine: ['noun_phrase'],
+      none: [],
+      noun: ['noun_phrase'],
+      verb: ['verb_phrase'],
+    });
+    expect(migrateSnapshot(old, 1, 2, MIGRATIONS)).toEqual(await s.exportAll(U));
+  });
+});
+
 /**
  * Механизм миграций на учебной миграции v2: те же data-функции применяются
  * к базе и к старому бэкапу и дают одинаковый результат.
  */
-const v2: Migration = {
+const vX2: Migration = {
   version: 2,
   description: 'учебная: sessions.mode → sessions.length, удалить пустые словари',
   structure(s) {
@@ -102,7 +144,7 @@ const v2: Migration = {
     items: (r) => ((r as { en: string }).en === '' ? null : r),
   },
 };
-const v3: Migration = {
+const vX3: Migration = {
   version: 3,
   description: 'учебная: удалить хранилище extra',
   structure: (s) => s.deleteStore('extra'),
@@ -112,7 +154,7 @@ describe.each(storages)('механизм миграций: %s', (_name, make) =
   it('база версии 1 открывается версией 3; бэкап версии 1 мигрирует так же', async () => {
     const s = make();
     const name = `mig-chain-${n++}`;
-    await s.open({ name, version: 1, migrations: MIGRATIONS });
+    await s.open({ name, version: 1, migrations: MIGRATIONS.slice(0, 1) });
     await s.transaction([STORES.sessions, STORES.items], 'readwrite', async (tx) => {
       await tx.put(STORES.sessions, { id: 's1', userId: U, startedAt: 1, mode: 'short' });
       await tx.put(STORES.items, {
@@ -134,9 +176,9 @@ describe.each(storages)('механизм миграций: %s', (_name, make) =
     });
     const oldBackup = await s.exportAll(U);
 
-    await s.open({ name, version: 3, migrations: [...MIGRATIONS, v2, v3] });
+    await s.open({ name, version: 3, migrations: [MIGRATIONS[0] as Migration, vX2, vX3] });
     const fromDb = await s.exportAll(U);
-    const fromFile = migrateSnapshot(oldBackup, 1, 3, [...MIGRATIONS, v2, v3]);
+    const fromFile = migrateSnapshot(oldBackup, 1, 3, [MIGRATIONS[0] as Migration, vX2, vX3]);
 
     expect(fromDb[STORES.sessions]).toEqual([{ id: 's1', userId: U, startedAt: 1, length: 5 }]);
     expect(fromDb[STORES.items]).toHaveLength(1);
@@ -153,7 +195,7 @@ describe('migrateSnapshot', () => {
   it('та же версия — без изменений; хранилища создаются пустыми', () => {
     const snap = { sessions: [{ id: 's' }] };
     expect(migrateSnapshot(snap, 1, 1, MIGRATIONS)).toEqual(snap);
-    expect(migrateSnapshot({}, 1, 2, [...MIGRATIONS, v2])).toEqual({
+    expect(migrateSnapshot({}, 1, 2, [MIGRATIONS[0] as Migration, vX2])).toEqual({
       extra: [],
       sessions: [],
       items: [],

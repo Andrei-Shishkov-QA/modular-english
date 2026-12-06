@@ -73,6 +73,8 @@ describe('часть речи', () => {
     ['alarmingly', 'тревожно', 'adv'],
     ['therefore', 'поэтому', 'adv'],
     ['get in', 'сесть', 'verb'],
+    ['go', 'идти', 'verb'],
+    ['almost', 'почти', 'adv'],
     ['culprit', 'виновник', 'noun'],
     ['side effect', 'побочное действие', 'noun'],
     ['according to', 'согласно', 'other'],

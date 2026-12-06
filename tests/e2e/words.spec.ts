@@ -22,20 +22,17 @@ test('импорт Duocards: отчёт, без дублей, подтвержд
   await importSample(page);
   await expect(report).toContainText('Добавлено 0, дополнено новыми значениями 0, уже было 20');
 
-  // Спорное слово: выбрать часть речи вручную.
-  await page.getByRole('tab', { name: /Проверить/ }).click();
+  // Подтверждать ничего не нужно (C-82); исправить спорное слово — одним нажатием.
+  await page.getByRole('tab', { name: /Спорные/ }).click();
   const struggle = page.getByTestId('word-row').filter({ hasText: 'struggle' });
+  await expect(struggle.getByText('угадано, спорное')).toBeVisible();
   await struggle.getByRole('button', { name: 'глаг.' }).click();
   await page.getByRole('tab', { name: /Все/ }).click();
   await expect(
-    page.getByTestId('word-row').filter({ hasText: 'struggle' }).getByText('подтверждено'),
+    page.getByTestId('word-row').filter({ hasText: 'struggle' }).getByText('выбрано вами'),
   ).toBeVisible();
-
-  // Остальные предложенные — одной кнопкой.
-  await page.getByRole('button', { name: /Подтвердить все предложенные/ }).click();
-  await expect(page.getByRole('tab', { name: /Предложено \(0\)/ })).toBeVisible();
   await expect(
-    page.getByTestId('word-row').filter({ hasText: 'requirement' }).getByText('подтверждено'),
+    page.getByTestId('word-row').filter({ hasText: 'requirement' }).getByText('угадано'),
   ).toBeVisible();
 
   await page.getByRole('link', { name: '← На главный экран' }).click();

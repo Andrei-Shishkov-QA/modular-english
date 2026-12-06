@@ -126,26 +126,25 @@ describe('импорт Duocards', () => {
   });
 });
 
-describe('часть речи и слоты', () => {
-  it('подтвердить все предложенные: спорные остаются; в слоты — только подтверждённые', async () => {
+describe('часть речи и слоты (C-82)', () => {
+  it('угаданная часть речи действует сразу: слова идут в слоты без подтверждения', async () => {
     const { lex } = await setup();
     await lex.importDuocards(SAMPLE);
-    expect(await lex.find({ slotTag: 'noun_phrase' })).toEqual([]);
-    const n = await lex.confirmSuggested();
-    expect(n).toBeGreaterThan(5);
     const w = await byEn(lex);
     expect(w.get('requirement')).toMatchObject({
-      posStatus: 'confirmed',
+      posStatus: 'suggested',
       slotTags: ['noun_phrase'],
     });
-    expect(w.get('struggle')?.posStatus).toBe('unknown');
+    expect(w.get('struggle')).toMatchObject({ posStatus: 'unknown', slotTags: ['noun_phrase'] });
+    expect(w.get('reproduce')?.slotTags).toEqual(['verb_phrase']);
+    expect(w.get('meticulous')?.slotTags).toEqual([]);
     const nouns = (await lex.find({ slotTag: 'noun_phrase' })).map((i) => i.enKey);
-    expect(nouns).toContain('requirement');
-    expect(nouns).not.toContain('struggle');
+    expect(nouns).toEqual(expect.arrayContaining(['requirement', 'struggle', 'deadline']));
+    expect(nouns).not.toContain('can you repeat the question, please');
     expect(await lex.find({ slotTag: 'noun_phrase', limit: 1 })).toHaveLength(1);
   });
 
-  it('выбор вручную: struggle — глагол; чужой или неизвестный id не трогается', async () => {
+  it('исправить вручную: struggle — глагол; чужой или неизвестный id не трогается', async () => {
     const { core, lex } = await setup();
     await lex.importDuocards(SAMPLE);
     const id = (await byEn(lex)).get('struggle')?.id as string;
@@ -157,5 +156,8 @@ describe('часть речи и слоты', () => {
       posStatus: 'confirmed',
       slotTags: ['verb_phrase'],
     });
+    expect((await lex.find({ slotTag: 'noun_phrase' })).map((i) => i.enKey)).not.toContain(
+      'struggle',
+    );
   });
 });
