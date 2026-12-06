@@ -53,7 +53,7 @@ C-19 задаёт 6 хранилищ с общими ID: элементы, зн�
 | userId, itemRef | | составной ключ |
 | itemSource | `'lexicon' \| 'content'` | откуда элемент |
 | status | `'new' \| 'learning' \| 'review' \| 'suspended'` | |
-| fsrs | `{ due, stability, difficulty, elapsedDays, scheduledDays, reps, lapses, state, lastReviewAt }` | карточка ts-fsrs, даты в мс |
+| fsrs | `{ due, stability, difficulty, elapsedDays, scheduledDays, reps, lapses, state, lastReviewAt }` | карточка ts-fsrs, даты в мс. **Уточнено ADR-0010:** в ts-fsrs 6 вместо `elapsedDays` — `learningSteps` |
 | lastAttemptId | string \| null | последняя учтённая попытка |
 | createdAt, updatedAt, deviceId | | общие |
 
@@ -152,5 +152,5 @@ JSON, имя `modular-english-backup-ГГГГ-ММ-ДД.json`:
 - Есть место для пользователей и синхронизации без переделки (ADR-0008): `userId`, UUIDv7, `updatedAt`/`deletedAt`, журнал только на добавление, знание пересчитываемо.
 - Статистика (время до ответа, новые фразы, этап C-69) считается из `attempts` и `sessions` — ничего не хранится отдельно.
 - Миграции — самый ответственный код ядра: самые плотные тесты (ADR-0007).
-- Открытый вопрос на шаг 3: точное правило «результат + время → оценка FSRS» (например, ✗ → 1, ✓ медленнее 3 сек → 2, ✓ за ≤3 сек → 3, очень быстро → 4).
+- ~~Открытый вопрос на шаг 3: правило «результат + время → оценка FSRS».~~ Решено в ADR-0010: ✗ → 1, ✓ >3 с → 2, ✓ 1,5–3 с → 3, ✓ ≤1,5 с → 4.
 - Открытый вопрос на потом: если одному слову понадобятся разные расписания для разных навыков («Пулемёт» и конструкции), добавится ось навыка в ключ знания — это миграция, а не переделка.
