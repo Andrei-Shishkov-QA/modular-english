@@ -110,23 +110,63 @@ async function upgrade(db: Db, t: UpgradeTx, migrations: readonly Migration[]): 
 export function createWebStorage(deps: Deps = {}): Storage {
   const manager = 'storageManager' in deps ? deps.storageManager : globalThis.navigator?.storage;
   let db: Db | undefined;
-  let dbName: string | undefined;
+  let def: DbDefinition | undefined;
 
-  const need = (): Db => {
-    if (!db) throw new Error('Хранилище не открыто: сначала open()');
+  async function openWith(d: DbDefinition): Promise<Db> {
+    let failure: unknown;
+    const opened = await openDB(d.name, d.version, {
+      upgrade(udb, oldVersion, newVersion, t) {
+        const pending = d.migrations.filter(
+          (m) => m.version > oldVersion && m.version <= (newVersion ?? d.version),
+        );
+        t.done.catch(() => {}); // при отмене отдаём ошибку миграции, а не AbortError
+        upgrade(udb, t as unknown as UpgradeTx, pending).catch((e: unknown) => {
+          failure = e;
+          t.abort();
+        });
+      },
+      blocking() {
+        // Другая вкладка обновляет или удаляет базу — уступаем; при следующем запросе откроем снова.
+        opened.close();
+        if (db === opened) db = undefined;
+      },
+      terminated() {
+        // Браузер сам закрыл соединение (Safari делает это, когда приложение уходит в фон).
+        if (db === opened) db = undefined;
+      },
+    }).catch((e: unknown) => {
+      throw failure ?? e;
+    });
+    return opened;
+  }
+
+  /** Живое соединение: если браузер его закрыл — открыть заново. */
+  async function connect(): Promise<Db> {
+    if (db) return db;
+    if (!def) throw new Error('Хранилище не открыто: сначала open()');
+    db = await openWith(def);
     return db;
-  };
+  }
 
-  async function transaction<R>(
-    stores: string[],
-    mode: IDBTransactionMode,
-    fn: (tx: Tx) => Promise<R>,
-  ): Promise<R> {
-    const t = need().transaction(stores, mode) as unknown as AnyTx;
+  /** Начать транзакцию; если соединение «закрывается» — переподключиться и повторить один раз. */
+  async function begin(stores: string[] | 'all', mode: IDBTransactionMode): Promise<AnyTx> {
+    for (let attempt = 0; ; attempt++) {
+      const d = await connect();
+      const names = stores === 'all' ? Array.from(d.objectStoreNames) : stores;
+      try {
+        return d.transaction(names, mode) as unknown as AnyTx;
+      } catch (e) {
+        if (attempt > 0 || (e as DOMException).name !== 'InvalidStateError') throw e;
+        db = undefined;
+      }
+    }
+  }
+
+  async function run<R>(t: AnyTx, fn: () => Promise<R>): Promise<R> {
     const done = t.done;
     done.catch(() => {}); // при отмене ошибку отдаём из fn, а не отсюда
     try {
-      const result = await fn(makeTx(t));
+      const result = await fn();
       await done;
       return result;
     } catch (e) {
@@ -139,70 +179,51 @@ export function createWebStorage(deps: Deps = {}): Storage {
     }
   }
 
-  const allStores = () => Array.from(need().objectStoreNames);
+  async function transaction<R>(
+    stores: string[] | 'all',
+    mode: IDBTransactionMode,
+    fn: (tx: Tx, t: AnyTx) => Promise<R>,
+  ): Promise<R> {
+    const t = await begin(stores, mode);
+    return run(t, () => fn(makeTx(t), t));
+  }
 
   return {
-    async open(def: DbDefinition) {
-      let failure: unknown;
-      dbName = def.name;
-      db = await openDB(def.name, def.version, {
-        upgrade(udb, oldVersion, newVersion, t) {
-          const pending = def.migrations.filter(
-            (m) => m.version > oldVersion && m.version <= (newVersion ?? def.version),
-          );
-          t.done.catch(() => {}); // при отмене отдаём ошибку миграции, а не AbortError
-          upgrade(udb, t as unknown as UpgradeTx, pending).catch((e: unknown) => {
-            failure = e;
-            t.abort();
-          });
-        },
-        blocking() {
-          db?.close(); // другая вкладка открыла новую версию — уступаем
-        },
-      }).catch((e: unknown) => {
-        throw failure ?? e;
-      });
+    async open(d: DbDefinition) {
+      db?.close();
+      db = undefined;
+      def = d;
+      db = await openWith(d);
     },
     get: (store, key) => transaction([store], 'readonly', (tx) => tx.get(store, key)),
     query: (store, index, range, opts) =>
       transaction([store], 'readonly', (tx) => tx.query(store, index, range, opts)),
-    transaction,
+    transaction: (stores, mode, fn) => transaction(stores, mode, (tx) => fn(tx)),
     exportAll: (userId) =>
-      transaction(allStores(), 'readonly', async (tx) => {
+      transaction('all', 'readonly', async (tx, t) => {
         const out: Snapshot = {};
-        for (const s of allStores()) {
+        for (const s of Array.from(t.objectStoreNames)) {
           const rows = await tx.query<Record<string, unknown>>(s, null);
           out[s] = rows.filter((r) => r['userId'] === userId);
         }
         return out;
       }),
-    async replaceAll(userId, snapshot) {
-      const stores = allStores();
-      const unknown = Object.keys(snapshot).filter((s) => !stores.includes(s));
-      if (unknown.length > 0) throw new Error(`Нет хранилищ: ${unknown.join(', ')}`);
-      const t = need().transaction(stores, 'readwrite') as unknown as AnyTx;
-      const done = t.done;
-      done.catch(() => {});
-      try {
+    replaceAll: (userId, snapshot) =>
+      transaction('all', 'readwrite', async (_tx, t) => {
+        const stores = Array.from(t.objectStoreNames);
+        const unknown = Object.keys(snapshot).filter((s) => !stores.includes(s));
+        if (unknown.length > 0) throw new Error(`Нет хранилищ: ${unknown.join(', ')}`);
         for (const s of stores) {
           let cursor = await t.objectStore(s).openCursor();
           while (cursor) {
-            if ((cursor.value as Record<string, unknown>)['userId'] === userId)
+            if ((cursor.value as Record<string, unknown>)['userId'] === userId) {
               await cursor.delete();
+            }
             cursor = await cursor.continue();
           }
           for (const r of snapshot[s] ?? []) await t.objectStore(s).put(r);
         }
-        await done;
-      } catch (e) {
-        try {
-          t.abort();
-        } catch {
-          // уже завершена
-        }
-        throw e;
-      }
-    },
+      }),
     requestPersistence: async () => (await manager?.persist?.()) ?? false,
     isPersisted: async () => (await manager?.persisted?.()) ?? false,
     async estimate() {
@@ -210,9 +231,11 @@ export function createWebStorage(deps: Deps = {}): Storage {
       return e ? { usedBytes: e.usage ?? 0, quotaBytes: e.quota ?? 0 } : null;
     },
     async destroy() {
+      const name = def?.name;
       db?.close();
       db = undefined;
-      if (dbName) await deleteDB(dbName);
+      def = undefined;
+      if (name) await deleteDB(name);
     },
   };
 }

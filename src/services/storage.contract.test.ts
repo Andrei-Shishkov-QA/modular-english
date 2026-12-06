@@ -215,3 +215,22 @@ describe('web storage: менеджер хранилища браузера', ()
     expect(await createWebStorage({ storageManager: undefined }).estimate()).toBeNull();
   });
 });
+
+describe('web storage: соединение закрылось', () => {
+  it('другая вкладка удалила базу — следующий запрос переподключается, а не падает', async () => {
+    const s = createWebStorage({ storageManager: undefined });
+    const name = `reconnect-${n++}`;
+    await s.open({ name, version: 1, migrations: [v1] });
+    await s.transaction(['notes'], 'readwrite', (tx) => tx.put('notes', note('n1', 'u1', 1)));
+    await new Promise<void>((ok, fail) => {
+      const r = indexedDB.deleteDatabase(name);
+      r.onsuccess = () => ok();
+      r.onerror = () => fail(r.error);
+    });
+    expect(await s.get('notes', 'n1')).toBeUndefined();
+    await s.transaction(['notes'], 'readwrite', (tx) => tx.put('notes', note('n2', 'u1', 2)));
+    expect(await s.exportAll('u1')).toMatchObject({
+      notes: [expect.objectContaining({ id: 'n2' })],
+    });
+  });
+});
