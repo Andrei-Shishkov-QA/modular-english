@@ -1,7 +1,7 @@
 import type { ItemRecord } from '../storage/records';
 import type { DuocardsRow, RowError } from './duocards';
 import { enKey, isSentence, splitSenses } from './normalize';
-import { suggestPos } from './pos';
+import { slotTagsFor, suggestPos } from './pos';
 
 /**
  * План импорта без дублей (C-62) — чистая функция: что добавить, что дополнить,
@@ -47,9 +47,10 @@ function newItem(row: DuocardsRow, key: string, ctx: PlanContext): ItemRecord {
     senses,
     ruKeys: senses.map((s) => s.ruKey),
     pos: guess.pos,
-    // Предложение подтверждать незачем; спорное — «unknown»: выбор за пользователем.
+    // Угаданная часть речи действует сразу (C-82); «unknown» — угадано, но спорно.
+    // Исправить можно в «Мои слова» или кнопкой «Не подходит» в упражнении.
     posStatus: sentence ? 'confirmed' : guess.doubtful ? 'unknown' : 'suggested',
-    slotTags: [],
+    slotTags: slotTagsFor(guess.pos),
     synonymIds: [],
     learned: true, // C-61: всё импортированное считается выученным
     origin: {

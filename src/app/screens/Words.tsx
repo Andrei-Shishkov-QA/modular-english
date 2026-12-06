@@ -9,18 +9,20 @@ import { WordRow } from './WordRow';
 import home from './Home.module.css';
 import styles from './Words.module.css';
 
-type Filter = 'unknown' | 'suggested' | 'all';
+type Filter = 'all' | 'unknown';
 
 const FILTERS: [Filter, string][] = [
-  ['unknown', 'Проверить'],
-  ['suggested', 'Предложено'],
   ['all', 'Все'],
+  ['unknown', 'Спорные'],
 ];
 
-/** Экран «Мои слова» (#/words): импорт из Duocards, отчёт, подтверждение части речи (C-57). */
+/**
+ * Экран «Мои слова» (#/words): импорт из Duocards и отчёт. Часть речи угадывается и
+ * действует сразу; исправлять — по желанию (C-82).
+ */
 export function Words({ app }: { app: App }) {
   const items = useSignal<ItemRecord[] | null>(null);
-  const filter = useSignal<Filter>('unknown');
+  const filter = useSignal<Filter>('all');
   const busy = useSignal(false);
   const outcome = useSignal<ImportOutcome | null>(null);
   const lex = app.core.forUser(app.user.value.id).lexicon;
@@ -44,7 +46,6 @@ export function Words({ app }: { app: App }) {
     act(async () => {
       const r = await importFromFile(app);
       if (r.kind !== 'none') outcome.value = r;
-      if (r.kind === 'done' && r.report.needsReview === 0) filter.value = 'suggested';
     });
 
   const all = items.value ?? [];
@@ -56,18 +57,14 @@ export function Words({ app }: { app: App }) {
   return (
     <Page title="Мои слова">
       <p class={home['note']}>
-        Слова из Duocards попадают в слоты конструкций. Часть речи приложение предлагает само —
-        подтвердите или поправьте одним нажатием.
+        Слова из Duocards подставляются в конструкции. Часть речи приложение угадывает само —
+        проверять ничего не нужно. Если слово попадёт не туда, нажмите «Не подходит» в упражнении
+        или поправьте здесь одним нажатием.
       </p>
       <div class={home['buttons']}>
         <button type="button" disabled={busy.value} onClick={doImport}>
           Импорт из Duocards (CSV)
         </button>
-        {count('suggested') > 0 && (
-          <button type="button" disabled={busy.value} onClick={() => act(lex.confirmSuggested)}>
-            Подтвердить все предложенные ({count('suggested')})
-          </button>
-        )}
       </div>
 
       {o?.kind === 'error' && (

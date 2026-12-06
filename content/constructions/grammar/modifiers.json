@@ -1,0 +1,5 @@
+[
+  { "id": "neg", "marker": "[−]", "hintRu": "не" },
+  { "id": "q", "marker": "[?]", "hintRu": "?" },
+  { "id": "past", "marker": "[YESTERDAY]", "hintRu": "вчера" }
+]

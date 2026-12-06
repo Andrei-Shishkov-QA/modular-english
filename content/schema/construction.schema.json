@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+    },
+    "cefr": {
+      "type": "string",
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "verb_form",
+        "sentence_pattern",
+        "verb_pattern",
+        "collocation",
+        "formula",
+        "linker"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "meaning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variants": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "pattern": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "slot": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$"
+                    },
+                    "form": {
+                      "type": "string",
+                      "enum": [
+                        "base",
+                        "s",
+                        "past",
+                        "pp",
+                        "ing"
+                      ]
+                    },
+                    "finite": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "slot"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "verb": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "finite": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "verb"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "slots": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "subject",
+                    "verb_phrase",
+                    "noun_phrase"
+                  ]
+                },
+                "det": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "the",
+                    "none"
+                  ]
+                },
+                "only": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "modifiers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "neg",
+                "q",
+                "past"
+              ]
+            }
+          },
+          "hint": {
+            "type": "string",
+            "minLength": 1
+          },
+          "listen": {
+            "type": "object",
+            "properties": {
+              "youglish": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "youglish"
+            ],
+            "additionalProperties": false
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ru": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "tatoeba"
+                    },
+                    "enId": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "ruId": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "author": {
+                      "type": "string"
+                    },
+                    "license": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "enId",
+                    "ruId",
+                    "author",
+                    "license"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "en",
+                "ru",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "retired": {
+            "type": "boolean",
+            "const": true
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "pattern",
+          "slots",
+          "modifiers",
+          "hint",
+          "examples"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "cefr",
+    "type",
+    "priority",
+    "title",
+    "meaning",
+    "explanation",
+    "variants"
+  ],
+  "additionalProperties": false
+}

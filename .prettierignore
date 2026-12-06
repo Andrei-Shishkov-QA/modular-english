@@ -8,3 +8,6 @@ docs/backlog/*.csv
 
 # Документы пишутся руками, их не форматируем
 *.md
+
+# Генерируется scripts/gen-content-schema.ts — сверяется в CI
+content/schema

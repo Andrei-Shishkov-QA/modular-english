@@ -128,13 +128,13 @@ describe('бэкап', () => {
   it('старый бэкап мигрирует до текущей версии теми же функциями, что база', async () => {
     const { core } = await withData(1);
     const v1File = JSON.parse((await core.backup.export('u1')).text);
-    const v2: Migration = {
-      version: 2,
+    const next: Migration = {
+      version: SCHEMA_VERSION + 1,
       description: 'учебная: пометить сессии',
       data: { sessions: (r) => ({ ...(r as object), moduleId: 'migrated' }) },
     };
-    const parsed = parseBackup(JSON.stringify(v1File), [...MIGRATIONS, v2], 2);
-    expect(parsed.schemaVersion).toBe(1);
+    const parsed = parseBackup(JSON.stringify(v1File), [...MIGRATIONS, next], SCHEMA_VERSION + 1);
+    expect(parsed.schemaVersion).toBe(SCHEMA_VERSION);
     expect(parsed.snapshot['sessions']?.[0]).toMatchObject({ moduleId: 'migrated' });
   });
 });
