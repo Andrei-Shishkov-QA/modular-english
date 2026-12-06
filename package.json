@@ -1,7 +1,7 @@
 {
   "name": "modular-english",
   "private": true,
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Модульный английский — тренажёр конструкций (PWA)",
   "type": "module",
   "engines": {
@@ -22,7 +22,8 @@
     "test:coverage": "vitest run --coverage",
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run check-lines && npm run check-layers",
-    "ci": "npm run check && npm run validate-content && npm run test:coverage && npm run build && npm run e2e"
+    "ci": "npm run check && npm run validate-content && npm run test:coverage && npm run build && npm run e2e",
+    "gen-content-schema": "node scripts/gen-content-schema.ts"
   },
   "dependencies": {
     "@preact/signals": "^2.11.4",

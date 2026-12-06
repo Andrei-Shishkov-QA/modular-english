@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "base": {
+        "type": "string",
+        "minLength": 1
+      },
+      "past": {
+        "type": "string",
+        "minLength": 1
+      },
+      "pp": {
+        "type": "string",
+        "minLength": 1
+      },
+      "s": {
+        "type": "string"
+      },
+      "ing": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "base",
+      "past",
+      "pp"
+    ],
+    "additionalProperties": false
+  }
+}

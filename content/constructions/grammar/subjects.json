@@ -1,0 +1,8 @@
+[
+  { "id": "i", "en": "I", "ru": "я", "person": 1, "number": "sg" },
+  { "id": "you", "en": "you", "ru": "ты", "person": 2, "number": "sg" },
+  { "id": "he", "en": "he", "ru": "он", "person": 3, "number": "sg" },
+  { "id": "she", "en": "she", "ru": "она", "person": 3, "number": "sg" },
+  { "id": "we", "en": "we", "ru": "мы", "person": 1, "number": "pl" },
+  { "id": "they", "en": "they", "ru": "они", "person": 3, "number": "pl" }
+]

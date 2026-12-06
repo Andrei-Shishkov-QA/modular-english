@@ -1,0 +1,134 @@
+import { z } from 'zod';
+
+/**
+ * Схемы контента модуля конструкций (ADR-0006, уточнения — ADR-0013).
+ * Из них же генерируются JSON Schema в content/schema/ (подсказки в редакторе)
+ * и по ним проверяет файлы scripts/validate-content.
+ * Импорты — с расширением .ts: этот файл читает и скрипт под Node.
+ */
+
+export const SLOT_TYPES = ['subject', 'verb_phrase', 'noun_phrase'] as const;
+export const VERB_FORMS = ['base', 's', 'past', 'pp', 'ing'] as const;
+export const MODIFIERS = ['neg', 'q', 'past'] as const;
+export const CONSTRUCTION_TYPES = [
+  'verb_form',
+  'sentence_pattern',
+  'verb_pattern',
+  'collocation',
+  'formula',
+  'linker',
+] as const;
+
+const id = z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/, 'латиница, цифры, точки и дефисы');
+
+export const partSchema = z.union([
+  z.strictObject({ text: z.string().min(1) }),
+  z.strictObject({
+    slot: z.string().regex(/^[A-Z][A-Z0-9_]*$/, 'имя слота — ЗАГЛАВНЫМИ'),
+    form: z.enum(VERB_FORMS).optional(),
+    finite: z.literal(true).optional(),
+  }),
+  z.strictObject({ verb: z.string().min(1), finite: z.literal(true).optional() }),
+]);
+
+export const slotSchema = z.strictObject({
+  type: z.enum(SLOT_TYPES),
+  /** Артикль для слов пользователя в noun_phrase: a/an, the или без артикля. */
+  det: z.enum(['a', 'the', 'none']).optional(),
+  /** Ограничить подлежащие (id из subjects.json), например только «I». */
+  only: z.array(z.string()).optional(),
+});
+
+export const exampleSchema = z.strictObject({
+  en: z.string().min(1),
+  ru: z.string().min(1),
+  source: z.strictObject({
+    type: z.literal('tatoeba'),
+    enId: z.number().int(),
+    ruId: z.number().int(),
+    author: z.string(),
+    license: z.string(),
+  }),
+});
+
+export const variantSchema = z.strictObject({
+  id,
+  pattern: z.array(partSchema).min(1),
+  slots: z.record(z.string(), slotSchema),
+  modifiers: z.array(z.enum(MODIFIERS)),
+  /** Русская подсказка в начальной форме: «{SUBJ} хотеть {ACT}» (C-44). */
+  hint: z.string().min(1),
+  listen: z.strictObject({ youglish: z.string().min(1) }).optional(),
+  examples: z.array(exampleSchema),
+  retired: z.literal(true).optional(),
+  note: z.string().optional(),
+});
+
+export const constructionSchema = z.strictObject({
+  $schema: z.string().optional(),
+  id,
+  cefr: z.enum(['A1', 'A2', 'B1', 'B2']),
+  type: z.enum(CONSTRUCTION_TYPES),
+  priority: z.number().int().min(1),
+  title: z.string().min(1),
+  meaning: z.string().min(1),
+  explanation: z.string().min(1),
+  variants: z.array(variantSchema).min(1),
+  note: z.string().optional(),
+});
+
+export const collocationSchema = z.strictObject({
+  id,
+  en: z.union([
+    z.strictObject({ verb: z.string().min(1), rest: z.string().optional() }),
+    z.strictObject({ text: z.string().min(1) }),
+  ]),
+  /** По-русски в начальной форме: «проверить логи» (C-44). */
+  ru: z.string().min(1),
+  slotTypes: z.array(z.enum(['verb_phrase', 'noun_phrase'])).min(1),
+  topics: z.array(z.string()).optional(),
+  cefr: z.enum(['A1', 'A2', 'B1', 'B2']).optional(),
+});
+
+export const subjectSchema = z.strictObject({
+  id,
+  en: z.string().min(1),
+  ru: z.string().min(1),
+  person: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  number: z.enum(['sg', 'pl']),
+});
+
+export const modifierSchema = z.strictObject({
+  id: z.enum(MODIFIERS),
+  /** Метка на экране мутации: [−], [?], [YESTERDAY]. */
+  marker: z.string().min(1),
+  /** Пометка в русской подсказке: «не», «вчера»; для вопроса — «?» в конце. */
+  hintRu: z.string().min(1),
+});
+
+export const irregularSchema = z.strictObject({
+  base: z.string().min(1),
+  past: z.string().min(1),
+  pp: z.string().min(1),
+  s: z.string().optional(),
+  ing: z.string().optional(),
+});
+
+export const FILE_SCHEMAS = {
+  construction: constructionSchema,
+  collocations: z.array(collocationSchema),
+  subjects: z.array(subjectSchema),
+  modifiers: z.array(modifierSchema),
+  'irregular-verbs': z.array(irregularSchema),
+} as const;
+
+export type Part = z.infer<typeof partSchema>;
+export type SlotSpec = z.infer<typeof slotSchema>;
+export type Variant = z.infer<typeof variantSchema>;
+export type Construction = z.infer<typeof constructionSchema>;
+export type Collocation = z.infer<typeof collocationSchema>;
+export type Subject = z.infer<typeof subjectSchema>;
+export type ModifierInfo = z.infer<typeof modifierSchema>;
+export type Irregular = z.infer<typeof irregularSchema>;
+export type Modifier = (typeof MODIFIERS)[number];
+export type VerbForm = (typeof VERB_FORMS)[number];
