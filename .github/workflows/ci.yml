@@ -1,0 +1,72 @@
+name: CI
+
+# Проверки на каждый PR и push в main (ADR-0007). Первая ошибка — красный PR.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Типы
+        run: npm run typecheck
+
+      - name: Линт
+        run: npm run lint
+
+      - name: Формат
+        run: npm run format:check
+
+      - name: Лимит 300 строк
+        run: npm run check-lines
+
+      - name: Слои
+        run: npm run check-layers
+
+      - name: Контент
+        run: npm run validate-content
+
+      - name: Юнит-тесты и покрытие
+        run: npm run test:coverage
+
+      - name: Сборка
+        run: npm run build
+
+      - name: Браузеры для e2e
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: E2E (Chromium + WebKit iPhone 14 Pro Max)
+        run: npm run e2e
+
+      - name: Отчёты
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            coverage/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14

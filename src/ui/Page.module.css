@@ -1,0 +1,13 @@
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 1.5rem) 1.25rem
+    calc(env(safe-area-inset-bottom) + 1.5rem);
+}
+
+.title {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--accent);
+}

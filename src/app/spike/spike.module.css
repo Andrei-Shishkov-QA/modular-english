@@ -1,0 +1,58 @@
+.env,
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.voices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voices li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.75rem 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.buttons button {
+  min-height: 44px;
+  padding: 0 1rem;
+}
+
+.report {
+  overflow-x: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
