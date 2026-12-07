@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.present-simple",
+  "cefr": "A1",
+  "type": "verb_form",
+  "priority": 2,
+  "frequency": "core",
+  "title": "Present Simple (и Past Simple)",
+  "meaning": "Что обычно делаю, что делал вчера.",
+  "explanation": "Обычное действие: I check, he checks. Отрицание и вопрос — через do/does, в прошедшем — через did: Did you check?",
+  "variants": [
+    {
+      "id": "cx.present-simple.base",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "slot": "ACT",
+          "finite": true
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} {ACT}",
+      "listen": {
+        "youglish": "I usually"
+      },
+      "examples": [
+        {
+          "en": "I drink coffee.",
+          "ru": "Я пью кофе.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1000136,
+            "ruId": 1436303,
+            "author": "Nihonkage / Klenovaja",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I drink coffee every day.",
+          "ru": "Я пью кофе каждый день.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 8972926,
+            "ruId": 7778028,
+            "author": "CK / Sadlee",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I get up at six.",
+          "ru": "Я встаю в шесть.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 321577,
+            "ruId": 442227,
+            "author": "CK / Hellerick",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "She lives in Tbilisi.",
+          "ru": "Она живёт в Тбилиси.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 12506759,
+            "ruId": 13466872,
+            "author": "sundown / Wezel",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "He works there.",
+          "ru": "Он там работает.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 8478290,
+            "ruId": 8652581,
+            "author": "CH / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "She doesn't drink.",
+          "ru": "Она не пьёт.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1920821,
+            "ruId": 4224453,
+            "author": "Spamster / odexed",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I didn't sleep.",
+          "ru": "Я не спал.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 4401076,
+            "ruId": 2609874,
+            "author": "CK / Olya",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Did you see her?",
+          "ru": "Ты её видел?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 3909905,
+            "ruId": 2019309,
+            "author": "CH / Balamax",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": [
+        "col.drink-coffee",
+        "col.work-from-home",
+        "col.speak-russian",
+        "col.check-the-logs"
+      ]
+    }
+  ]
+}

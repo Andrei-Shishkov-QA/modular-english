@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.like",
+  "cefr": "A1",
+  "type": "verb_pattern",
+  "priority": 7,
+  "frequency": "common",
+  "title": "like + глагол с -ing",
+  "meaning": "Что люблю делать.",
+  "explanation": "like + действие с -ing: I like cooking. Отрицание и вопрос — через do/does/did: Do you like cooking?",
+  "variants": [
+    {
+      "id": "cx.like.ing",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "like",
+          "finite": true
+        },
+        {
+          "slot": "ACT",
+          "form": "ing"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} любить {ACT}",
+      "listen": {
+        "youglish": "I like"
+      },
+      "examples": [
+        {
+          "en": "I like reading.",
+          "ru": "Я люблю читать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1276130,
+            "ruId": 2678564,
+            "author": "CK / Balamax",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I like reading magazines.",
+          "ru": "Я люблю читать журналы.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 6784040,
+            "ruId": 9191600,
+            "author": "CK / Selena777",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I like swimming.",
+          "ru": "Я люблю плавать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 258905,
+            "ruId": 2071694,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I like working.",
+          "ru": "Мне нравится работать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2245946,
+            "ruId": 3165663,
+            "author": "CK / odexed",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I like going for walks.",
+          "ru": "Я люблю ходить гулять.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 7538548,
+            "ruId": 13272019,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "He likes walking in the park.",
+          "ru": "Ему нравится гулять в парке.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 296243,
+            "ruId": 661056,
+            "author": "CK / shanghainese",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Do you like cooking?",
+          "ru": "Ты любишь готовить?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 953202,
+            "ruId": 1872373,
+            "author": "CK / sharptoothed",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I don't like waiting.",
+          "ru": "Я не люблю ждать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2280301,
+            "ruId": 3336660,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": [
+        "col.cook-dinner",
+        "col.walk-in-the-park",
+        "col.watch-a-film",
+        "col.drink-coffee"
+      ]
+    }
+  ],
+  "note": "like + существительное отложено: в сборщике один общий набор существительных на все слоты, и «I like a taxi» звучит странно. Нужна пометка слота по смыслу — отдельный ADR."
+}
