@@ -22,7 +22,7 @@ export interface QueueItem extends LexiconLike {
   kind: 'word' | 'phrase';
   /** Когда запись появилась в приложении: у одного импорта — одинаковое время. */
   createdAt: number;
-  origin: { type: string; publishedAt?: string };
+  origin: { type: string; publishedAt?: string | undefined };
 }
 
 /** Порядок «от простого к сложному» внутри импорта; импорты — по времени. */

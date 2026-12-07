@@ -7,7 +7,7 @@ import { IDX, STORES } from '../storage/schema';
  * Сессии (ADR-0003, ADR-0004): занятие открывает и закрывает ядро.
  * 10 минут (короткий режим — 5), кнопка «ещё 3 минуты» (C-48), зерно случайности (C-72).
  */
-export const PLANNED_MS = { normal: 10 * 60_000, short: 5 * 60_000 } as const;
+export const PLANNED_MS = { normal: 10 * 60_000, short: 5 * 60_000, review: 10 * 60_000 } as const;
 export const EXTEND_MS = 3 * 60_000;
 
 export interface StartOptions {

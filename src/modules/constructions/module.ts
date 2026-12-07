@@ -1,10 +1,12 @@
-import type { ContentSchema, LearningModule, ModuleContext } from '@core/api';
+import type { ContentSchema, LearningModule } from '@core/api';
+import { h, render } from 'preact';
+import { packOf } from './runtime.ts';
+import { Root } from './ui/Root.tsx';
 import { readPack, type ConstructionsPack } from './engine/pack.ts';
 import { validatePack } from './engine/validate.ts';
 
 /**
- * Модуль конструкций (ADR-0004, ADR-0014). Шаг 6, часть 1: контент и состояние;
- * занятие и экраны — части 2 и 3.
+ * Модуль конструкций (ADR-0004, ADR-0014, ADR-0015): пакет контента, занятие и экраны.
  */
 
 /** Схема пакета: та же проверка, что в CI (validate-content); ошибка — модуль неактивен. */
@@ -15,10 +17,6 @@ export const packSchema: ContentSchema<ConstructionsPack> = {
     return { ok: true, data: readPack(files).pack };
   },
 };
-
-/** Пакет текущего модуля из контекста. */
-export const packOf = (ctx: ModuleContext) =>
-  ctx.core.content.get<ConstructionsPack>('constructions');
 
 export const constructionsModule: LearningModule = {
   contentSchema: packSchema,
@@ -31,11 +29,7 @@ export const constructionsModule: LearningModule = {
   },
 
   mount(target, ctx) {
-    const { data } = packOf(ctx);
-    const p = target.ownerDocument.createElement('p');
-    p.dataset['testid'] = 'constructions-placeholder';
-    p.textContent = `Конструкций в пакете: ${data.constructions.length}. Занятие появится в v0.1.0.`;
-    target.replaceChildren(p);
-    return () => target.replaceChildren();
+    render(h(Root, { ctx }), target);
+    return () => render(null, target);
   },
 };

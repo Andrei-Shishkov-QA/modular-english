@@ -94,7 +94,8 @@ export const sessionSchema = z.object({
   endedAt: ms.nullable(),
   plannedMs: z.number().nonnegative(),
   extendedMs: z.number().nonnegative(),
-  mode: z.enum(['normal', 'short']),
+  /** Обычное 10 мин, короткое 5 мин, «только повторение» — без нового (ADR-0014 §5). */
+  mode: z.enum(['normal', 'short', 'review']),
   seed: z.number().int().nonnegative(),
   status: z.enum(['active', 'finished', 'abandoned']),
   appVersion: z.string(),
