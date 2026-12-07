@@ -160,7 +160,11 @@ describe('занятие', () => {
       createdAt: 1,
       origin: { type: 'duocards' },
     };
-    const l = lesson({ history: startedHistory(V.need.id), userWords: [word] });
+    const l = lesson({
+      history: startedHistory(V.need.id),
+      userWords: [word],
+      random: seededRandom(2),
+    });
     let withWord: Planned | null = null;
     for (let i = 0; i < 30 && !withWord; i++) {
       const p = l.next(LESSON.WARMUP_END_MS) as Planned;

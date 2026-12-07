@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { seededRandom } from '@ports/random';
-import { createGenerator, type Pools, type Task } from './generate.ts';
+import { createGenerator, iQuestionOk, type Pools, type Task } from './generate.ts';
 import { checkAnswer, normalizeAnswer } from './normalize.ts';
 import { GRAMMAR, np, SUBJECTS, V, vp } from './test-kit.ts';
 
@@ -51,6 +51,26 @@ function session(seed: number, count: number, seenBefore?: (k: string) => boolea
 }
 
 describe('генератор заданий', () => {
+  it('вопрос от «I» — только где звучит естественно: Can I…? да, Am I ready? нет', () => {
+    expect(iQuestionOk(V.can)).toBe(true);
+    expect(iQuestionOk(V.need)).toBe(true);
+    expect(iQuestionOk(V.beReady)).toBe(false);
+    expect(iQuestionOk(V.wantTo)).toBe(false);
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 0xffffffff }), (seed) => {
+        for (const t of session(seed, 20)) {
+          if (
+            t.modifiers.includes('q') &&
+            !['cx.can.base', 'cx.need-noun.base'].includes(t.variantId)
+          ) {
+            expect(t.en.startsWith('Am I') || / I /.test(t.en)).toBe(false);
+          }
+        }
+      }),
+      { numRuns: 200 },
+    );
+  });
+
   it('C-41: за занятие ни одна фраза не повторяется — на тысяче зёрен', () => {
     fc.assert(
       fc.property(fc.integer({ min: 0, max: 0xffffffff }), (seed) => {

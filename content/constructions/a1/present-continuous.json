@@ -33,7 +33,7 @@
         }
       },
       "modifiers": ["neg", "q"],
-      "hint": "{SUBJ} сейчас {ACT}",
+      "hint": "{SUBJ} {ACT:impf} (сейчас)",
       "listen": {
         "youglish": "I'm working on"
       },

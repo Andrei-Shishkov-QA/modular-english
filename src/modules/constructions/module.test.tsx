@@ -204,7 +204,7 @@ describe('режим «не могу говорить»', () => {
 });
 
 describe('экран «Конструкции»', () => {
-  it('метки частоты, этап, замок по порядку, «На A2 говорят иначе», YouGlish только онлайн', async () => {
+  it('метки частоты, этап, замок по порядку, «На A2 говорят иначе»; YouGlish нет', async () => {
     await mount();
     const items = await screen.findAllByTestId('construction');
     expect(items.map((i) => [i.dataset['stage'], i.dataset['locked']])).toEqual([
@@ -215,15 +215,18 @@ describe('экран «Конструкции»', () => {
     expect(items[1]?.textContent).toContain('Часто');
     expect(items[1]?.textContent).toContain('Откроется, когда «want to» дойдёт до этапа 2');
     expect(items[1]?.textContent).toContain('На A2 говорят иначе: want to — вежливее');
-    const link = screen.getByTestId('youglish') as HTMLAnchorElement;
-    expect(link.href).toBe('https://youglish.com/pronounce/I%20need%20a/english');
+    expect(screen.queryByText(/YouGlish|носителей/)).toBeNull();
   });
 
-  it('без сети кнопки YouGlish нет', async () => {
-    svc.network.set(false);
+  it('авторы примеров — только на странице «Источники примеров»', async () => {
     await mount();
     await screen.findAllByTestId('construction');
-    expect(screen.queryByTestId('youglish')).toBeNull();
+    expect(screen.queryByText(/CC BY/)).toBeNull();
+    fireEvent.click(screen.getByTestId('sources-link'));
+    const page = await screen.findByTestId('sources');
+    expect(page.textContent).toContain('CC BY 2.0 FR');
+    fireEvent.click(screen.getByText('← Назад'));
+    await screen.findAllByTestId('construction');
   });
 
   it('«Я это знаю»: 5 верных быстрых ответов → закрытая конструкция сразу на этапе 3', async () => {

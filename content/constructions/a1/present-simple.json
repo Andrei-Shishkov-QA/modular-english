@@ -29,7 +29,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ} {ACT}",
+      "hint": "{SUBJ} {ACT:impf}",
       "listen": {
         "youglish": "I usually"
       },

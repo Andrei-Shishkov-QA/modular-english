@@ -126,3 +126,17 @@ a.btn {
 table {
   margin-bottom: 1rem;
 }
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sources {
+  padding-left: 1rem;
+  overflow-wrap: anywhere;
+}

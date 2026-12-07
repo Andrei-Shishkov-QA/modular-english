@@ -89,7 +89,7 @@ describe('порядок изучения и чтение пакета', () => {
       { path: 'a1/bad.json', data: { id: 'x' } },
       {
         path: 'grammar/subjects.json',
-        data: [{ id: 'i', en: 'I', ru: 'я', person: 1, number: 'sg' }],
+        data: [{ id: 'i', en: 'I', ru: 'я', ruForm: 'm', ruDat: 'мне', person: 1, number: 'sg' }],
       },
     ]);
     expect(pack.constructions.map((c) => c.id)).toEqual(['cx.thank-you', 'cx.be-adj']);

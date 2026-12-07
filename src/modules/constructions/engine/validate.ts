@@ -29,7 +29,20 @@ function checkVariant(v: Variant, add: (m: string) => void): void {
     if (!used.includes(s)) add(`${v.id}: слот ${s} описан, но не используется в pattern`);
   }
   for (const m of v.hint.matchAll(/\{([^}]*)\}/g)) {
-    if (!v.slots[m[1] ?? '']) add(`${v.id}: в hint неизвестный слот {${m[1]}}`);
+    const inner = m[1] ?? '';
+    if (inner.includes('|')) {
+      if (inner.split('|').length !== 3) add(`${v.id}: в hint {${inner}} нужно 3 формы: м|ж|мн`);
+      continue;
+    }
+    const [slot = '', kase] = inner.split(':');
+    if (!v.slots[slot]) add(`${v.id}: в hint неизвестный слот {${inner}}`);
+    else if (kase === 'impf') {
+      if (v.slots[slot]?.type !== 'verb_phrase') {
+        add(`${v.id}: в hint {${inner}} — :impf бывает только у глагольного слота`);
+      }
+    } else if (kase !== undefined && (kase !== 'dat' || v.slots[slot]?.type !== 'subject')) {
+      add(`${v.id}: в hint {${inner}} — падеж :dat бывает только у подлежащего`);
+    }
   }
   const finite = v.pattern.filter((p) => 'finite' in p && p.finite);
   if (finite.length > 1) add(`${v.id}: спрягаемый глагол (finite) должен быть один`);
@@ -72,7 +85,15 @@ function smoke(
   subjects: readonly Subject[],
   add: (m: string) => void,
 ) {
-  const subject = subjects[0] ?? { id: 'he', en: 'he', ru: 'он', person: 3, number: 'sg' };
+  const subject: Subject = subjects[0] ?? {
+    id: 'he',
+    en: 'he',
+    ru: 'он',
+    ruForm: 'm',
+    ruDat: 'ему',
+    person: 3,
+    number: 'sg',
+  };
   const fillers: Record<string, Filler> = {};
   for (const [slot, spec] of Object.entries(v.slots)) {
     if (spec.type === 'subject') fillers[slot] = { kind: 'subject', subject };

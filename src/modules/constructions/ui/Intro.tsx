@@ -1,14 +1,15 @@
 import type { Construction, Variant } from '../content-schema.ts';
-import { youglishUrl } from './ConstructionList.tsx';
 import s from './lesson.module.css';
 import type { Say } from './speak.ts';
 
-/** Знакомство (этап 0, ADR-0014): объяснение в 1–2 фразы и 6–8 примеров носителей с озвучкой. */
+/**
+ * Знакомство (этап 0, ADR-0014): объяснение в 1–2 фразы и 6–8 примеров носителей с озвучкой.
+ * Авторы примеров — на странице «Источники примеров» (лицензия CC BY), не под каждым примером.
+ */
 export function Intro(props: {
   construction: Construction;
   variant: Variant;
   say: Say;
-  online: boolean;
   onNext: () => void;
 }) {
   const { construction: c, variant: v } = props;
@@ -33,24 +34,10 @@ export function Intro(props: {
             </button>{' '}
             {e.en}
             <br />
-            <span class={s['meta']}>
-              {e.ru} · Tatoeba, {e.source.author}, {e.source.license}
-            </span>
+            <span class={s['meta']}>{e.ru}</span>
           </li>
         ))}
       </ul>
-      {v.listen && props.online && (
-        <p>
-          <a
-            class={s['btn']}
-            href={youglishUrl(v.listen.youglish)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Послушать у носителей (YouGlish)
-          </a>
-        </p>
-      )}
       <button type="button" class={`${s['primary']} ${s['big']}`} onClick={props.onNext}>
         Попробовать
       </button>

@@ -56,3 +56,43 @@
   user-select: text;
   -webkit-user-select: text;
 }
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.primary {
+  width: 100%;
+  min-height: 3.25rem;
+  margin: 0.5rem 0;
+  border: 0;
+  border-radius: 0.7rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+}
+
+.meter {
+  height: 0.6rem;
+  margin: 0.75rem 0;
+  border-radius: 0.3rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.meter div {
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.1s;
+}
+
+.phrase {
+  min-height: 2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}

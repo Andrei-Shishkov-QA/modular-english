@@ -1,11 +1,13 @@
 import type { Clock } from '@ports/clock';
 import type { Files } from '@ports/files';
+import type { Mic } from '@ports/mic';
 import type { Network } from '@ports/network';
 import type { Random } from '@ports/random';
 import type { Speech } from '@ports/speech';
 import type { Storage } from '@ports/storage';
 import { createWebClock } from '@services/web/clock';
 import { createWebFiles } from '@services/web/files';
+import { createWebMic } from '@services/web/mic';
 import { createWebNetwork } from '@services/web/network';
 import { createWebRandom } from '@services/web/random';
 import { createWebSpeech } from '@services/web/speech';
@@ -24,10 +26,13 @@ export interface Platform {
   network: Network;
   /** Необязательный сервис: может отсутствовать (правило 6). */
   speech: Speech | undefined;
+  /** Необязательный: начало речи по громкости (C-91). */
+  mic: Mic | undefined;
 }
 
 export function createPlatform(): Platform {
   const speech = createWebSpeech();
+  const mic = createWebMic();
   return {
     storage: createWebStorage(),
     clock: createWebClock(),
@@ -35,5 +40,6 @@ export function createPlatform(): Platform {
     files: createWebFiles(),
     network: createWebNetwork(),
     speech: speech.isAvailable() ? speech : undefined,
+    mic: mic.isAvailable() ? mic : undefined,
   };
 }

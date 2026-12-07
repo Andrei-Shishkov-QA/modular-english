@@ -20,6 +20,8 @@ export interface VerbFiller {
   verb: string;
   rest: string;
   ru: string;
+  /** Несовершенный вид, если есть в контенте: «проверять логи». */
+  ruImpf?: string;
   ref: string;
 }
 
@@ -34,7 +36,9 @@ export type Filler = NounFiller | VerbFiller | SubjectFiller;
 export function fromCollocation(c: Collocation): (NounFiller | VerbFiller)[] {
   const ref = `constructions:${c.id}`;
   if ('verb' in c.en) {
-    return [{ kind: 'vp', verb: c.en.verb, rest: c.en.rest ?? '', ru: c.ru, ref }];
+    const vp: VerbFiller = { kind: 'vp', verb: c.en.verb, rest: c.en.rest ?? '', ru: c.ru, ref };
+    if (c.ruImpf) vp.ruImpf = c.ruImpf;
+    return [vp];
   }
   return [{ kind: 'np', text: c.en.text, ru: c.ru, hasDet: true, ref }];
 }

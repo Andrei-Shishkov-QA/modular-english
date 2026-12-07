@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Modifier } from '../content-schema.ts';
 import { assemble, AssembleError, modifierSets } from './assemble.ts';
+import type { VerbFiller } from './fillers.ts';
 import { GRAMMAR, np, subj, V, vp } from './test-kit.ts';
 
 const build = (
@@ -15,14 +16,14 @@ const logs = vp('check', 'the logs', 'проверить логи');
 describe('сборщик: обычный глагол (want to)', () => {
   it.each([
     ['he', [], 'He wants to check the logs.', 'он хотеть проверить логи'],
-    ['i', ['neg'], "I don't want to check the logs.", '[не] я хотеть проверить логи'],
+    ['i', ['neg'], "I don't want to check the logs.", 'я [не] хотеть проверить логи'],
     ['she', ['q'], 'Does she want to check the logs?', 'она хотеть проверить логи?'],
     ['they', ['past'], 'They wanted to check the logs.', '[вчера] они хотеть проверить логи'],
     [
       'he',
       ['past', 'neg'],
       "He didn't want to check the logs.",
-      '[вчера, не] он хотеть проверить логи',
+      '[вчера] он [не] хотеть проверить логи',
     ],
     ['we', ['past', 'q'], 'Did we want to check the logs?', '[вчера] мы хотеть проверить логи?'],
     ['you', ['q'], 'Do you want to check the logs?', 'ты хотеть проверить логи?'],
@@ -137,10 +138,46 @@ describe('сборщик: ошибки контента ловятся', () => {
       ...GRAMMAR,
       modifiers: [],
     });
-    expect(r.hint).toBe('[neg] я хотеть проверить логи');
+    expect(r.hint).toBe('я [neg] хотеть проверить логи');
     expect(assemble({ ...V.thanks, hint: '{X} спасибо' }, {}, [], GRAMMAR).hint).toBe(
       '{X} спасибо',
     );
+  });
+});
+
+describe('русская подсказка: согласование (v0.1.1)', () => {
+  const ready = { ...V.beReady, hint: '{SUBJ} {готов|готова|готовы}' };
+  const need = { ...V.need, hint: '{SUBJ:dat} нужно {OBJ}' };
+  it.each([
+    ['we', ['neg'], 'мы [не] готовы'],
+    ['she', ['past', 'neg'], '[вчера] она [не] готова'],
+    ['he', ['q'], 'он готов?'],
+    ['i', [], 'я готов'],
+  ] as const)('%s %j → %s', (s, mods, hint) => {
+    expect(assemble(ready, { SUBJ: subj(s) }, [...mods], GRAMMAR).hint).toBe(hint);
+  });
+
+  it('дательный падеж: «ей [не] нужно…»; [не] не в начале фразы — в начало', () => {
+    expect(
+      assemble(need, { SUBJ: subj('she'), OBJ: np('report', 'отчёт') }, ['neg'], GRAMMAR).hint,
+    ).toBe('ей [не] нужно отчёт');
+    const late = { ...V.wantTo, hint: 'хотеть {ACT}: {SUBJ}' };
+    expect(assemble(late, { SUBJ: subj('i'), ACT: logs }, ['neg'], GRAMMAR).hint).toBe(
+      '[не] хотеть проверить логи: я',
+    );
+    expect(assemble({ ...V.thanks, hint: '{a|b}' }, {}, [], GRAMMAR).hint).toBe('a');
+  });
+});
+
+describe('русская подсказка: вид глагола (v0.1.1)', () => {
+  const like = { ...V.simple, hint: '{SUBJ} любить {ACT:impf}' };
+  const act: VerbFiller = { ...logs, ruImpf: 'проверять логи' };
+  it('несовершенный вид для привычного, совершенный — в прошедшем; нет пары — как есть', () => {
+    const h = (mods: Modifier[], a = act) =>
+      assemble(like, { SUBJ: subj('he'), ACT: a }, mods, GRAMMAR).hint;
+    expect(h([])).toBe('он любить проверять логи');
+    expect(h(['past'])).toBe('[вчера] он любить проверить логи');
+    expect(h([], logs)).toBe('он любить проверить логи');
   });
 });
 
