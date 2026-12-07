@@ -2,6 +2,7 @@ import { signal } from '@preact/signals';
 import type { App } from './boot';
 import { DevData } from './screens/DevData';
 import { Home } from './screens/Home';
+import { ModuleScreen } from './screens/ModuleScreen';
 import { Words } from './screens/Words';
 import { TtsSpike } from './spike/TtsSpike';
 
@@ -25,6 +26,8 @@ export function Router({ app }: { app: App }) {
       return <TtsSpike speech={app.platform.speech} />;
     case '/words':
       return <Words app={app} />;
+    case '/m/constructions': // скрыто до v0.1.0: модуль готов по частям (шаг 6)
+      return <ModuleScreen app={app} id="constructions" title="Конструкции" />;
     case '/dev/data': // скрытая страница тестовых данных для проверки бэкапа
       return <DevData app={app} />;
     default:

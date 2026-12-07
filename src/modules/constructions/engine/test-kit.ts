@@ -1,4 +1,11 @@
-import type { Irregular, ModifierInfo, Subject, Variant } from '../content-schema.ts';
+import type {
+  Collocation,
+  Construction,
+  Irregular,
+  ModifierInfo,
+  Subject,
+  Variant,
+} from '../content-schema.ts';
 import type { Grammar } from './assemble.ts';
 import type { Filler, NounFiller, VerbFiller } from './fillers.ts';
 import { irregularTable } from './morphology.ts';
@@ -100,3 +107,49 @@ export const np = (text: string, ru = `${text}-ru`, hasDet = false): NounFiller 
   hasDet,
   ref: `np:${text}`,
 });
+
+/** Учебная конструкция для тестов модуля (до контента R-01). */
+export const cx = (
+  id: string,
+  variants: Variant[],
+  over: Partial<Omit<Construction, 'variants'>> = {},
+): Construction => ({
+  id,
+  cefr: 'A1',
+  type: 'verb_pattern',
+  priority: 10,
+  frequency: 'core',
+  title: id,
+  meaning: id,
+  explanation: id,
+  variants,
+  ...over,
+});
+
+/** Учебные словосочетания: 6 глагольных и 6 именных. */
+export const COLLOCATIONS: Collocation[] = [
+  ...[
+    'check the logs',
+    'fix the bug',
+    'write a report',
+    'go home',
+    'call the team',
+    'read the docs',
+  ].map((s): Collocation => {
+    const [verb = '', ...rest] = s.split(' ');
+    return {
+      id: `col.${s.replace(/ /g, '-')}`,
+      en: { verb, rest: rest.join(' ') },
+      ru: `${s}-ru`,
+      slotTypes: ['verb_phrase'],
+    };
+  }),
+  ...['the report', 'a laptop', 'the ticket', 'a break', 'the answer', 'a coffee'].map(
+    (s): Collocation => ({
+      id: `col.${s.replace(/ /g, '-')}`,
+      en: { text: s },
+      ru: `${s}-ru`,
+      slotTypes: ['noun_phrase'],
+    }),
+  ),
+];
