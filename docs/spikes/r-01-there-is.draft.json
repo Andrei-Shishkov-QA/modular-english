@@ -1,0 +1,120 @@
+{
+  "$schema": "../../content/schema/construction.schema.json",
+  "id": "cx.there-is",
+  "cefr": "A1",
+  "type": "sentence_pattern",
+  "priority": 10,
+  "frequency": "core",
+  "title": "there is + существительное",
+  "meaning": "Сказать, что что-то есть или было.",
+  "explanation": "There is (there's) a… — «есть, имеется». В прошедшем — there was. Отрицание — there isn't a…",
+  "variants": [
+    {
+      "id": "cx.there-is.base",
+      "pattern": [
+        {
+          "text": "there"
+        },
+        {
+          "verb": "be",
+          "finite": true
+        },
+        {
+          "slot": "OBJ"
+        }
+      ],
+      "slots": {
+        "OBJ": {
+          "type": "noun_phrase",
+          "det": "a"
+        }
+      },
+      "modifiers": ["neg", "past"],
+      "hint": "есть {OBJ}",
+      "listen": {
+        "youglish": "there's a"
+      },
+      "examples": [
+        {
+          "en": "There's a problem.",
+          "ru": "Есть проблема.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2252638,
+            "ruId": 2698264,
+            "author": "CK / odexed",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "There is a mistake.",
+          "ru": "Тут ошибка.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 10777132,
+            "ruId": 10366052,
+            "author": "PaulP / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "There's a chance.",
+          "ru": "Шанс есть.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13735682,
+            "ruId": 8191608,
+            "author": "sundown / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "There's a bus stop here.",
+          "ru": "Здесь есть автобусная остановка.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 880585,
+            "ruId": 4308411,
+            "author": "CK / soniamiku",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "There was a problem.",
+          "ru": "Была одна проблема.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2548160,
+            "ruId": 5510458,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "There isn't a third option.",
+          "ru": "Третьего варианта не дано.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 9301792,
+            "ruId": 6165550,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Is there a bank nearby?",
+          "ru": "Тут поблизости есть банк?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 4710414,
+            "ruId": 6468495,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": ["col.a-taxi", "col.a-meeting-room", "col.a-test-server", "col.a-break"],
+      "note": "Без вопроса (Is there…?) и без there are: сборщик делает вопрос только при слоте подлежащего и не согласует is/are с числом (ADR-0013). Пример с вопросом — только для показа."
+    }
+  ]
+}

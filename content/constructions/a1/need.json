@@ -1,0 +1,245 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.need",
+  "cefr": "A1",
+  "type": "verb_pattern",
+  "priority": 6,
+  "frequency": "core",
+  "title": "need + существительное / need to + глагол",
+  "meaning": "Что мне нужно или что нужно сделать.",
+  "explanation": "need + предмет: I need a taxi. need to + действие: I need to check the logs. Отрицание и вопрос — через do/does/did.",
+  "variants": [
+    {
+      "id": "cx.need.noun",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "need",
+          "finite": true
+        },
+        {
+          "slot": "OBJ"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "OBJ": {
+          "type": "noun_phrase",
+          "det": "a"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} нужно {OBJ}",
+      "listen": {
+        "youglish": "I need a"
+      },
+      "examples": [
+        {
+          "en": "I need a doctor.",
+          "ru": "Мне нужен врач.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2280312,
+            "ruId": 3514261,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I need a taxi.",
+          "ru": "Мне нужно такси.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5840395,
+            "ruId": 3315338,
+            "author": "CK / Selena777",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We need a break.",
+          "ru": "Нам нужен перерыв.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2648899,
+            "ruId": 5698737,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "She needs a key.",
+          "ru": "Ей нужен ключ.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 10734177,
+            "ruId": 8179266,
+            "author": "ddnktr / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Do you need a dictionary?",
+          "ru": "Тебе нужен словарь?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 12237437,
+            "ruId": 12236546,
+            "author": "Miktsoanit / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I don't need a therapist.",
+          "ru": "Мне не нужен психотерапевт.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13723677,
+            "ruId": 13721829,
+            "author": "ddnktr / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I needed a coat.",
+          "ru": "Мне нужно было пальто.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13214825,
+            "ruId": 5120386,
+            "author": "araneo / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": ["col.a-taxi", "col.a-coffee", "col.a-break", "col.a-new-laptop"]
+    },
+    {
+      "id": "cx.need.to-verb",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "need",
+          "finite": true
+        },
+        {
+          "text": "to"
+        },
+        {
+          "slot": "ACT",
+          "form": "base"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} нужно {ACT}",
+      "listen": {
+        "youglish": "I need to"
+      },
+      "examples": [
+        {
+          "en": "I need to go.",
+          "ru": "Мне надо идти.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2141961,
+            "ruId": 2039476,
+            "author": "Dreamk33 / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I need to work.",
+          "ru": "Мне нужно работать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1786251,
+            "ruId": 2736968,
+            "author": "Amastan / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We need to talk.",
+          "ru": "Нам надо поговорить.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1525260,
+            "ruId": 1889245,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We need to learn.",
+          "ru": "Мы должны учиться.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13583285,
+            "ruId": 6034266,
+            "author": "Native77 / nina99nv",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "He needs to return.",
+          "ru": "Ему нужно вернуться.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 9131689,
+            "ruId": 9359707,
+            "author": "megamanenm / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "You don't need to work.",
+          "ru": "Вам не нужно работать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13155495,
+            "ruId": 13155475,
+            "author": "ddnktr / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Do I need to explain?",
+          "ru": "Нужно объяснять?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5753469,
+            "ruId": 8412452,
+            "author": "CM / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I needed to eat.",
+          "ru": "Мне нужно было поесть.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2387843,
+            "ruId": 5699632,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": ["col.check-the-logs", "col.go-home", "col.fix-the-bug", "col.call-the-team"]
+    }
+  ]
+}

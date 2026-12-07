@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.present-continuous",
+  "cefr": "A1",
+  "type": "verb_form",
+  "priority": 3,
+  "frequency": "core",
+  "title": "Present Continuous",
+  "meaning": "Что делаю прямо сейчас.",
+  "explanation": "be + глагол с -ing: I'm checking the logs. Вопрос — перестановкой: Are you working?",
+  "variants": [
+    {
+      "id": "cx.present-continuous.base",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "be",
+          "finite": true
+        },
+        {
+          "slot": "ACT",
+          "form": "ing"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["neg", "q"],
+      "hint": "{SUBJ} сейчас {ACT}",
+      "listen": {
+        "youglish": "I'm working on"
+      },
+      "examples": [
+        {
+          "en": "Are you working?",
+          "ru": "Вы работаете?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 245411,
+            "ruId": 1404206,
+            "author": "CK / zhekka",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'm not working.",
+          "ru": "Я не работаю.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2248192,
+            "ruId": 531940,
+            "author": "CK / cps",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'm working tonight.",
+          "ru": "Я вечером работаю.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 8773752,
+            "ruId": 8773868,
+            "author": "deniko / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "She's reading a novel.",
+          "ru": "Она читает роман.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5263488,
+            "ruId": 5263494,
+            "author": "dynamo / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "He's studying English.",
+          "ru": "Он учит английский.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 4863379,
+            "ruId": 5629859,
+            "author": "AlanF_US / odexed",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'm learning Finnish.",
+          "ru": "Я учу финский.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 12867870,
+            "ruId": 10377617,
+            "author": "rul / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We're waiting for lunch.",
+          "ru": "Мы ждём обеда.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 9454365,
+            "ruId": 9470922,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Is he sleeping?",
+          "ru": "Он спит?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 299819,
+            "ruId": 541337,
+            "author": "CK / ae5s",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": [
+        "col.check-the-logs",
+        "col.cook-dinner",
+        "col.learn-english",
+        "col.wait-for-the-bus"
+      ],
+      "note": "Без past: Past Continuous (I was checking) — уровень A2."
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.would-like",
+  "cefr": "A1",
+  "type": "formula",
+  "priority": 8,
+  "frequency": "common",
+  "title": "would like (I'd like…, Would you like…?)",
+  "meaning": "Вежливо попросить или предложить.",
+  "explanation": "I'd like = I would like, вежливое «хочу». Would you like…? — вежливое предложение.",
+  "variants": [
+    {
+      "id": "cx.would-like.noun",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "would",
+          "finite": true
+        },
+        {
+          "text": "like"
+        },
+        {
+          "slot": "OBJ"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "OBJ": {
+          "type": "noun_phrase",
+          "det": "a"
+        }
+      },
+      "modifiers": ["q"],
+      "hint": "{SUBJ} хотеть бы {OBJ}",
+      "listen": {
+        "youglish": "I'd like a"
+      },
+      "examples": [
+        {
+          "en": "I'd like a coffee.",
+          "ru": "Я хотел бы чашку кофе.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5166559,
+            "ruId": 6930834,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'd like a cup of tea.",
+          "ru": "Я хотел бы чашку чая.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 64199,
+            "ruId": 6371565,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'd like a room for tonight.",
+          "ru": "Мне нужна комната на эту ночь.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2543707,
+            "ruId": 4853508,
+            "author": "CK / venticello",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'd like some help.",
+          "ru": "Я бы не отказался от помощи.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 12264730,
+            "ruId": 9268272,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Would you like a drink?",
+          "ru": "Чего-нибудь выпьешь?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 435197,
+            "ruId": 11576314,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Would you like some milk?",
+          "ru": "Хотите молока?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13481793,
+            "ruId": 4388583,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Would you like a receipt?",
+          "ru": "Вам чек нужен?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 6439779,
+            "ruId": 13422849,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Would you like a mandarin?",
+          "ru": "Хочешь мандаринчик?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13581892,
+            "ruId": 11008640,
+            "author": "Native77 / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": [
+        "col.a-coffee",
+        "col.a-taxi",
+        "col.a-table-for-two",
+        "col.a-bottle-of-water"
+      ],
+      "note": "Только утверждение и вопрос: I wouldn't like звучит неестественно."
+    },
+    {
+      "id": "cx.would-like.to-verb",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "would",
+          "finite": true
+        },
+        {
+          "text": "like to"
+        },
+        {
+          "slot": "ACT",
+          "form": "base"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["q"],
+      "hint": "{SUBJ} хотеть бы {ACT}",
+      "listen": {
+        "youglish": "would you like to"
+      },
+      "examples": [
+        {
+          "en": "I'd like to rest.",
+          "ru": "Я хотел бы отдохнуть.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13124795,
+            "ruId": 6808155,
+            "author": "frpzzd / nina99nv",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I would like to start.",
+          "ru": "Я хотел бы начать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5028227,
+            "ruId": 5040266,
+            "author": "Airvian / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I would like to ask.",
+          "ru": "Я хотел бы спросить.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1126965,
+            "ruId": 1126976,
+            "author": "benutzer / benutzer",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We'd like to leave.",
+          "ru": "Мы хотели бы уйти.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5401479,
+            "ruId": 5404760,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We'd like to help.",
+          "ru": "Мы хотели бы помочь.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 4499347,
+            "ruId": 4758790,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "She'd like to become a teacher.",
+          "ru": "Она хотела бы стать учительницей.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 10455363,
+            "ruId": 10238159,
+            "author": "sundown / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Would you like to try?",
+          "ru": "Вы бы хотели попробовать?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 3819039,
+            "ruId": 3265820,
+            "author": "CK / odexed",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": [
+        "col.drink-coffee",
+        "col.pay-by-card",
+        "col.watch-a-film",
+        "col.visit-lake-sevan"
+      ],
+      "note": "Только утверждение и вопрос."
+    }
+  ]
+}
