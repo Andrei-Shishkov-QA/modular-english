@@ -4,6 +4,7 @@ import { only, prefixRange, type Migration, type Storage } from '@ports/storage'
 import { createFakeStorage } from '@services/fake/storage';
 import { createWebStorage } from '@services/web/storage';
 import { migrateSnapshot } from './migrate';
+import { sessionSchema } from './records';
 import { DB_DEFINITION, IDX, MIGRATIONS, SCHEMA_VERSION, STORES } from './schema';
 
 // Каждая миграция обязана иметь тест (ADR-0003, ADR-0007).
@@ -123,6 +124,21 @@ describe.each(storages)('миграция v2 (слоты по угаданной
       verb: ['verb_phrase'],
     });
     expect(migrateSnapshot(old, 1, 2, MIGRATIONS)).toEqual(await s.exportAll(U));
+  });
+});
+
+describe.each(storages)('миграция v3 (режим занятия review): %s', (_name, make) => {
+  it('старые сессии не меняются ни в базе, ни в бэкапе; новый режим проходит проверку записи', async () => {
+    const s = make();
+    const name = `mig-v3-${n++}`;
+    const session = { id: 's1', userId: U, startedAt: 1, mode: 'short' };
+    await s.open({ name, version: 2, migrations: MIGRATIONS.slice(0, 2) });
+    await s.transaction([STORES.sessions], 'readwrite', (tx) => tx.put(STORES.sessions, session));
+    const old = await s.exportAll(U);
+    await s.open({ name, version: 3, migrations: MIGRATIONS.slice(0, 3) });
+    expect(await s.query(STORES.sessions, null)).toEqual([session]);
+    expect(migrateSnapshot(old, 2, 3, MIGRATIONS)).toEqual(await s.exportAll(U));
+    expect(sessionSchema.shape.mode.options).toContain('review');
   });
 });
 

@@ -94,8 +94,19 @@ const v2: Migration = {
   },
 };
 
+/**
+ * v3 (ADR-0014 §5, ADR-0015): у занятия появился режим «только повторение» (`mode: 'review'`).
+ * Старые записи остаются верными как есть; версия растёт, чтобы бэкап нового приложения
+ * не открывался в старом (оно не знает этот режим).
+ */
+const v3: Migration = {
+  version: 3,
+  description: 'Сессии: режим «только повторение» (review)',
+  data: { [STORES.sessions]: (r) => r },
+};
+
 /** Все миграции по порядку. Новая версия схемы = новая запись в конце. */
-export const MIGRATIONS: readonly Migration[] = [v1, v2];
+export const MIGRATIONS: readonly Migration[] = [v1, v2, v3];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
 

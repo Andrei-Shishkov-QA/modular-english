@@ -22,6 +22,8 @@ export interface Task extends Assembled {
   lexiconRefs: string[];
   /** Фраза новая для пользователя (C-47). */
   isNew: boolean;
+  /** Чем заполнены слоты — для мутации (та же фраза без модификаторов). */
+  fillers: Record<string, Filler>;
 }
 
 export interface GeneratorOptions {
@@ -72,7 +74,7 @@ export function createGenerator(opts: GeneratorOptions) {
       f.kind === 'subject' ? [] : [f.ref],
     );
     const isNew = !(opts.seenBefore?.(built.promptKey) ?? false);
-    return { ...built, variantId: v.id, modifiers, lexiconRefs, isNew };
+    return { ...built, variantId: v.id, modifiers, lexiconRefs, isNew, fillers };
   }
 
   return {
