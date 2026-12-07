@@ -1,4 +1,5 @@
 import type { Construction, Variant } from '../content-schema.ts';
+import { youglishUrl } from './ConstructionList.tsx';
 import s from './lesson.module.css';
 import type { Say } from './speak.ts';
 
@@ -7,6 +8,7 @@ export function Intro(props: {
   construction: Construction;
   variant: Variant;
   say: Say;
+  online: boolean;
   onNext: () => void;
 }) {
   const { construction: c, variant: v } = props;
@@ -37,6 +39,18 @@ export function Intro(props: {
           </li>
         ))}
       </ul>
+      {v.listen && props.online && (
+        <p>
+          <a
+            class={s['btn']}
+            href={youglishUrl(v.listen.youglish)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Послушать у носителей (YouGlish)
+          </a>
+        </p>
+      )}
       <button type="button" class={`${s['primary']} ${s['big']}`} onClick={props.onNext}>
         Попробовать
       </button>

@@ -34,6 +34,7 @@ export function moduleFor(app: App, id: string): Promise<ModuleState> {
           speech: raw ? voicedSpeech(raw, () => app.core.deviceSettings.get(VOICE_KEY)) : undefined,
           packs: bundledPacks(),
           log,
+          online: () => app.platform.network.online(),
         })
       : Promise.resolve({ status: 'inactive', reasons: [`модуля «${id}» нет`] });
     started.set(key, p);

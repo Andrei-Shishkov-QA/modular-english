@@ -138,4 +138,6 @@ export interface ModuleContext {
     speech?: Speech;
   };
   log: Logger;
+  /** Есть ли сеть сейчас — только чтобы спрятать онлайн-кнопки (YouGlish, C-67). */
+  online(): boolean;
 }

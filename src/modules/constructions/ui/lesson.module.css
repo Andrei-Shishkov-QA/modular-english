@@ -115,3 +115,14 @@
 .btn:disabled {
   opacity: 0.4;
 }
+
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+table {
+  margin-bottom: 1rem;
+}

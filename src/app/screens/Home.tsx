@@ -27,7 +27,11 @@ export function Home({ app }: { app: App }) {
         Версия {app.core.appVersion}
       </p>
       <p>Тренажёр английских конструкций до автоматизма.</p>
-      <p class={styles['note']}>Первые занятия появятся в версии 0.1.0.</p>
+      <p>
+        <a href="#/m/constructions" class={styles['main']} data-testid="constructions-link">
+          Конструкции — занятие 10 минут
+        </a>
+      </p>
 
       <h2 class={styles['h2']}>Мои данные</h2>
       <p data-testid="data-counts">
@@ -42,6 +46,11 @@ export function Home({ app }: { app: App }) {
         {persisted
           ? 'Браузер обещал не стирать данные. Бэкап всё равно полезен.'
           : 'Браузер может стереть данные, если сайт долго не открывать. Скачивайте бэкап.'}
+      </p>
+      <p>
+        <a href="#/settings/voice" data-testid="voice-link">
+          Голос озвучки
+        </a>
       </p>
       <BackupPanel app={app} />
       <p class={styles['note']}>

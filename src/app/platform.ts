@@ -1,10 +1,12 @@
 import type { Clock } from '@ports/clock';
 import type { Files } from '@ports/files';
+import type { Network } from '@ports/network';
 import type { Random } from '@ports/random';
 import type { Speech } from '@ports/speech';
 import type { Storage } from '@ports/storage';
 import { createWebClock } from '@services/web/clock';
 import { createWebFiles } from '@services/web/files';
+import { createWebNetwork } from '@services/web/network';
 import { createWebRandom } from '@services/web/random';
 import { createWebSpeech } from '@services/web/speech';
 import { createWebStorage } from '@services/web/storage';
@@ -19,6 +21,7 @@ export interface Platform {
   clock: Clock;
   random: Random;
   files: Files;
+  network: Network;
   /** Необязательный сервис: может отсутствовать (правило 6). */
   speech: Speech | undefined;
 }
@@ -30,6 +33,7 @@ export function createPlatform(): Platform {
     clock: createWebClock(),
     random: createWebRandom(),
     files: createWebFiles(),
+    network: createWebNetwork(),
     speech: speech.isAvailable() ? speech : undefined,
   };
 }
