@@ -120,6 +120,7 @@ export function LessonView(props: {
           construction={view.planned.construction}
           variant={view.planned.variant}
           say={say}
+          online={ctx.online()}
           onNext={() => setView({ kind: 'task', planned: view.planned })}
         />
       )}

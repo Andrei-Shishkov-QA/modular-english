@@ -1,6 +1,7 @@
 import { createFakeAuth } from './auth';
 import { createFakeClock } from './clock';
 import { createFakeFiles } from './files';
+import { createFakeNetwork } from './network';
 import { createFakeRandom } from './random';
 import { createFakeStorage } from './storage';
 
@@ -11,6 +12,7 @@ export function createFakeServices(opts: { seed?: number; start?: number } = {})
     clock: createFakeClock(opts.start),
     random: createFakeRandom(opts.seed),
     files: createFakeFiles(),
+    network: createFakeNetwork(),
     auth: createFakeAuth(),
   };
 }

@@ -1,6 +1,6 @@
 import type { Attempt } from '@core/api';
 import type { Planned } from '../engine/lesson.ts';
-import { median } from '../engine/stages.ts';
+import { lessonResult, seconds } from '../engine/summary.ts';
 import s from './lesson.module.css';
 
 export interface Done {
@@ -8,26 +8,57 @@ export interface Done {
   attempt: Attempt;
 }
 
-const sec = (ms: number | null) => (ms === null ? '—' : `${(ms / 1000).toFixed(1)} с`);
-
-/** Итог занятия (C-47): сколько заданий, время до ответа, новые фразы. Подробный экран — часть 3. */
+/** Итог занятия (C-47): время до ответа по конструкциям и «собрал N новых фраз». */
 export function Summary(props: {
   done: readonly Done[];
   timeUp: boolean;
   onExtend: () => void;
   onFinish: () => void;
 }) {
-  const { done } = props;
-  const correct = done.filter((d) => d.attempt.result === 'correct');
-  const fresh = done.filter((d) => d.planned.task.isNew).length;
+  const r = lessonResult(
+    props.done.map((d) => ({
+      constructionId: d.planned.construction.id,
+      title: d.planned.construction.title,
+      isNew: d.planned.task.isNew,
+      attempt: d.attempt,
+    })),
+  );
   return (
     <section class={s['card']} data-testid="summary">
       <h2>Итог занятия</h2>
-      <p data-testid="summary-counts">
-        Заданий: {done.length} · верно: {correct.length}
+      <p class={s['hint']} data-testid="summary-new">
+        Собрал {r.newPhrases} новых фраз
       </p>
-      <p>Время до ответа (медиана): {sec(median(correct.map((d) => d.attempt.responseMs)))}</p>
-      <p data-testid="summary-new">Собрал новых фраз: {fresh}</p>
+      <p data-testid="summary-counts">
+        Заданий: {r.tasks} · верно: {r.correct}
+      </p>
+      <p>
+        Время до ответа (медиана): <b>{seconds(r.medianMs)}</b> · цель — 3 с
+      </p>
+      {r.byConstruction.length > 0 && (
+        <table data-testid="summary-table">
+          <thead>
+            <tr>
+              <th align="left">Конструкция</th>
+              <th>Верно</th>
+              <th>Время</th>
+            </tr>
+          </thead>
+          <tbody>
+            {r.byConstruction.map((c) => (
+              <tr key={c.constructionId}>
+                <td>{c.title}</td>
+                <td align="center">
+                  {c.correct}/{c.tasks}
+                </td>
+                <td align="center" class={(c.medianMs ?? Infinity) <= 3000 ? s['ok'] : ''}>
+                  {seconds(c.medianMs)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
       <div class={s['row']}>
         {props.timeUp && (
           <button type="button" class={s['btn']} data-testid="extend" onClick={props.onExtend}>

@@ -32,6 +32,17 @@ function files(withConstructions = true): ContentFile[] {
   if (withConstructions) {
     const want = { ...V.wantTo, examples: [example] };
     list.push({ path: 'a1/want-to.json', data: cx('cx.want-to', [want], { title: 'want to' }) });
+    const need = { ...V.need, examples: [example], listen: { youglish: 'I need a' } };
+    const evolves = [{ id: 'cx.want-to', cefr: 'A2' as const, note: 'вежливее' }];
+    list.push({
+      path: 'a1/need.json',
+      data: cx('cx.need', [need], {
+        title: 'need',
+        priority: 20,
+        frequency: 'common',
+        evolvesTo: evolves,
+      }),
+    });
   }
   return list;
 }
@@ -49,6 +60,7 @@ async function mount(withConstructions = true) {
     speech: createFakeSpeech([]),
     packs: { constructions: async () => files(withConstructions) },
     log: { warn: vi.fn(), error: vi.fn() },
+    online: () => svc.network.online(),
   });
   if (state.status !== 'ready') throw new Error(state.reasons.join('; '));
   unmount = state.module.mount(target, state.ctx, {});
@@ -188,5 +200,63 @@ describe('режим «не могу говорить»', () => {
     await nextTask('slot');
     expect(screen.queryByTestId('said')).toBeNull();
     expect(screen.getAllByTestId('tile').length).toBeGreaterThan(2);
+  });
+});
+
+describe('экран «Конструкции»', () => {
+  it('метки частоты, этап, замок по порядку, «На A2 говорят иначе», YouGlish только онлайн', async () => {
+    await mount();
+    const items = await screen.findAllByTestId('construction');
+    expect(items.map((i) => [i.dataset['stage'], i.dataset['locked']])).toEqual([
+      ['0', 'false'],
+      ['0', 'true'],
+    ]);
+    expect(items[0]?.textContent).toContain('Ядро — учить первым');
+    expect(items[1]?.textContent).toContain('Часто');
+    expect(items[1]?.textContent).toContain('Откроется, когда «want to» дойдёт до этапа 2');
+    expect(items[1]?.textContent).toContain('На A2 говорят иначе: want to — вежливее');
+    const link = screen.getByTestId('youglish') as HTMLAnchorElement;
+    expect(link.href).toBe('https://youglish.com/pronounce/I%20need%20a/english');
+  });
+
+  it('без сети кнопки YouGlish нет', async () => {
+    svc.network.set(false);
+    await mount();
+    await screen.findAllByTestId('construction');
+    expect(screen.queryByTestId('youglish')).toBeNull();
+  });
+
+  it('«Я это знаю»: 5 верных быстрых ответов → закрытая конструкция сразу на этапе 3', async () => {
+    const { core } = await mount();
+    const items = await screen.findAllByTestId('construction');
+    fireEvent.click(items[1]?.querySelector('[data-testid="know-it"]') as HTMLElement);
+    for (let i = 0; i < 5; i++) {
+      await waitFor(() =>
+        expect(screen.getByText(new RegExp(`задание ${i + 1} из 5`))).toBeTruthy(),
+      );
+      svc.clock.advance(1500);
+      fireEvent.click(screen.getByTestId('said'));
+      fireEvent.click(await screen.findByTestId('self-ok'));
+    }
+    expect((await screen.findByTestId('know-result')).textContent).toContain('Засчитано');
+    fireEvent.click(screen.getByTestId('know-back'));
+    await waitFor(() =>
+      expect(screen.getAllByTestId('construction')[1]?.dataset['stage']).toBe('3'),
+    );
+    const journal = await core.forUser('u1').journal.history();
+    expect(journal.every((a) => a.mechanicId === 'know-test' && a.level === 3)).toBe(true);
+  });
+
+  it('«Я это знаю» с ошибками — не засчитано', async () => {
+    await mount();
+    fireEvent.click((await screen.findAllByTestId('know-it'))[0] as HTMLElement);
+    for (let i = 0; i < 5; i++) {
+      await waitFor(() =>
+        expect(screen.getByText(new RegExp(`задание ${i + 1} из 5`))).toBeTruthy(),
+      );
+      fireEvent.click(screen.getByTestId('said'));
+      fireEvent.click(await screen.findByTestId('self-bad'));
+    }
+    expect((await screen.findByTestId('know-result')).textContent).toContain('Пока не засчитано');
   });
 });

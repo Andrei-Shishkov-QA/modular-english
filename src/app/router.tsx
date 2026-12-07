@@ -3,6 +3,7 @@ import type { App } from './boot';
 import { DevData } from './screens/DevData';
 import { Home } from './screens/Home';
 import { ModuleScreen } from './screens/ModuleScreen';
+import { VoiceSettings } from './screens/VoiceSettings';
 import { Words } from './screens/Words';
 import { TtsSpike } from './spike/TtsSpike';
 
@@ -26,8 +27,10 @@ export function Router({ app }: { app: App }) {
       return <TtsSpike speech={app.platform.speech} />;
     case '/words':
       return <Words app={app} />;
-    case '/m/constructions': // скрыто до v0.1.0: модуль готов по частям (шаг 6)
+    case '/m/constructions':
       return <ModuleScreen app={app} id="constructions" title="Конструкции" />;
+    case '/settings/voice':
+      return <VoiceSettings app={app} />;
     case '/dev/data': // скрытая страница тестовых данных для проверки бэкапа
       return <DevData app={app} />;
     default:

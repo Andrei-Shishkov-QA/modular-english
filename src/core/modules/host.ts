@@ -50,6 +50,8 @@ export interface HostDeps {
   speech: Speech | undefined;
   packs: PackSource;
   log: Logger;
+  /** Есть ли сеть (по умолчанию — считаем, что есть). */
+  online?: () => boolean;
 }
 
 export type ModuleState =
@@ -107,6 +109,7 @@ function buildContext(
       ...(deps.speech ? { speech: deps.speech } : {}),
     },
     log: deps.log,
+    online: () => deps.online?.() ?? true,
   };
 }
 

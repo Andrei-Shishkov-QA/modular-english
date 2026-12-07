@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
 // Шаг 6: занятие от начала до итога на настоящем пакете R-01 (Chromium + WebKit iPhone).
-// Модуль пока открыт по скрытому адресу; пункт меню — часть 3.
 
 async function solveTiles(page: Page) {
   const tiles = page.getByTestId('tile');
@@ -12,7 +11,12 @@ async function solveTiles(page: Page) {
 }
 
 test('занятие от начала до итога: знакомство → плитки → вслух → итог', async ({ page }) => {
-  await page.goto('./#/m/constructions');
+  await page.goto('./');
+  await page.getByTestId('constructions-link').click();
+  const list = page.getByTestId('construction');
+  await expect(list).toHaveCount(10);
+  await expect(list.first()).toContainText('Ядро — учить первым');
+  await expect(list.nth(1)).toHaveAttribute('data-locked', 'true');
   await page.getByTestId('start-normal').click();
 
   const intro = page.getByTestId('intro');
@@ -32,8 +36,10 @@ test('занятие от начала до итога: знакомство →
 
   await page.getByTestId('stop').click();
   await expect(page.getByTestId('summary-counts')).toContainText('Заданий: 2 · верно: 2');
+  await expect(page.getByTestId('summary-table').locator('tbody tr')).toHaveCount(1);
   await page.getByTestId('finish').click();
   await expect(page.getByTestId('start')).toBeVisible();
+  await expect(list.first()).toHaveAttribute('data-stage', '1');
 
   // всё записано в журнал ядра — видно на главном экране
   await page.goto('./#/');
