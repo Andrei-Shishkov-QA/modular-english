@@ -22,6 +22,8 @@ const construction = (variants: object[], id = 'cx.want-to') => ({
     cefr: 'A1',
     type: 'verb_pattern',
     priority: 10,
+    frequency: 'core',
+    evolvesTo: [{ id: 'cx.would-like', cefr: 'A2', note: 'вежливее' }],
     title: 'want to',
     meaning: 'хотеть',
     explanation: 'После want — to.',
@@ -50,11 +52,20 @@ describe('проверка пакета конструкций', () => {
   it('правильный пакет: ошибок нет, предупреждения про мало примеров', () => {
     const r = validatePack([
       ...GRAMMAR_FILES,
-      construction([{ ...V.wantTo, examples: [example] }]),
+      construction([
+        {
+          ...V.wantTo,
+          examples: [example],
+          firstFillers: ['col.v0', 'col.v1', 'col.v2', 'col.v3'],
+        },
+      ]),
       colls(10, 'verb_phrase'),
     ]);
     expect(r.errors).toEqual([]);
-    expect(r.warnings).toEqual(['cx.want-to.base: примеров 1, нужно 6–8']);
+    expect(r.warnings).toEqual([
+      'cx.want-to: evolvesTo → «cx.would-like» пока нет в пакете',
+      'cx.want-to.base: примеров 1, нужно 6–8',
+    ]);
     expect(r).toMatchObject({ constructions: 1, variants: 1 });
   });
 
@@ -83,9 +94,16 @@ describe('проверка пакета конструкций', () => {
         bad({ id: 'v.no-examples', examples: [] }),
         bad({ id: 'v.old', retired: true, examples: [] }),
         bad({ id: 'cx.want-to' }),
+        bad({ id: 'v.fillers', firstFillers: ['col.v0', 'col.nope', 'col.n0'] }),
       ]),
       construction([{ ...V.wantTo, pattern: 'oops' }], 'cx.broken'),
-      colls(3, 'verb_phrase'),
+      {
+        path: 'lexicon/collocations.json',
+        data: [
+          ...colls(3, 'verb_phrase').data,
+          ...colls(1, 'noun_phrase').data.map((c) => ({ ...c, id: 'col.n0' })),
+        ],
+      },
     ]);
     const text = r.errors.join('\n');
     expect(text).toMatch(/grammar\/subjects\.json: 0\.en/);
@@ -100,6 +118,9 @@ describe('проверка пакета конструкций', () => {
     expect(text).toMatch(/v\.no-examples: нет ни одного примера/);
     expect(text).not.toMatch(/v\.old/);
     expect(text).toMatch(/ID «cx\.want-to» встречается 2 раза/);
+    expect(text).toMatch(/v\.fillers: firstFillers → «col\.nope» нет в collocations\.json/);
+    expect(text).toMatch(/v\.fillers: firstFillers → «col\.n0» не подходит ни к одному слоту/);
     expect(r.warnings).toContain('словосочетаний для verb_phrase: 3, нужно не меньше 10 (C-41)');
+    expect(r.warnings).toContain('v.hint: слов для этапа «Форма» 0, нужно 4');
   });
 });

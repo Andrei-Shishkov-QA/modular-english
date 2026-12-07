@@ -34,6 +34,45 @@
       "minimum": 1,
       "maximum": 9007199254740991
     },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "core",
+        "common",
+        "later"
+      ]
+    },
+    "evolvesTo": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "cefr": {
+            "type": "string",
+            "enum": [
+              "A1",
+              "A2",
+              "B1",
+              "B2"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "cefr",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
     "title": {
       "type": "string",
       "minLength": 1
@@ -245,6 +284,13 @@
             "type": "boolean",
             "const": true
           },
+          "firstFillers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+            }
+          },
           "note": {
             "type": "string"
           }
@@ -269,6 +315,7 @@
     "cefr",
     "type",
     "priority",
+    "frequency",
     "title",
     "meaning",
     "explanation",
