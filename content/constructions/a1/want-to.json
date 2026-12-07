@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.want-to",
+  "cefr": "A1",
+  "type": "verb_pattern",
+  "priority": 5,
+  "frequency": "core",
+  "title": "want to + глагол",
+  "meaning": "Чего хочу сделать.",
+  "explanation": "want to + глагол: I want to go home. Отрицание и вопрос — через do/does/did: Do you want to…?",
+  "variants": [
+    {
+      "id": "cx.want-to.base",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "want",
+          "finite": true
+        },
+        {
+          "text": "to"
+        },
+        {
+          "slot": "ACT",
+          "form": "base"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} хотеть {ACT}",
+      "listen": {
+        "youglish": "I want to"
+      },
+      "examples": [
+        {
+          "en": "I want to go.",
+          "ru": "Я хочу уйти.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1977717,
+            "ruId": 2608013,
+            "author": "Spamster / Olya",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I want to go bowling.",
+          "ru": "Я хочу сходить в боулинг.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 8836713,
+            "ruId": 8842948,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "She wants to eat.",
+          "ru": "Она хочет поесть.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13010260,
+            "ruId": 13091332,
+            "author": "araneo / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We want to try.",
+          "ru": "Мы хотим попробовать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 8592104,
+            "ruId": 13072321,
+            "author": "shekitten / Wezel",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I don't want to.",
+          "ru": "Я не хочу.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2853143,
+            "ruId": 2732859,
+            "author": "_undertoad / shanghainese",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Do you want to?",
+          "ru": "Хочешь?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 7156462,
+            "ruId": 5675228,
+            "author": "Kiwi / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "He wanted to talk.",
+          "ru": "Он хотел поговорить.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 12936793,
+            "ruId": 14046068,
+            "author": "Conjuice / Balamax",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I wanted to continue.",
+          "ru": "Я хотел продолжить.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 8071302,
+            "ruId": 8095341,
+            "author": "CK / fjay69",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": ["col.go-home", "col.drink-coffee", "col.learn-english", "col.watch-a-film"]
+    }
+  ],
+  "note": "Вежливее — I'd like to… (cx.would-like, тоже A1)."
+}

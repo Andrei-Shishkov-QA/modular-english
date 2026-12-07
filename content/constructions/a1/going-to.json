@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.going-to",
+  "cefr": "A1",
+  "type": "verb_form",
+  "priority": 9,
+  "frequency": "common",
+  "title": "be going to + глагол",
+  "meaning": "Что собираюсь сделать.",
+  "explanation": "be + going to + глагол: I'm going to call the team. Вопрос — перестановкой: Are you going to stay?",
+  "variants": [
+    {
+      "id": "cx.going-to.base",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "be",
+          "finite": true
+        },
+        {
+          "text": "going to"
+        },
+        {
+          "slot": "ACT",
+          "form": "base"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["neg", "q"],
+      "hint": "{SUBJ} собираться {ACT}",
+      "listen": {
+        "youglish": "I'm going to"
+      },
+      "examples": [
+        {
+          "en": "I'm going to buy clothes.",
+          "ru": "Я собираюсь купить одежду.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13891193,
+            "ruId": 13891325,
+            "author": "frpzzd / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'm going to complain.",
+          "ru": "Я буду жаловаться.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 12054074,
+            "ruId": 6551148,
+            "author": "humding3r / nina99nv",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We're going to stay.",
+          "ru": "Мы собираемся остаться.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5485085,
+            "ruId": 5485436,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We're going to help.",
+          "ru": "Мы будем помогать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 3161721,
+            "ruId": 3588086,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "They're going to answer.",
+          "ru": "Они ответят.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13347737,
+            "ruId": 5079647,
+            "author": "rul / odexed",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Are you going to call me?",
+          "ru": "Ты мне позвонишь?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 8966052,
+            "ruId": 8967288,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Are you going to quit?",
+          "ru": "Ты собираешься всё бросить?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 13906937,
+            "ruId": 13907031,
+            "author": "opalandwoof / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "It's going to rain.",
+          "ru": "Дождь собирается.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 40588,
+            "ruId": 2134922,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": ["col.check-the-logs", "col.go-home", "col.cook-dinner", "col.call-the-team"],
+      "note": "Без past: I was going to… — уровень A2."
+    }
+  ],
+  "note": "Граница A1/A2: по EGP основная часть употреблений — A2."
+}

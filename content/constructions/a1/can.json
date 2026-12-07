@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.can",
+  "cefr": "A1",
+  "type": "verb_pattern",
+  "priority": 4,
+  "frequency": "core",
+  "evolvesTo": [
+    {
+      "id": "cx.could-you",
+      "cefr": "A2",
+      "note": "Просьбу вежливее говорить Could you…? вместо Can you…?"
+    }
+  ],
+  "title": "can + глагол",
+  "meaning": "Умею, могу, можно ли.",
+  "explanation": "После can глагол без to и без -s: he can swim. Вопрос — перестановкой: Can I pay by card? Прошедшее — could.",
+  "variants": [
+    {
+      "id": "cx.can.base",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "can",
+          "finite": true
+        },
+        {
+          "slot": "ACT",
+          "form": "base"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} мочь {ACT}",
+      "listen": {
+        "youglish": "can you"
+      },
+      "examples": [
+        {
+          "en": "I can swim.",
+          "ru": "Я умею плавать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 256178,
+            "ruId": 407850,
+            "author": "CK / Wadimiy",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "He can speak English.",
+          "ru": "Он умеет говорить по-английски.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 10801902,
+            "ruId": 10801855,
+            "author": "jsannemo / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I can help.",
+          "ru": "Я могу помочь.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2245642,
+            "ruId": 4620409,
+            "author": "CK / Wezel",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We can't wait.",
+          "ru": "Мы не можем ждать.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2241054,
+            "ruId": 3715103,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Can you help me?",
+          "ru": "Вы не могли бы мне помочь?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 434410,
+            "ruId": 1369270,
+            "author": "lukaszpp / Biga",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Can I pay cash?",
+          "ru": "Можно заплатить наличными?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 10977110,
+            "ruId": 13569632,
+            "author": "sundown / Wezel",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Can we go?",
+          "ru": "Мы можем идти?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2005176,
+            "ruId": 2497874,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I couldn't find her.",
+          "ru": "Я не смог её найти.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 3918312,
+            "ruId": 2399983,
+            "author": "CH / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": ["col.speak-russian", "col.pay-by-card", "col.cook-dinner", "col.go-home"]
+    }
+  ]
+}

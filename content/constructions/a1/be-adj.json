@@ -1,0 +1,337 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.be-adj",
+  "cefr": "A1",
+  "type": "sentence_pattern",
+  "priority": 1,
+  "frequency": "core",
+  "title": "be + прилагательное",
+  "meaning": "Сказать, какой кто-то или в каком он состоянии.",
+  "explanation": "Глагол be меняется по лицу: I am, he is, they are; в прошедшем — was/were. Вопрос — перестановкой: Are you ready?",
+  "variants": [
+    {
+      "id": "cx.be-adj.ready",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "be",
+          "finite": true
+        },
+        {
+          "text": "ready"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} готов",
+      "listen": {
+        "youglish": "I'm ready"
+      },
+      "examples": [
+        {
+          "en": "I am ready.",
+          "ru": "Я готов.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 436423,
+            "ruId": 805840,
+            "author": "lukaszpp / afyodor",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Are you ready?",
+          "ru": "Ты готов?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 376424,
+            "ruId": 882070,
+            "author": "saeb / aleph",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "He is ready.",
+          "ru": "Он готов.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 8179702,
+            "ruId": 3012204,
+            "author": "Amastan / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "She is ready.",
+          "ru": "Она готова.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 6326185,
+            "ruId": 2316038,
+            "author": "captcrouton / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We were ready.",
+          "ru": "Мы были готовы.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 4394819,
+            "ruId": 4440217,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We weren't ready.",
+          "ru": "Мы не были готовы.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2648626,
+            "ruId": 3600252,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Are you almost ready?",
+          "ru": "Вы почти готовы?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1886358,
+            "ruId": 2771659,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cx.be-adj.busy",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "be",
+          "finite": true
+        },
+        {
+          "text": "busy"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} занят",
+      "listen": {
+        "youglish": "I'm busy"
+      },
+      "examples": [
+        {
+          "en": "I am busy.",
+          "ru": "Я занят.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2425776,
+            "ruId": 810240,
+            "author": "bionicboy / Arkadeko",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "He is busy.",
+          "ru": "Он занят.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1349951,
+            "ruId": 2535648,
+            "author": "sacredceltic / Balamax",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "They are busy.",
+          "ru": "Они заняты.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2649199,
+            "ruId": 2649334,
+            "author": "CK / Olya",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We're not busy.",
+          "ru": "Мы не заняты.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2649073,
+            "ruId": 2649447,
+            "author": "CK / Olya",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'm not too busy.",
+          "ru": "Я не слишком занят.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2046675,
+            "ruId": 2363920,
+            "author": "CK / Balamax",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I was busy.",
+          "ru": "Я был занят.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2046651,
+            "ruId": 445555,
+            "author": "CK / Hellerick",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Were you busy?",
+          "ru": "Ты был занят?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2649178,
+            "ruId": 2649357,
+            "author": "CK / Olya",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "They're very busy.",
+          "ru": "Они очень заняты.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 4079236,
+            "ruId": 4079247,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cx.be-adj.sure",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "be",
+          "finite": true
+        },
+        {
+          "text": "sure"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        }
+      },
+      "modifiers": ["neg", "q", "past"],
+      "hint": "{SUBJ} уверен",
+      "listen": {
+        "youglish": "are you sure"
+      },
+      "examples": [
+        {
+          "en": "I am sure.",
+          "ru": "Я уверен.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 436433,
+            "ruId": 399177,
+            "author": "lukaszpp / FeuDRenais",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Are you sure?",
+          "ru": "Ты уверен?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1326,
+            "ruId": 5460,
+            "author": "brauliobezerra / Tonari",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "We're not sure.",
+          "ru": "Мы не уверены.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 4397503,
+            "ruId": 5184500,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "They're not sure.",
+          "ru": "Они не уверены.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2243657,
+            "ruId": 5680167,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Is he sure?",
+          "ru": "Он уверен?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 3663233,
+            "ruId": 4575148,
+            "author": "Luciosp / Selena777",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I was sure.",
+          "ru": "Я был уверен.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5720840,
+            "ruId": 5721055,
+            "author": "Airvian / Balamax",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Were you sure?",
+          "ru": "Ты был уверен?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 12869047,
+            "ruId": 12869048,
+            "author": "sundown / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ]
+    }
+  ],
+  "note": "Слота для прилагательного в сборщике нет (ADR-0013), поэтому прилагательное — часть шаблона, по разновидности на слово. Расширение — отдельным ADR."
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/construction.schema.json",
+  "id": "cx.will",
+  "cefr": "A1",
+  "type": "verb_form",
+  "priority": 10,
+  "frequency": "core",
+  "title": "will + глагол",
+  "meaning": "Обещать или решить сейчас, что сделаю.",
+  "explanation": "will + глагол без to: I'll check the logs. Отрицание — won't, вопрос — перестановкой: Will you help?",
+  "variants": [
+    {
+      "id": "cx.will.base",
+      "pattern": [
+        {
+          "slot": "SUBJ"
+        },
+        {
+          "verb": "will",
+          "finite": true
+        },
+        {
+          "slot": "ACT",
+          "form": "base"
+        }
+      ],
+      "slots": {
+        "SUBJ": {
+          "type": "subject"
+        },
+        "ACT": {
+          "type": "verb_phrase"
+        }
+      },
+      "modifiers": ["neg", "q"],
+      "hint": "{SUBJ} {ACT} (потом)",
+      "listen": {
+        "youglish": "I'll"
+      },
+      "examples": [
+        {
+          "en": "I'll call you.",
+          "ru": "Я тебе позвоню.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 624894,
+            "ruId": 502680,
+            "author": "saeb / drnm2",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'll help you.",
+          "ru": "Я тебе помогу.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1890914,
+            "ruId": 1681839,
+            "author": "CK / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'll check them.",
+          "ru": "Я проверю их.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2247700,
+            "ruId": 2608056,
+            "author": "CK / Olya",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I'll be back.",
+          "ru": "Я вернусь.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 1096441,
+            "ruId": 623337,
+            "author": "CK / ae5s",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "She'll come tomorrow.",
+          "ru": "Она завтра придёт.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 12937476,
+            "ruId": 12937803,
+            "author": "Conjuice / marafon",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "It will rain today.",
+          "ru": "Сегодня будет дождь.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 7931196,
+            "ruId": 591316,
+            "author": "adiante19 / Disconnect",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "I won't tell.",
+          "ru": "Не скажу.",
+          "source": {
+            "type": "tatoeba",
+            "enId": 2247636,
+            "ruId": 1609620,
+            "author": "CK / shanghainese",
+            "license": "CC BY 2.0 FR"
+          }
+        },
+        {
+          "en": "Will you help?",
+          "ru": "Поможешь?",
+          "source": {
+            "type": "tatoeba",
+            "enId": 5155407,
+            "ruId": 5063949,
+            "author": "CarpeLanam / odexed",
+            "license": "CC BY 2.0 FR"
+          }
+        }
+      ],
+      "firstFillers": [
+        "col.check-the-logs",
+        "col.call-the-team",
+        "col.send-an-email",
+        "col.go-home"
+      ],
+      "note": "Без past: у will прошедшего в сборщике нет (would — отдельная конструкция)."
+    }
+  ],
+  "note": "По EGP основная часть употреблений — A2; взято вместо there is, пока сборщик ставит «There are a…»."
+}
