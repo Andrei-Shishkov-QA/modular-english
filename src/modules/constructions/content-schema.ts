@@ -61,8 +61,16 @@ export const variantSchema = z.strictObject({
   listen: z.strictObject({ youglish: z.string().min(1) }).optional(),
   examples: z.array(exampleSchema),
   retired: z.literal(true).optional(),
+  /**
+   * Этап 1 «Форма» (ADR-0014): 4 самых простых словосочетания (id из collocations.json),
+   * на которых конструкция учится, пока не закрепится форма.
+   */
+  firstFillers: z.array(id).optional(),
   note: z.string().optional(),
 });
+
+/** Частота в живой речи, независимо от уровня (ADR-0014): ядро / часто / можно позже. */
+export const FREQUENCIES = ['core', 'common', 'later'] as const;
 
 export const constructionSchema = z.strictObject({
   $schema: z.string().optional(),
@@ -70,6 +78,11 @@ export const constructionSchema = z.strictObject({
   cefr: z.enum(['A1', 'A2', 'B1', 'B2']),
   type: z.enum(CONSTRUCTION_TYPES),
   priority: z.number().int().min(1),
+  frequency: z.enum(FREQUENCIES),
+  /** На следующих уровнях обычно говорят иначе: «Can I…?» → «Could you…?» (ADR-0014). */
+  evolvesTo: z
+    .array(z.strictObject({ id, cefr: z.enum(['A1', 'A2', 'B1', 'B2']), note: z.string().min(1) }))
+    .optional(),
   title: z.string().min(1),
   meaning: z.string().min(1),
   explanation: z.string().min(1),
@@ -131,4 +144,5 @@ export type Subject = z.infer<typeof subjectSchema>;
 export type ModifierInfo = z.infer<typeof modifierSchema>;
 export type Irregular = z.infer<typeof irregularSchema>;
 export type Modifier = (typeof MODIFIERS)[number];
+export type Frequency = (typeof FREQUENCIES)[number];
 export type VerbForm = (typeof VERB_FORMS)[number];
