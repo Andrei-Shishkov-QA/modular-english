@@ -79,6 +79,20 @@ export function createJournal(deps: CoreDeps, userId: string, sessions: Sessions
         ...opts,
       }),
 
+    /** Вся история по времени, старые первыми; фильтр по модулю и началу itemRef (ADR-0014). */
+    async history(q: { moduleId?: string; itemPrefix?: string } = {}): Promise<AttemptRecord[]> {
+      const rows = await storage.query<AttemptRecord>(
+        STORES.attempts,
+        IDX.attemptsByAnswered,
+        prefixRange(userId),
+      );
+      return rows.filter(
+        (r) =>
+          (q.moduleId === undefined || r.moduleId === q.moduleId) &&
+          (q.itemPrefix === undefined || r.itemRef.startsWith(q.itemPrefix)),
+      );
+    },
+
     async bySession(sessionId: string): Promise<AttemptRecord[]> {
       const rows = await storage.query<AttemptRecord>(
         STORES.attempts,

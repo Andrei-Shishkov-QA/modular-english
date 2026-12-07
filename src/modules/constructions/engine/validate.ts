@@ -1,42 +1,21 @@
-import {
-  FILE_SCHEMAS,
-  type Collocation,
-  type Construction,
-  type ModifierInfo,
-  type Subject,
-  type Variant,
-} from '../content-schema.ts';
+import type { Collocation, Subject, Variant } from '../content-schema.ts';
 import { AssembleError, assemble, modifierSets, type Grammar } from './assemble.ts';
 import type { Filler } from './fillers.ts';
-import { irregularTable, MODALS } from './morphology.ts';
+import { MODALS } from './morphology.ts';
+import { readPack, type ContentFile } from './pack.ts';
+
+export { kindOf, type ContentFile, type FileKind } from './pack.ts';
 
 /**
  * Проверка пакета контента конструкций (ADR-0006 «Проверка контента», ADR-0013).
  * Чистая функция: на входе — разобранные JSON-файлы с путями, на выходе — ошибки и предупреждения.
  */
 
-export type FileKind = keyof typeof FILE_SCHEMAS;
-
-export interface ContentFile {
-  path: string;
-  data: unknown;
-}
-
 export interface Report {
   errors: string[];
   warnings: string[];
   constructions: number;
   variants: number;
-}
-
-/** Что лежит в файле — по его пути внутри пакета. */
-export function kindOf(path: string): FileKind | null {
-  if (/^(a1|a2|b1|b2)\/[^/]+\.json$/.test(path)) return 'construction';
-  if (path === 'lexicon/collocations.json') return 'collocations';
-  if (path === 'grammar/subjects.json') return 'subjects';
-  if (path === 'grammar/modifiers.json') return 'modifiers';
-  if (path === 'grammar/irregular-verbs.json') return 'irregular-verbs';
-  return null;
 }
 
 const MIN_EXAMPLES = 6;
@@ -119,30 +98,9 @@ function smoke(
 }
 
 export function validatePack(files: readonly ContentFile[]): Report {
-  const errors: string[] = [];
   const warnings: string[] = [];
-  const constructions: Construction[] = [];
-  let collocations: Collocation[] = [];
-  let subjects: Subject[] = [];
-  let modifiers: ModifierInfo[] = [];
-  let irregular: Grammar['irregular'] = new Map();
-
-  for (const f of files) {
-    const kind = kindOf(f.path);
-    if (!kind) continue;
-    const r = FILE_SCHEMAS[kind].safeParse(f.data);
-    if (!r.success) {
-      for (const issue of r.error.issues.slice(0, 5)) {
-        errors.push(`${f.path}: ${issue.path.join('.') || '(корень)'} — ${issue.message}`);
-      }
-      continue;
-    }
-    if (kind === 'construction') constructions.push(r.data as Construction);
-    if (kind === 'collocations') collocations = r.data as Collocation[];
-    if (kind === 'subjects') subjects = r.data as Subject[];
-    if (kind === 'modifiers') modifiers = r.data as ModifierInfo[];
-    if (kind === 'irregular-verbs') irregular = irregularTable(r.data as never);
-  }
+  const { pack, errors } = readPack(files);
+  const { constructions, collocations, subjects, grammar } = pack;
 
   const ids = new Map<string, number>();
   const seen = (id: string) => ids.set(id, (ids.get(id) ?? 0) + 1);
@@ -161,7 +119,6 @@ export function validatePack(files: readonly ContentFile[]): Report {
   }
   const collById = new Map(collocations.map((c) => [c.id, c]));
 
-  const grammar: Grammar = { irregular, modifiers };
   const live = constructions.flatMap((c) => c.variants.filter((v) => !v.retired));
   for (const v of live) {
     checkVariant(v, (m) => errors.push(m));

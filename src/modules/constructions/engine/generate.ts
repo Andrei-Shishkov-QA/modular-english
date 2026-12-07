@@ -34,6 +34,12 @@ export interface GeneratorOptions {
   tries?: number;
 }
 
+/** Для одного задания: свои слова (очередь слов по этапу) и наборы модификаторов (этап). */
+export interface NextOptions {
+  pools?: Pools;
+  modifierSets?: readonly Modifier[][];
+}
+
 function pickFillers(v: Variant, pools: Pools, random: Random): Record<string, Filler> | null {
   const out: Record<string, Filler> = {};
   for (const [slot, spec] of Object.entries(v.slots)) {
@@ -57,10 +63,10 @@ export function createGenerator(opts: GeneratorOptions) {
   const tries = opts.tries ?? 60;
   const inSession = new Set<string>();
 
-  function candidate(v: Variant): Task | null {
-    const fillers = pickFillers(v, pools, random);
+  function candidate(v: Variant, o: NextOptions): Task | null {
+    const fillers = pickFillers(v, o.pools ?? pools, random);
     if (!fillers) return null;
-    const modifiers = random.pick(modifierSets(v.modifiers));
+    const modifiers = random.pick(o.modifierSets ?? modifierSets(v.modifiers));
     const built = assemble(v, fillers, modifiers, grammar);
     const lexiconRefs = Object.values(fillers).flatMap((f) =>
       f.kind === 'subject' ? [] : [f.ref],
@@ -74,10 +80,10 @@ export function createGenerator(opts: GeneratorOptions) {
      * Следующее задание по разновидности. `null` — новых комбинаций в этом занятии не осталось
      * (слишком мало слов для слота): модуль переходит к другой разновидности.
      */
-    next(v: Variant): Task | null {
+    next(v: Variant, o: NextOptions = {}): Task | null {
       let fallback: Task | null = null;
       for (let i = 0; i < tries; i++) {
-        const t = candidate(v);
+        const t = candidate(v, o);
         if (!t) return null;
         if (inSession.has(t.promptKey)) continue;
         if (t.isNew) {
