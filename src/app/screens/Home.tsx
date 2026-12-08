@@ -55,7 +55,10 @@ export function Home({ app }: { app: App }) {
       <BackupPanel app={app} />
       <p class={styles['note']}>
         {/* В приложении с экрана «Домой» адресной строки нет — поэтому ссылка, а не только адрес. */}
-        <a href="#/dev/data">Служебное: тестовые данные</a>
+        <a href="#/dev/data">Служебное: тестовые данные</a> ·{' '}
+        <a href="#/dev/mic" data-testid="mic-link">
+          проверка микрофона
+        </a>
       </p>
     </Page>
   );

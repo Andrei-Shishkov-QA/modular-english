@@ -1,7 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import type { Voice } from '@ports/speech';
-import { goodVoices, pickVoice, voicedSpeech } from '@core/speech/voices';
+import { goodVoices, pickVoice } from '@core/speech/voices';
 import { Page } from '@ui/Page';
 import type { App } from '../boot';
 import { VOICE_KEY } from '../modules';
@@ -23,13 +23,16 @@ export function VoiceSettings({ app }: { app: App }) {
     })();
   }, []);
 
-  const choose = async (id: string) => {
+  const choose = (id: string) => {
     chosen.value = id;
-    await app.core.deviceSettings.set(VOICE_KEY, id);
-    if (speech) {
-      const say = voicedSpeech(speech, async () => id);
-      void say.speak('I want to check the logs.', { lang: 'en' }).catch(() => {});
+    // Пробная фраза — сразу, в том же нажатии: на iPhone ожидание перед озвучкой = тишина.
+    const voice = voices.value?.find((v) => v.id === id);
+    if (speech && voice) {
+      void speech
+        .speak('I want to check the logs.', { lang: voice.lang, voiceId: voice.id })
+        .catch(() => {});
     }
+    void app.core.deviceSettings.set(VOICE_KEY, id);
   };
 
   const list = voices.value;

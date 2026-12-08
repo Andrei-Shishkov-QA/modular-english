@@ -56,7 +56,12 @@ export const variantSchema = z.strictObject({
   pattern: z.array(partSchema).min(1),
   slots: z.record(z.string(), slotSchema),
   modifiers: z.array(z.enum(MODIFIERS)),
-  /** Русская подсказка в начальной форме: «{SUBJ} хотеть {ACT}» (C-44). */
+  /**
+   * Русская подсказка в начальной форме (C-44): «{SUBJ} хотеть {ACT}».
+   * `{SUBJ:dat}` — дательный падеж («мне нужно»); `{ACT:impf}` — несовершенный вид
+   * («любить проверять логи»; в прошедшем — совершенный); `{готов|готова|готовы}` — форма
+   * по подлежащему (м | ж | мн).
+   */
   hint: z.string().min(1),
   listen: z.strictObject({ youglish: z.string().min(1) }).optional(),
   examples: z.array(exampleSchema),
@@ -98,6 +103,8 @@ export const collocationSchema = z.strictObject({
   ]),
   /** По-русски в начальной форме: «проверить логи» (C-44). */
   ru: z.string().min(1),
+  /** Несовершенный вид — для привычного и длящегося: «проверять логи» (`{ACT:impf}` в hint). */
+  ruImpf: z.string().min(1).optional(),
   slotTypes: z.array(z.enum(['verb_phrase', 'noun_phrase'])).min(1),
   topics: z.array(z.string()).optional(),
   cefr: z.enum(['A1', 'A2', 'B1', 'B2']).optional(),
@@ -107,6 +114,10 @@ export const subjectSchema = z.strictObject({
   id,
   en: z.string().min(1),
   ru: z.string().min(1),
+  /** Для согласования подсказки: «мы готовы», «она готова» (v0.1.1). «я», «ты» — мужской род. */
+  ruForm: z.enum(['m', 'f', 'pl']),
+  /** Дательный падеж: «мне нужно», «ей нужно». */
+  ruDat: z.string().min(1),
   person: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   number: z.enum(['sg', 'pl']),
 });

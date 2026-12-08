@@ -42,13 +42,29 @@ export interface NextOptions {
   modifierSets?: readonly Modifier[][];
 }
 
-function pickFillers(v: Variant, pools: Pools, random: Random): Record<string, Filler> | null {
+/**
+ * Вопрос от первого лица звучит естественно не везде: «Can I…?», «Do I need…?» — да,
+ * «Am I ready?», «Did I want…?» — нет (проверка естественности, v0.1.1).
+ */
+const I_QUESTION_VERBS = new Set(['can', 'could', 'should', 'may', 'might', 'need']);
+
+export function iQuestionOk(v: Variant): boolean {
+  return v.pattern.some((p) => 'verb' in p && p.finite && I_QUESTION_VERBS.has(p.verb));
+}
+
+function pickFillers(
+  v: Variant,
+  pools: Pools,
+  random: Random,
+  mods: readonly Modifier[],
+): Record<string, Filler> | null {
   const out: Record<string, Filler> = {};
+  const noI = mods.includes('q') && !iQuestionOk(v);
   for (const [slot, spec] of Object.entries(v.slots)) {
     if (spec.type === 'subject') {
-      const allowed = spec.only
-        ? pools.subjects.filter((s) => spec.only?.includes(s.id))
-        : pools.subjects;
+      const allowed = (
+        spec.only ? pools.subjects.filter((s) => spec.only?.includes(s.id)) : pools.subjects
+      ).filter((s) => !(noI && s.id === 'i'));
       if (allowed.length === 0) return null;
       out[slot] = { kind: 'subject', subject: random.pick(allowed) };
     } else {
@@ -66,9 +82,9 @@ export function createGenerator(opts: GeneratorOptions) {
   const inSession = new Set<string>();
 
   function candidate(v: Variant, o: NextOptions): Task | null {
-    const fillers = pickFillers(v, o.pools ?? pools, random);
-    if (!fillers) return null;
     const modifiers = random.pick(o.modifierSets ?? modifierSets(v.modifiers));
+    const fillers = pickFillers(v, o.pools ?? pools, random, modifiers);
+    if (!fillers) return null;
     const built = assemble(v, fillers, modifiers, grammar);
     const lexiconRefs = Object.values(fillers).flatMap((f) =>
       f.kind === 'subject' ? [] : [f.ref],

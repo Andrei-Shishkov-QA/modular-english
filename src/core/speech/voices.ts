@@ -78,24 +78,40 @@ export function voicedSpeech(
   speech: Speech,
   preferredId: () => Promise<string | undefined>,
 ): Speech {
+  // Голоса и выбранный голос держим в памяти, чтобы speak() не ждал перед озвучкой:
+  // на iPhone любое ожидание между нажатием и озвучкой = тишина (v0.1.1).
+  let voices: Voice[] | null = null;
+  let preferred: string | undefined;
+  const refresh = async () => {
+    preferred = await preferredId();
+    voices = await speech.voices('en');
+  };
+  let ready = refresh();
+  ready.catch(() => {});
+
+  function start(text: string, opts: SpeakOptions, all: readonly Voice[]): Promise<void> {
+    const voice = pickVoice(all, opts.voiceId ?? preferred);
+    if (!voice) return Promise.reject(new NoVoiceError('no-english'));
+    const base = { lang: voice.lang, rate: clampRate(opts.rate) };
+    return speech.speak(text, { ...base, voiceId: voice.id }).catch((e: unknown) => {
+      const offline = pickOfflineVoice(all);
+      if (!offline) throw new NoVoiceError('no-offline');
+      if (offline.id === voice.id) throw e;
+      return speech.speak(text, { ...base, lang: offline.lang, voiceId: offline.id });
+    });
+  }
+
   return {
     isAvailable: () => speech.isAvailable(),
     voices: (lang) => speech.voices(lang),
     cancel: () => speech.cancel(),
-    async speak(text: string, opts: SpeakOptions) {
-      const all = await speech.voices('en');
-      const wanted = opts.voiceId ?? (await preferredId());
-      const voice = pickVoice(all, wanted);
-      if (!voice) throw new NoVoiceError('no-english');
-      const base = { lang: voice.lang, rate: clampRate(opts.rate) };
-      try {
-        await speech.speak(text, { ...base, voiceId: voice.id });
-      } catch (e) {
-        const offline = pickOfflineVoice(all);
-        if (!offline) throw new NoVoiceError('no-offline');
-        if (offline.id === voice.id) throw e;
-        await speech.speak(text, { ...base, lang: offline.lang, voiceId: offline.id });
-      }
+    speak(text: string, opts: SpeakOptions) {
+      const all = voices;
+      // Выбор голоса в настройках подхватится со следующей фразы.
+      ready = refresh();
+      ready.catch(() => {});
+      if (all) return start(text, opts, all);
+      return ready.then(() => start(text, opts, voices ?? []));
     },
   };
 }

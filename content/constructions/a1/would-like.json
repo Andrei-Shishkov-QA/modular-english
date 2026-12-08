@@ -36,7 +36,7 @@
         }
       },
       "modifiers": ["q"],
-      "hint": "{SUBJ} хотеть бы {OBJ}",
+      "hint": "{SUBJ} {хотел|хотела|хотели} бы {OBJ}",
       "listen": {
         "youglish": "I'd like a"
       },
@@ -165,7 +165,7 @@
         }
       },
       "modifiers": ["q"],
-      "hint": "{SUBJ} хотеть бы {ACT}",
+      "hint": "{SUBJ} {хотел|хотела|хотели} бы {ACT}",
       "listen": {
         "youglish": "would you like to"
       },

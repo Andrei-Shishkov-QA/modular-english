@@ -118,3 +118,43 @@ describe('web speech: особенности браузера', () => {
     ).resolves.toBe(undefined);
   });
 });
+
+describe('web speech: iPhone', () => {
+  it('speak() зовёт synth.speak сразу, без ожидания — иначе iOS молчит', () => {
+    const synth = fakeSynth();
+    void createWebSpeech({ synth, makeUtterance, doc: undefined }).speak('now', {
+      lang: 'en-GB',
+      voiceId: 'gb',
+    });
+    expect(synth.said.map((u) => u.text)).toEqual(['now']);
+    expect(synth.said[0]?.voice?.name).toBe('Daniel');
+  });
+
+  it('cancel() — только если что-то звучит', () => {
+    let cancels = 0;
+    const synth = { ...fakeSynth(), cancel: () => void cancels++, speaking: false, pending: false };
+    const s = createWebSpeech({ synth, makeUtterance, doc: undefined });
+    void s.speak('a', { lang: 'en-US' });
+    expect(cancels).toBe(0);
+    void createWebSpeech({
+      synth: { ...synth, speaking: true },
+      makeUtterance,
+      doc: undefined,
+    }).speak('b', { lang: 'en-US' });
+    expect(cancels).toBe(1);
+  });
+
+  it('первое касание экрана разблокирует озвучку беззвучной фразой, один раз', () => {
+    const synth = fakeSynth();
+    const listeners = new Map<string, () => void>();
+    const doc = {
+      addEventListener: (t: string, cb: () => void) => void listeners.set(t, cb),
+      removeEventListener: (t: string) => void listeners.delete(t),
+    };
+    createWebSpeech({ synth, makeUtterance, doc: doc as never });
+    listeners.get('touchend')?.();
+    expect(synth.said).toHaveLength(1);
+    expect(synth.said[0]?.volume).toBe(0);
+    expect(listeners.size).toBe(0);
+  });
+});

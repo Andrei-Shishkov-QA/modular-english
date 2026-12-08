@@ -114,6 +114,14 @@ function offlineSpeech(voices: Voice[]): Speech & { spoken: SpeakOptions[] } {
 }
 
 describe('озвучка с выбором голоса', () => {
+  it('после загрузки голосов фраза запускается сразу, без ожидания (iPhone)', async () => {
+    const fake = createFakeSpeech(IPHONE);
+    const s = voicedSpeech(fake, async () => undefined);
+    await s.speak('warm up', { lang: 'en' });
+    void s.speak('now', { lang: 'en' });
+    expect(fake.spoken.at(-1)?.text).toBe('now');
+  });
+
   it('говорит выбранным голосом и ограничивает скорость', async () => {
     const fake = createFakeSpeech(IPHONE);
     const s = voicedSpeech(fake, async () => 'com.apple.voice.compact.en-GB.Daniel');

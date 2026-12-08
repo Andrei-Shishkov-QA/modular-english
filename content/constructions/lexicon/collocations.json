@@ -1,7 +1,10 @@
 [
   {
     "id": "col.drink-coffee",
-    "en": { "verb": "drink", "rest": "coffee" },
+    "en": {
+      "verb": "drink",
+      "rest": "coffee"
+    },
     "ru": "пить кофе",
     "slotTypes": ["verb_phrase"],
     "topics": ["basic"],
@@ -9,15 +12,22 @@
   },
   {
     "id": "col.go-home",
-    "en": { "verb": "go", "rest": "home" },
+    "en": {
+      "verb": "go",
+      "rest": "home"
+    },
     "ru": "пойти домой",
+    "ruImpf": "ходить домой",
     "slotTypes": ["verb_phrase"],
     "topics": ["basic"],
     "cefr": "A1"
   },
   {
     "id": "col.learn-english",
-    "en": { "verb": "learn", "rest": "English" },
+    "en": {
+      "verb": "learn",
+      "rest": "English"
+    },
     "ru": "учить английский",
     "slotTypes": ["verb_phrase"],
     "topics": ["basic"],
@@ -25,7 +35,10 @@
   },
   {
     "id": "col.speak-russian",
-    "en": { "verb": "speak", "rest": "Russian" },
+    "en": {
+      "verb": "speak",
+      "rest": "Russian"
+    },
     "ru": "говорить по-русски",
     "slotTypes": ["verb_phrase"],
     "topics": ["basic", "armenia"],
@@ -33,7 +46,10 @@
   },
   {
     "id": "col.cook-dinner",
-    "en": { "verb": "cook", "rest": "dinner" },
+    "en": {
+      "verb": "cook",
+      "rest": "dinner"
+    },
     "ru": "готовить ужин",
     "slotTypes": ["verb_phrase"],
     "topics": ["basic"],
@@ -41,7 +57,10 @@
   },
   {
     "id": "col.watch-a-film",
-    "en": { "verb": "watch", "rest": "a film" },
+    "en": {
+      "verb": "watch",
+      "rest": "a film"
+    },
     "ru": "смотреть фильм",
     "slotTypes": ["verb_phrase"],
     "topics": ["basic"],
@@ -49,7 +68,10 @@
   },
   {
     "id": "col.meet-friends",
-    "en": { "verb": "meet", "rest": "friends" },
+    "en": {
+      "verb": "meet",
+      "rest": "friends"
+    },
     "ru": "встречаться с друзьями",
     "slotTypes": ["verb_phrase"],
     "topics": ["basic"],
@@ -57,7 +79,10 @@
   },
   {
     "id": "col.walk-in-the-park",
-    "en": { "verb": "walk", "rest": "in the park" },
+    "en": {
+      "verb": "walk",
+      "rest": "in the park"
+    },
     "ru": "гулять в парке",
     "slotTypes": ["verb_phrase"],
     "topics": ["basic"],
@@ -65,7 +90,10 @@
   },
   {
     "id": "col.work-from-home",
-    "en": { "verb": "work", "rest": "from home" },
+    "en": {
+      "verb": "work",
+      "rest": "from home"
+    },
     "ru": "работать из дома",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa"],
@@ -73,39 +101,58 @@
   },
   {
     "id": "col.check-the-logs",
-    "en": { "verb": "check", "rest": "the logs" },
+    "en": {
+      "verb": "check",
+      "rest": "the logs"
+    },
     "ru": "проверить логи",
+    "ruImpf": "проверять логи",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa"],
     "cefr": "A1"
   },
   {
     "id": "col.test-the-app",
-    "en": { "verb": "test", "rest": "the app" },
+    "en": {
+      "verb": "test",
+      "rest": "the app"
+    },
     "ru": "протестировать приложение",
+    "ruImpf": "тестировать приложение",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa"],
     "cefr": "A1"
   },
   {
     "id": "col.fix-the-bug",
-    "en": { "verb": "fix", "rest": "the bug" },
+    "en": {
+      "verb": "fix",
+      "rest": "the bug"
+    },
     "ru": "исправить баг",
+    "ruImpf": "исправлять баг",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa"],
     "cefr": "A2"
   },
   {
     "id": "col.write-a-report",
-    "en": { "verb": "write", "rest": "a report" },
+    "en": {
+      "verb": "write",
+      "rest": "a report"
+    },
     "ru": "написать отчёт",
+    "ruImpf": "писать отчёт",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa"],
     "cefr": "A1"
   },
   {
     "id": "col.read-the-docs",
-    "en": { "verb": "read", "rest": "the docs" },
+    "en": {
+      "verb": "read",
+      "rest": "the docs"
+    },
     "ru": "читать документацию",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa"],
@@ -113,39 +160,58 @@
   },
   {
     "id": "col.run-the-tests",
-    "en": { "verb": "run", "rest": "the tests" },
+    "en": {
+      "verb": "run",
+      "rest": "the tests"
+    },
     "ru": "запустить тесты",
+    "ruImpf": "запускать тесты",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa"],
     "cefr": "A2"
   },
   {
     "id": "col.send-an-email",
-    "en": { "verb": "send", "rest": "an email" },
+    "en": {
+      "verb": "send",
+      "rest": "an email"
+    },
     "ru": "отправить письмо",
+    "ruImpf": "отправлять письмо",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa", "basic"],
     "cefr": "A1"
   },
   {
     "id": "col.call-the-team",
-    "en": { "verb": "call", "rest": "the team" },
+    "en": {
+      "verb": "call",
+      "rest": "the team"
+    },
     "ru": "позвонить команде",
+    "ruImpf": "звонить команде",
     "slotTypes": ["verb_phrase"],
     "topics": ["qa"],
     "cefr": "A1"
   },
   {
     "id": "col.take-a-taxi",
-    "en": { "verb": "take", "rest": "a taxi" },
+    "en": {
+      "verb": "take",
+      "rest": "a taxi"
+    },
     "ru": "взять такси",
+    "ruImpf": "брать такси",
     "slotTypes": ["verb_phrase"],
     "topics": ["armenia"],
     "cefr": "A1"
   },
   {
     "id": "col.pay-by-card",
-    "en": { "verb": "pay", "rest": "by card" },
+    "en": {
+      "verb": "pay",
+      "rest": "by card"
+    },
     "ru": "платить картой",
     "slotTypes": ["verb_phrase"],
     "topics": ["armenia"],
@@ -153,23 +219,34 @@
   },
   {
     "id": "col.buy-fruit",
-    "en": { "verb": "buy", "rest": "fruit" },
+    "en": {
+      "verb": "buy",
+      "rest": "fruit"
+    },
     "ru": "купить фрукты",
+    "ruImpf": "покупать фрукты",
     "slotTypes": ["verb_phrase"],
     "topics": ["armenia"],
     "cefr": "A1"
   },
   {
     "id": "col.rent-a-flat",
-    "en": { "verb": "rent", "rest": "a flat" },
+    "en": {
+      "verb": "rent",
+      "rest": "a flat"
+    },
     "ru": "снять квартиру",
+    "ruImpf": "снимать квартиру",
     "slotTypes": ["verb_phrase"],
     "topics": ["armenia"],
     "cefr": "A2"
   },
   {
     "id": "col.wait-for-the-bus",
-    "en": { "verb": "wait", "rest": "for the bus" },
+    "en": {
+      "verb": "wait",
+      "rest": "for the bus"
+    },
     "ru": "ждать автобус",
     "slotTypes": ["verb_phrase"],
     "topics": ["armenia"],
@@ -177,16 +254,21 @@
   },
   {
     "id": "col.visit-lake-sevan",
-    "en": { "verb": "visit", "rest": "Lake Sevan" },
+    "en": {
+      "verb": "visit",
+      "rest": "Lake Sevan"
+    },
     "ru": "съездить на Севан",
+    "ruImpf": "ездить на Севан",
     "slotTypes": ["verb_phrase"],
     "topics": ["armenia"],
     "cefr": "A1"
   },
-
   {
     "id": "col.a-coffee",
-    "en": { "text": "a coffee" },
+    "en": {
+      "text": "a coffee"
+    },
     "ru": "кофе",
     "slotTypes": ["noun_phrase"],
     "topics": ["basic"],
@@ -194,7 +276,9 @@
   },
   {
     "id": "col.a-taxi",
-    "en": { "text": "a taxi" },
+    "en": {
+      "text": "a taxi"
+    },
     "ru": "такси",
     "slotTypes": ["noun_phrase"],
     "topics": ["armenia"],
@@ -202,7 +286,9 @@
   },
   {
     "id": "col.a-day-off",
-    "en": { "text": "a day off" },
+    "en": {
+      "text": "a day off"
+    },
     "ru": "выходной",
     "slotTypes": ["noun_phrase"],
     "topics": ["qa"],
@@ -210,7 +296,9 @@
   },
   {
     "id": "col.a-new-laptop",
-    "en": { "text": "a new laptop" },
+    "en": {
+      "text": "a new laptop"
+    },
     "ru": "новый ноутбук",
     "slotTypes": ["noun_phrase"],
     "topics": ["qa"],
@@ -218,7 +306,9 @@
   },
   {
     "id": "col.a-break",
-    "en": { "text": "a break" },
+    "en": {
+      "text": "a break"
+    },
     "ru": "перерыв",
     "slotTypes": ["noun_phrase"],
     "topics": ["qa", "basic"],
@@ -226,7 +316,9 @@
   },
   {
     "id": "col.a-meeting-room",
-    "en": { "text": "a meeting room" },
+    "en": {
+      "text": "a meeting room"
+    },
     "ru": "переговорка",
     "slotTypes": ["noun_phrase"],
     "topics": ["qa"],
@@ -234,7 +326,9 @@
   },
   {
     "id": "col.a-test-server",
-    "en": { "text": "a test server" },
+    "en": {
+      "text": "a test server"
+    },
     "ru": "тестовый сервер",
     "slotTypes": ["noun_phrase"],
     "topics": ["qa"],
@@ -242,7 +336,9 @@
   },
   {
     "id": "col.a-table-for-two",
-    "en": { "text": "a table for two" },
+    "en": {
+      "text": "a table for two"
+    },
     "ru": "столик на двоих",
     "slotTypes": ["noun_phrase"],
     "topics": ["armenia"],
@@ -250,7 +346,9 @@
   },
   {
     "id": "col.a-bottle-of-water",
-    "en": { "text": "a bottle of water" },
+    "en": {
+      "text": "a bottle of water"
+    },
     "ru": "бутылка воды",
     "slotTypes": ["noun_phrase"],
     "topics": ["basic"],
@@ -258,7 +356,9 @@
   },
   {
     "id": "col.a-map-of-yerevan",
-    "en": { "text": "a map of Yerevan" },
+    "en": {
+      "text": "a map of Yerevan"
+    },
     "ru": "карта Еревана",
     "slotTypes": ["noun_phrase"],
     "topics": ["armenia"],
@@ -266,7 +366,9 @@
   },
   {
     "id": "col.a-good-dentist",
-    "en": { "text": "a good dentist" },
+    "en": {
+      "text": "a good dentist"
+    },
     "ru": "хороший стоматолог",
     "slotTypes": ["noun_phrase"],
     "topics": ["armenia"],
@@ -274,7 +376,9 @@
   },
   {
     "id": "col.a-cheap-flat",
-    "en": { "text": "a cheap flat" },
+    "en": {
+      "text": "a cheap flat"
+    },
     "ru": "недорогая квартира",
     "slotTypes": ["noun_phrase"],
     "topics": ["armenia"],
@@ -282,7 +386,9 @@
   },
   {
     "id": "col.a-bus-to-gyumri",
-    "en": { "text": "a bus to Gyumri" },
+    "en": {
+      "text": "a bus to Gyumri"
+    },
     "ru": "автобус до Гюмри",
     "slotTypes": ["noun_phrase"],
     "topics": ["armenia"],
@@ -290,7 +396,9 @@
   },
   {
     "id": "col.an-english-teacher",
-    "en": { "text": "an English teacher" },
+    "en": {
+      "text": "an English teacher"
+    },
     "ru": "учитель английского",
     "slotTypes": ["noun_phrase"],
     "topics": ["basic"],

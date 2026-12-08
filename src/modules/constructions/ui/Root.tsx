@@ -7,11 +7,15 @@ import { loadHistory, packOf, tzOffsetMin } from '../runtime.ts';
 import { ConstructionList } from './ConstructionList.tsx';
 import { KnowTest } from './KnowTest.tsx';
 import { LessonView } from './LessonView.tsx';
+import { Sources } from './Sources.tsx';
 import { Start } from './Start.tsx';
 
 /** Экран модуля: режимы и список конструкций → занятие или «Я это знаю» → обратно. */
 type View =
-  { kind: 'home' } | { kind: 'lesson'; mode: LessonMode } | { kind: 'know'; c: Construction };
+  | { kind: 'home' }
+  | { kind: 'lesson'; mode: LessonMode }
+  | { kind: 'know'; c: Construction }
+  | { kind: 'sources' };
 
 export function Root({ ctx }: { ctx: ModuleContext }) {
   const [view, setView] = useState<View>({ kind: 'home' });
@@ -38,6 +42,7 @@ export function Root({ ctx }: { ctx: ModuleContext }) {
     return <LessonView ctx={ctx} mode={view.mode} tilesMode={tilesMode} onExit={home} />;
   }
   if (view.kind === 'know') return <KnowTest ctx={ctx} construction={view.c} onExit={home} />;
+  if (view.kind === 'sources') return <Sources constructions={pack.constructions} onBack={home} />;
   return (
     <div>
       <Start
@@ -49,8 +54,8 @@ export function Root({ ctx }: { ctx: ModuleContext }) {
       {list.length > 0 && (
         <ConstructionList
           list={list}
-          online={ctx.online()}
           onKnowIt={(c) => setView({ kind: 'know', c })}
+          onSources={() => setView({ kind: 'sources' })}
         />
       )}
     </div>

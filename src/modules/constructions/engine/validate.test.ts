@@ -78,6 +78,7 @@ describe('проверка пакета конструкций', () => {
         bad({ id: 'v.unknown-slot', pattern: [{ slot: 'SUBJ' }, { slot: 'X', finite: true }] }),
         bad({ id: 'v.unused', slots: { ...V.wantTo.slots, EXTRA: { type: 'noun_phrase' } } }),
         bad({ id: 'v.hint', hint: '{NOPE}' }),
+        bad({ id: 'v.forms', hint: '{SUBJ} {a|b} {ACT:dat} {SUBJ:impf}' }),
         bad({
           id: 'v.two-finite',
           pattern: [{ slot: 'SUBJ' }, { verb: 'a', finite: true }, { slot: 'ACT', finite: true }],
@@ -111,6 +112,11 @@ describe('проверка пакета конструкций', () => {
     expect(text).toMatch(/v\.unknown-slot: слот X есть в pattern, но не описан/);
     expect(text).toMatch(/v\.unused: слот EXTRA описан, но не используется/);
     expect(text).toMatch(/v\.hint: в hint неизвестный слот \{NOPE\}/);
+    expect(text).toMatch(/v\.forms: в hint \{a\|b\} нужно 3 формы/);
+    expect(text).toMatch(
+      /v\.forms: в hint \{SUBJ:impf\} — :impf бывает только у глагольного слота/,
+    );
+    expect(text).toMatch(/v\.forms: в hint \{ACT:dat\} — падеж :dat бывает только у подлежащего/);
     expect(text).toMatch(/v\.two-finite: спрягаемый глагол \(finite\) должен быть один/);
     expect(text).toMatch(/v\.no-finite: модификаторам нужен спрягаемый глагол/);
     expect(text).toMatch(/v\.must: у «must» нет прошедшего/);

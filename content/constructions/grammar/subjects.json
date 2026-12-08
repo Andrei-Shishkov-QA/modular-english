@@ -1,8 +1,48 @@
 [
-  { "id": "i", "en": "I", "ru": "я", "person": 1, "number": "sg" },
-  { "id": "you", "en": "you", "ru": "ты", "person": 2, "number": "sg" },
-  { "id": "he", "en": "he", "ru": "он", "person": 3, "number": "sg" },
-  { "id": "she", "en": "she", "ru": "она", "person": 3, "number": "sg" },
-  { "id": "we", "en": "we", "ru": "мы", "person": 1, "number": "pl" },
-  { "id": "they", "en": "they", "ru": "они", "person": 3, "number": "pl" }
+  { "id": "i", "en": "I", "ru": "я", "ruForm": "m", "ruDat": "мне", "person": 1, "number": "sg" },
+  {
+    "id": "you",
+    "en": "you",
+    "ru": "ты",
+    "ruForm": "m",
+    "ruDat": "тебе",
+    "person": 2,
+    "number": "sg"
+  },
+  {
+    "id": "he",
+    "en": "he",
+    "ru": "он",
+    "ruForm": "m",
+    "ruDat": "ему",
+    "person": 3,
+    "number": "sg"
+  },
+  {
+    "id": "she",
+    "en": "she",
+    "ru": "она",
+    "ruForm": "f",
+    "ruDat": "ей",
+    "person": 3,
+    "number": "sg"
+  },
+  {
+    "id": "we",
+    "en": "we",
+    "ru": "мы",
+    "ruForm": "pl",
+    "ruDat": "нам",
+    "person": 1,
+    "number": "pl"
+  },
+  {
+    "id": "they",
+    "en": "they",
+    "ru": "они",
+    "ruForm": "pl",
+    "ruDat": "им",
+    "person": 3,
+    "number": "pl"
+  }
 ]

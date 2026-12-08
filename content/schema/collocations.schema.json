@@ -45,6 +45,10 @@
         "type": "string",
         "minLength": 1
       },
+      "ruImpf": {
+        "type": "string",
+        "minLength": 1
+      },
       "slotTypes": {
         "minItems": 1,
         "type": "array",

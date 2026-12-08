@@ -29,7 +29,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ} готов",
+      "hint": "{SUBJ} {готов|готова|готовы}",
       "listen": {
         "youglish": "I'm ready"
       },
@@ -133,7 +133,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ} занят",
+      "hint": "{SUBJ} {занят|занята|заняты}",
       "listen": {
         "youglish": "I'm busy"
       },
@@ -248,7 +248,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ} уверен",
+      "hint": "{SUBJ} {уверен|уверена|уверены}",
       "listen": {
         "youglish": "are you sure"
       },
