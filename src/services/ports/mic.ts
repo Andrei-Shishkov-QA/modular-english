@@ -16,8 +16,10 @@ export interface MicSession {
   waitForSpeech(opts?: { timeoutMs?: number }): Promise<number | null>;
   /** Текущая громкость 0…1 — для полоски на экране. */
   level(): number;
-  /** Уровень фонового шума, измеренный при открытии. */
+  /** Уровень фонового шума: при открытии, затем — перед каждой фразой. */
   noiseFloor(): number;
+  /** Последнее ожидание: самая громкая точка и порог — чтобы понять, почему «не услышал». */
+  lastAttempt(): { peak: number; limit: number };
   cancel(): void;
   close(): void;
 }
