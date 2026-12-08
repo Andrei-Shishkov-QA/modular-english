@@ -78,17 +78,43 @@
 }
 
 .meter {
-  height: 0.6rem;
-  margin: 0.75rem 0;
-  border-radius: 0.3rem;
+  position: relative;
+  height: 1.2rem;
+  margin: 0.75rem 0 0.25rem;
+  border-radius: 0.6rem;
   background: var(--line);
   overflow: hidden;
 }
 
 .meter div {
   height: 100%;
-  background: var(--ok);
+  background: var(--muted, #888);
   transition: width 0.1s;
+}
+
+.heard div {
+  background: var(--ok);
+}
+
+.mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--fg, #111);
+}
+
+.sens {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.sens input {
+  width: 100%;
+  min-height: 44px;
 }
 
 .phrase {

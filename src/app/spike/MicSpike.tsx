@@ -2,6 +2,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import type { Mic, MicSession } from '@ports/mic';
 import type { Random } from '@ports/random';
+import { limitForSensitivity, meterPos, sensitivityForLimit } from '@shared/onset';
 import { Page } from '@ui/Page';
 import styles from './spike.module.css';
 
@@ -48,6 +49,7 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
   const phrase = useSignal('');
   const listening = useSignal(false);
   const results = useSignal<Attempt[]>([]);
+  const sens = useSignal(5);
 
   useEffect(() => {
     const id = setInterval(() => (level.value = session.value?.level() ?? 0), 100);
@@ -69,6 +71,7 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
       return;
     }
     session.value = r.session;
+    sens.value = sensitivityForLimit(r.session.autoLimit());
     status.value = `Готово. Фон: ${r.session.noiseFloor().toFixed(3)}`;
   }
 
@@ -77,12 +80,14 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
     if (!s || listening.value) return;
     listening.value = true;
     phrase.value = random.pick(PHRASES);
-    const ms = await s.waitForSpeech({ timeoutMs: 8000 });
+    const ms = await s.waitForSpeech({ timeoutMs: 8000, limit: limitForSensitivity(sens.value) });
     results.value = [...results.value, { ms, ...s.lastAttempt() }];
     status.value = `Фон: ${s.noiseFloor().toFixed(3)}`;
     listening.value = false;
   }
 
+  const limit = limitForSensitivity(sens.value);
+  const heard = level.value >= limit;
   const times = results.value.map((r) => r.ms).filter((x): x is number => x !== null);
   return (
     <Page title="Проверка микрофона">
@@ -104,9 +109,27 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
       </p>
       {session.value && (
         <>
-          <div class={styles['meter']} aria-label="Громкость">
-            <div style={{ width: `${Math.min(100, level.value * 400)}%` }} />
+          <label class={styles['sens']}>
+            Чувствительность: {sens.value} из 10
+            <input
+              type="range"
+              min={1}
+              max={10}
+              step={1}
+              value={sens.value}
+              data-testid="mic-sens"
+              onInput={(e) => (sens.value = Number((e.target as HTMLInputElement).value))}
+            />
+          </label>
+          <div class={`${styles['meter']} ${heard ? styles['heard'] : ''}`} aria-label="Громкость">
+            <div style={{ width: `${meterPos(level.value) * 100}%` }} />
+            <span class={styles['mark']} style={{ left: `${meterPos(limit) * 100}%` }} />
           </div>
+          <p class={styles['note']} data-testid="mic-heard">
+            {heard
+              ? 'Слышу голос'
+              : 'Скажите что-нибудь: полоска должна заходить за черту. В тишине — не доходить.'}
+          </p>
           <button
             type="button"
             class={styles['primary']}

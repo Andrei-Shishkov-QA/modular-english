@@ -19,6 +19,7 @@ export function createFakeMic(onsets: (number | null)[] = []): FakeMic {
           waitForSpeech: async () => mic.onsets.shift() ?? null,
           level: () => 0.1,
           noiseFloor: () => 0.01,
+          autoLimit: () => 0.025,
           lastAttempt: () => ({ peak: 0.03, limit: 0.025 }),
           cancel: () => {},
           close: () => {},

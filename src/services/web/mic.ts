@@ -1,5 +1,5 @@
 import type { Mic, MicOpenResult, MicSession } from '@ports/mic';
-import { noiseFloorOf, onsetDetector, rms } from '@shared/onset';
+import { noiseFloorOf, onsetDetector, rms, threshold } from '@shared/onset';
 
 /**
  * Микрофон в браузере (C-91): getUserMedia + анализатор громкости Web Audio.
@@ -69,12 +69,13 @@ export function createWebMic(): Mic {
         level: read,
         noiseFloor: () => floor,
         lastAttempt: () => last,
+        autoLimit: () => threshold(floor),
         async waitForSpeech(opts = {}) {
           cancelled = false;
           const start = performance.now();
           const timeout = opts.timeoutMs ?? 10_000;
           floor = await measure(REFLOOR_MS);
-          const detect = onsetDetector(floor);
+          const detect = onsetDetector(floor, undefined, opts.limit);
           last = { peak: 0, limit: detect.limit };
           while (!cancelled && performance.now() - start < timeout) {
             const level = read();

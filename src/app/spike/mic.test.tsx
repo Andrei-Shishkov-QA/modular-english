@@ -2,7 +2,15 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/preact';
 import { describe, expect, it } from 'vitest';
 import { seededRandom } from '@ports/random';
 import { createFakeMic } from '@services/fake/mic';
-import { noiseFloorOf, onsetDetector, rms, threshold } from '@shared/onset';
+import {
+  limitForSensitivity,
+  meterPos,
+  noiseFloorOf,
+  onsetDetector,
+  rms,
+  sensitivityForLimit,
+  threshold,
+} from '@shared/onset';
 import { attemptText, medianSec, MicSpike } from './MicSpike';
 
 describe('детектор начала речи', () => {
@@ -16,6 +24,21 @@ describe('детектор начала речи', () => {
     expect(threshold(0.01)).toBeCloseTo(0.025);
     // Случай с iPhone: фон 0.055 раньше давал порог 0.165 и голос терялся.
     expect(threshold(0.055)).toBe(0.06);
+  });
+
+  it('ползунок чувствительности ↔ порог; ручной порог важнее авто', () => {
+    expect(limitForSensitivity(1)).toBeCloseTo(0.15);
+    expect(limitForSensitivity(10)).toBeCloseTo(0.005);
+    expect(limitForSensitivity(0)).toBeCloseTo(0.15);
+    for (let s = 1; s <= 10; s++) expect(sensitivityForLimit(limitForSensitivity(s))).toBe(s);
+    expect(sensitivityForLimit(1)).toBe(1);
+    expect(onsetDetector(0.05, undefined, 0.01).limit).toBe(0.01);
+  });
+
+  it('полоска громкости — логарифм, в пределах 0…1', () => {
+    expect(meterPos(0)).toBe(0);
+    expect(meterPos(1)).toBe(1);
+    expect(meterPos(0.03)).toBeCloseTo(0.5);
   });
 
   it('фон — медиана: щелчок не задирает', () => {
@@ -47,6 +70,10 @@ describe('страница проверки микрофона', () => {
     render(<MicSpike mic={createFakeMic([1234, null, 900])} random={seededRandom(1)} />);
     fireEvent.click(screen.getByTestId('mic-open'));
     await screen.findByText(/Готово\. Фон/);
+    // Авто-порог 0.025 → ползунок 6.
+    expect((screen.getByTestId('mic-sens') as HTMLInputElement).value).toBe('6');
+    fireEvent.input(screen.getByTestId('mic-sens'), { target: { value: '2' } });
+    expect(screen.getByText(/Чувствительность: 2 из 10/)).toBeTruthy();
     for (let i = 1; i <= 3; i++) {
       fireEvent.click(screen.getByTestId('mic-try'));
       await waitFor(() =>
