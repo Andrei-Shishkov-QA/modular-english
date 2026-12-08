@@ -36,7 +36,33 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Озвучка фраз курса нейроголосом Google (ADR-0018). Записи хранятся в кэше сборки:
+      # Google озвучивает только новые фразы.
+      - name: Список фраз для озвучки
+        run: node scripts/tts/list-phrases.ts > phrases.json
+      - uses: actions/cache@v4
+        with:
+          path: .tts-cache
+          key: tts-v1-en-US-Neural2-F-${{ hashFiles('content/constructions/**/*.json') }}
+          restore-keys: tts-v1-en-US-Neural2-F-
+      - name: Озвучить новые фразы
+        run: python3 scripts/tts/google_tts.py phrases.json .tts-cache/en-US-Neural2-F en-US-Neural2-F
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+
       - run: npm run build
+      - name: Записи — на сайт
+        run: |
+          mkdir -p dist/audio/en-US-Neural2-F
+          python3 - <<'PY'
+          import json, shutil
+          src, dst = '.tts-cache/en-US-Neural2-F/', 'dist/audio/en-US-Neural2-F/'
+          keys = json.load(open(src + 'manifest.json'))
+          for k in keys: shutil.copy(src + k + '.mp3', dst + k + '.mp3')
+          json.dump(keys, open(dst + 'manifest.json', 'w'))
+          print('записей на сайте:', len(keys))
+          PY
 
       - uses: actions/upload-pages-artifact@v4
         with:
