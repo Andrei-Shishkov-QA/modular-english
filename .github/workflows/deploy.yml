@@ -1,8 +1,10 @@
 name: Deploy
 
-# Публикация на GitHub Pages только по git-тегу vX.Y.Z (ADR-0007): сайт обновляется релизами.
+# Публикация на GitHub Pages: после каждого слияния в main (ADR-0017, временно — пока идёт
+# доводка с телефона) и по тегу vX.Y.Z, как было (ADR-0007).
 on:
   push:
+    branches: [main]
     tags: ['v*.*.*']
 
 permissions:
@@ -23,6 +25,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Тег совпадает с версией в package.json
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
           test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME" \
             || { echo "Тег $GITHUB_REF_NAME не совпадает с версией package.json"; exit 1; }
