@@ -2,6 +2,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import type { Mic, MicSession } from '@ports/mic';
 import type { Random } from '@ports/random';
+import { limitForSensitivity, meterPos, sensitivityForLimit } from '@shared/onset';
 import { Page } from '@ui/Page';
 import styles from './spike.module.css';
 
@@ -25,6 +26,18 @@ export function medianSec(ms: readonly number[]): string {
   return (m / 1000).toFixed(1);
 }
 
+interface Attempt {
+  ms: number | null;
+  peak: number;
+  limit: number;
+}
+
+/** Строка результата: время или «не услышал», и громкость против порога — для настройки. */
+export function attemptText(a: Attempt): string {
+  const head = a.ms === null ? 'не услышал' : `${(a.ms / 1000).toFixed(2)} с`;
+  return `${head} · пик ${a.peak.toFixed(3)} / порог ${a.limit.toFixed(3)}`;
+}
+
 /**
  * Скрытая страница проверки микрофона (#/dev/mic, C-91): ловит ли приложение начало
  * речи без кнопки «Сказал» — на iPhone, в приложении с экрана «Домой».
@@ -35,7 +48,8 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
   const level = useSignal(0);
   const phrase = useSignal('');
   const listening = useSignal(false);
-  const results = useSignal<(number | null)[]>([]);
+  const results = useSignal<Attempt[]>([]);
+  const sens = useSignal(5);
 
   useEffect(() => {
     const id = setInterval(() => (level.value = session.value?.level() ?? 0), 100);
@@ -57,6 +71,7 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
       return;
     }
     session.value = r.session;
+    sens.value = sensitivityForLimit(r.session.autoLimit());
     status.value = `Готово. Фон: ${r.session.noiseFloor().toFixed(3)}`;
   }
 
@@ -65,12 +80,15 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
     if (!s || listening.value) return;
     listening.value = true;
     phrase.value = random.pick(PHRASES);
-    const ms = await s.waitForSpeech({ timeoutMs: 8000 });
-    results.value = [...results.value, ms];
+    const ms = await s.waitForSpeech({ timeoutMs: 8000, limit: limitForSensitivity(sens.value) });
+    results.value = [...results.value, { ms, ...s.lastAttempt() }];
+    status.value = `Фон: ${s.noiseFloor().toFixed(3)}`;
     listening.value = false;
   }
 
-  const times = results.value.filter((x): x is number => x !== null);
+  const limit = limitForSensitivity(sens.value);
+  const heard = level.value >= limit;
+  const times = results.value.map((r) => r.ms).filter((x): x is number => x !== null);
   return (
     <Page title="Проверка микрофона">
       <p>
@@ -91,9 +109,27 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
       </p>
       {session.value && (
         <>
-          <div class={styles['meter']} aria-label="Громкость">
-            <div style={{ width: `${Math.min(100, level.value * 400)}%` }} />
+          <label class={styles['sens']}>
+            Чувствительность: {sens.value} из 10
+            <input
+              type="range"
+              min={1}
+              max={10}
+              step={1}
+              value={sens.value}
+              data-testid="mic-sens"
+              onInput={(e) => (sens.value = Number((e.target as HTMLInputElement).value))}
+            />
+          </label>
+          <div class={`${styles['meter']} ${heard ? styles['heard'] : ''}`} aria-label="Громкость">
+            <div style={{ width: `${meterPos(level.value) * 100}%` }} />
+            <span class={styles['mark']} style={{ left: `${meterPos(limit) * 100}%` }} />
           </div>
+          <p class={styles['note']} data-testid="mic-heard">
+            {heard
+              ? 'Слышу голос'
+              : 'Скажите что-нибудь: полоска должна заходить за черту. В тишине — не доходить.'}
+          </p>
           <button
             type="button"
             class={styles['primary']}
@@ -114,7 +150,7 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
           </p>
           <ol>
             {results.value.map((r, i) => (
-              <li key={i}>{r === null ? 'не услышал' : `${(r / 1000).toFixed(2)} с`}</li>
+              <li key={i}>{attemptText(r)}</li>
             ))}
           </ol>
         </>

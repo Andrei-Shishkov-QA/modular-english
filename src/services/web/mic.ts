@@ -1,5 +1,5 @@
 import type { Mic, MicOpenResult, MicSession } from '@ports/mic';
-import { onsetDetector, rms } from '@shared/onset';
+import { noiseFloorOf, onsetDetector, rms, threshold } from '@shared/onset';
 
 /**
  * Микрофон в браузере (C-91): getUserMedia + анализатор громкости Web Audio.
@@ -7,6 +7,8 @@ import { onsetDetector, rms } from '@shared/onset';
  */
 
 const NOISE_MS = 400;
+/** Перед каждой фразой — короткий замер фона: человек в это время читает подсказку. */
+const REFLOOR_MS = 240;
 const FRAME_MS = 20;
 
 type AudioCtor = typeof AudioContext;
@@ -33,7 +35,7 @@ export function createWebMic(): Mic {
       let stream: MediaStream;
       try {
         stream = await media.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false },
         });
       } catch (e) {
         void ctx.close();
@@ -51,23 +53,34 @@ export function createWebMic(): Mic {
         return rms(buf);
       };
 
-      let floor = 0;
-      for (let t = 0; t < NOISE_MS; t += FRAME_MS) {
-        await wait(FRAME_MS);
-        floor = Math.max(floor, read());
-      }
+      const measure = async (ms: number) => {
+        const levels: number[] = [];
+        for (let t = 0; t < ms; t += FRAME_MS) {
+          await wait(FRAME_MS);
+          levels.push(read());
+        }
+        return noiseFloorOf(levels);
+      };
+      let floor = await measure(NOISE_MS);
+      let last = { peak: 0, limit: 0 };
 
       let cancelled = false;
       const session: MicSession = {
         level: read,
         noiseFloor: () => floor,
+        lastAttempt: () => last,
+        autoLimit: () => threshold(floor),
         async waitForSpeech(opts = {}) {
           cancelled = false;
           const start = performance.now();
           const timeout = opts.timeoutMs ?? 10_000;
-          const detect = onsetDetector(floor);
+          floor = await measure(REFLOOR_MS);
+          const detect = onsetDetector(floor, undefined, opts.limit);
+          last = { peak: 0, limit: detect.limit };
           while (!cancelled && performance.now() - start < timeout) {
-            const at = detect.push(read(), performance.now());
+            const level = read();
+            last.peak = Math.max(last.peak, level);
+            const at = detect.push(level, performance.now());
             if (at !== null) return Math.round(at - start);
             await wait(FRAME_MS);
           }
