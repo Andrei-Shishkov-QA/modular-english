@@ -4,7 +4,7 @@ on:
   push:
     branches: ['tts-samples/**']
 permissions:
-  contents: read
+  contents: write
 jobs:
   google:
     runs-on: ubuntu-latest
@@ -18,3 +18,9 @@ jobs:
         with:
           name: google-samples
           path: out/
+      - name: Положить файлы в ветку tts-out/google (артефакты из песочницы не скачиваются)
+        run: |
+          git config user.name "tts-bot"; git config user.email "tts-bot@users.noreply.github.com"
+          git checkout --orphan tts-out/google
+          git rm -rfq . && git add -f out/ && git commit -qm "Пробы озвучки Google"
+          git push -f origin tts-out/google
