@@ -60,6 +60,25 @@ export default defineConfig({
         globPatterns: ['**/*.{html,js,css,png,svg,webmanifest,json}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // Записи фраз (ADR-0018) не входят в установку: скачиваются, когда фраза впервые
+        // звучит, и дальше играют без интернета.
+        globIgnores: ['audio/**/*.mp3'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/audio\/[^/]+\/manifest\.json$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'phrase-audio-list' },
+          },
+          {
+            urlPattern: /\/audio\/.+\.mp3$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'phrase-audio',
+              expiration: { maxEntries: 20000 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
         // Новая версия включается сразу после скачивания, а не ждёт, пока закроют
         // все окна приложения (на iPhone их почти никогда не закрывают). Страница
         // после этого перезагружается сама (registerType: 'autoUpdate').

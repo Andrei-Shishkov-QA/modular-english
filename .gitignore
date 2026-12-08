@@ -22,3 +22,5 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 *.log
+.tts-cache/
+phrases.json

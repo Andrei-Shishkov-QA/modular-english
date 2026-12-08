@@ -10,6 +10,7 @@ import { createWebFiles } from '@services/web/files';
 import { createWebMic } from '@services/web/mic';
 import { createWebNetwork } from '@services/web/network';
 import { createWebRandom } from '@services/web/random';
+import { createRecordedSpeech } from '@services/web/recorded-speech';
 import { createWebSpeech } from '@services/web/speech';
 import { createWebStorage } from '@services/web/storage';
 
@@ -39,7 +40,8 @@ export function createPlatform(): Platform {
     random: createWebRandom(),
     files: createWebFiles(),
     network: createWebNetwork(),
-    speech: speech.isAvailable() ? speech : undefined,
+    // Фразы курса — записанным нейроголосом, остальное — голосом телефона (ADR-0018).
+    speech: createRecordedSpeech({ base: speech, baseUrl: import.meta.env.BASE_URL }),
     mic: mic.isAvailable() ? mic : undefined,
   };
 }

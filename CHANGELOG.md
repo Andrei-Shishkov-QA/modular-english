@@ -4,6 +4,11 @@
 
 ## [Не выпущено]
 
+## [0.1.3] — 2026-12-09
+
+### Добавлено
+- Фразы курса звучат записанным нейроголосом Google (en-US-Neural2-F) вместо голоса телефона (ADR-0018). Фразы со своими словами из DuoCards пока читает голос телефона.
+
 ## [0.1.2] — 2026-12-08
 
 ### Изменено
@@ -146,6 +151,7 @@
 - E2E: главный экран, манифест, офлайн, страница спайка — на Chromium и WebKit (профиль iPhone 14 Pro Max).
 - Документы: ручной чек-лист релиза, спайк TTS, снимок бэклога в CSV.
 
+[0.1.3]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.0

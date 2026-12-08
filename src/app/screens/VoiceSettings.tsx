@@ -67,6 +67,10 @@ export function VoiceSettings({ app }: { app: App }) {
         </ul>
       )}
       <p class={styles['note']}>Нажмите на голос — он скажет пробную фразу.</p>
+      <p class={styles['note']} data-testid="recorded-note">
+        Фразы курса звучат записанным голосом Google. Голос отсюда читает только фразы с вашими
+        словами из DuoCards.
+      </p>
     </Page>
   );
 }
