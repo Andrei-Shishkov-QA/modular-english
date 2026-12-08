@@ -87,6 +87,23 @@ describe('выбор голоса (ADR-0009)', () => {
     expect(goodVoices(mixed).map((x) => x.id)).not.toContain('other');
   });
 
+  it('улучшенные голоса Apple видны и идут первыми; дубли по имени убраны', () => {
+    const list = [
+      v('com.apple.voice.compact.en-GB.Daniel', 'Daniel', 'en-GB'),
+      v('com.apple.voice.compact.en-US.Samantha', 'Samantha'),
+      v('com.apple.voice.compact.en-GB.Daniel.2', 'Daniel', 'en-GB'),
+      v('com.apple.voice.enhanced.en-US.Evan', 'Evan (Enhanced)'),
+      v('com.apple.voice.premium.en-US.Zoe', 'Zoe'),
+    ];
+    expect(goodVoices(list).map((x) => x.name)).toEqual([
+      'Evan (Enhanced)',
+      'Zoe',
+      'Daniel',
+      'Samantha',
+    ]);
+    expect(pickVoice(list)?.name).toBe('Evan (Enhanced)');
+  });
+
   it('офлайн-голос для отката; на Edge его нет', () => {
     expect(pickOfflineVoice(IPHONE)?.name).toBe('Samantha');
     expect(pickOfflineVoice(EDGE)).toBeNull();

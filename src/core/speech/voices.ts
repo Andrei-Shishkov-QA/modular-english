@@ -13,6 +13,9 @@ export function isToyVoice(v: Voice): boolean {
 
 /** Список хороших голосов по порядку (ADR-0009, п. 1.2). Новые устройства — правка здесь + тест. */
 const GOOD: readonly ((v: Voice) => boolean)[] = [
+  // Скачанные «улучшенные»/«премиум» голоса Apple (Настройки → Устный контент → Голоса).
+  // v0.1.2: раньше их отсекал этот список — Эван (улучшенный) не появлялся в настройках.
+  (v) => /\.(premium|enhanced)\./i.test(v.id) || /(premium|enhanced|улучш)/i.test(v.name),
   (v) => /online \(natural\)/i.test(v.name),
   (v) => /(daniel|samantha)/i.test(v.name) || /(daniel|samantha)/i.test(v.id),
   (v) => /microsoft (david|zira|mark)/i.test(v.name),
@@ -38,7 +41,14 @@ export function usableVoices(all: readonly Voice[]): Voice[] {
 
 /** Только голоса из списка хороших — их показывают в настройках (ADR-0009, «Последствия»). */
 export function goodVoices(all: readonly Voice[]): Voice[] {
-  return usableVoices(all).filter((v) => goodRank(v) < GOOD.length);
+  // iPhone отдаёт один голос дважды (Дэниэл, Саманта) — в списке оставляем по одному.
+  const seen = new Set<string>();
+  return usableVoices(all)
+    .filter((v) => goodRank(v) < GOOD.length)
+    .filter((v) => {
+      const key = `${v.name}|${v.lang}`;
+      return !seen.has(key) && !!seen.add(key);
+    });
 }
 
 /** Выбранный пользователем голос, если есть на устройстве; иначе лучший; иначе null. */
