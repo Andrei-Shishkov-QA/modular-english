@@ -7,7 +7,19 @@ import { Router } from './router';
 import './styles.css';
 
 // Сервис-воркер: кэширует приложение для работы офлайн и тихо обновляет его.
-registerSW({ immediate: true });
+// Приложение с экрана «Домой» на iPhone само почти не проверяет обновления (v0.1.2 не
+// доезжала) — проверяем при каждом возврате в приложение и раз в минуту.
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, reg) {
+    if (!reg) return;
+    const check = () => void reg.update().catch(() => {});
+    setInterval(check, 60_000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') check();
+    });
+  },
+});
 
 const root = document.getElementById('root');
 if (root) {
