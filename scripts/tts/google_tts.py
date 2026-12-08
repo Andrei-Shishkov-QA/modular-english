@@ -1,6 +1,6 @@
 """Озвучка фраз курса голосом Google при сборке (ADR-0018).
 
-python3 scripts/tts/google_tts.py phrases.json <папка> <голос>
+python3 scripts/tts/google_tts.py phrases.json <папка> <голос> [--limit N]
 Озвучивает только фразы, которых ещё нет в папке (кэш сборки), — платим один раз.
 Пишет manifest.json: ключи фраз, у которых есть запись. Ключ — GOOGLE_TTS_KEY;
 без ключа ничего не озвучивает, но manifest собирает из того, что уже есть.
@@ -14,7 +14,11 @@ phrases = json.load(open(phrases_path))
 os.makedirs(out_dir, exist_ok=True)
 path = lambda k: os.path.join(out_dir, k + ".mp3")
 todo = [p for p in phrases if not os.path.exists(path(p["key"]))]
-print(f"фраз: {len(phrases)}, уже озвучено: {len(phrases) - len(todo)}, озвучить: {len(todo)}, "
+missing = len(todo)
+# Проба: не больше N новых фраз за сборку (Андрей: сначала несколько десятков).
+if "--limit" in sys.argv:
+    todo = todo[: int(sys.argv[sys.argv.index("--limit") + 1])]
+print(f"фраз: {len(phrases)}, уже озвучено: {len(phrases) - missing}, озвучить сейчас: {len(todo)}, "
       f"символов: {sum(len(p['en']) for p in todo)}")
 
 

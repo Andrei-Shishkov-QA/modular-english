@@ -40,14 +40,16 @@ jobs:
       # Озвучка фраз курса нейроголосом Google (ADR-0018). Записи хранятся в кэше сборки:
       # Google озвучивает только новые фразы.
       - name: Список фраз для озвучки
-        run: node scripts/tts/list-phrases.ts > phrases.json
+        # Проба: только первые фразы (этап 1) и не больше 40 новых за сборку. Весь курс —
+        # после решения Андрея: убрать --first и --limit.
+        run: node scripts/tts/list-phrases.ts --first > phrases.json
       - uses: actions/cache@v4
         with:
           path: .tts-cache
           key: tts-v1-en-US-Neural2-F-${{ hashFiles('content/constructions/**/*.json') }}
           restore-keys: tts-v1-en-US-Neural2-F-
       - name: Озвучить новые фразы
-        run: python3 scripts/tts/google_tts.py phrases.json .tts-cache/en-US-Neural2-F en-US-Neural2-F
+        run: python3 scripts/tts/google_tts.py phrases.json .tts-cache/en-US-Neural2-F en-US-Neural2-F --limit 40
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
 
