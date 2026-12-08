@@ -1,0 +1,20 @@
+name: TTS samples
+# Пробная озвучка Google (ветки tts-samples/*). Не для main.
+on:
+  push:
+    branches: ['tts-samples/**']
+permissions:
+  contents: read
+jobs:
+  google:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 scripts/tts/google_samples.py
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-samples
+          path: out/
