@@ -4,6 +4,14 @@
 
 ## [Не выпущено]
 
+## [0.1.5] — 2026-12-09
+
+### Добавлено
+- Проверка распознавания: движок Google Speech-to-Text со своим ключом (ключ хранится только на телефоне и не попадает в бэкап). Видно, что распознано, совпало ли и за сколько секунд (ADR-0019).
+
+### Изменено
+- Сайт обновляется примерно через минуту после слияния: проверки не повторяются, они уже прошли в PR.
+
 ## [0.1.4] — 2026-12-09
 
 ### Добавлено
@@ -159,6 +167,7 @@
 - E2E: главный экран, манифест, офлайн, страница спайка — на Chromium и WebKit (профиль iPhone 14 Pro Max).
 - Документы: ручной чек-лист релиза, спайк TTS, снимок бэклога в CSV.
 
+[0.1.5]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.5
 [0.1.4]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.4
 [0.1.3]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.2

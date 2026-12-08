@@ -15,11 +15,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Слияние в main уже прошло все проверки в PR — повторяем их только для тегов (ADR-0017).
   checks:
+    if: startsWith(github.ref, 'refs/tags/')
     uses: ./.github/workflows/ci.yml
 
   build:
     needs: checks
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
