@@ -1,3 +1,4 @@
+import { createFakeAsr } from './asr';
 import { createFakeAuth } from './auth';
 import { createFakeClock } from './clock';
 import { createFakeFiles } from './files';
@@ -14,6 +15,7 @@ export function createFakeServices(opts: { seed?: number; start?: number } = {})
     random: createFakeRandom(opts.seed),
     files: createFakeFiles(),
     mic: createFakeMic(),
+    asr: createFakeAsr(),
     network: createFakeNetwork(),
     auth: createFakeAuth(),
   };

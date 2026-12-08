@@ -58,6 +58,10 @@ export function Home({ app }: { app: App }) {
         <a href="#/dev/data">Служебное: тестовые данные</a> ·{' '}
         <a href="#/dev/mic" data-testid="mic-link">
           проверка микрофона
+        </a>{' '}
+        ·{' '}
+        <a href="#/dev/asr" data-testid="asr-link">
+          проверка распознавания
         </a>
       </p>
     </Page>
