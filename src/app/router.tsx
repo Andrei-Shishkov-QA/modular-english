@@ -5,6 +5,7 @@ import { Home } from './screens/Home';
 import { ModuleScreen } from './screens/ModuleScreen';
 import { VoiceSettings } from './screens/VoiceSettings';
 import { Words } from './screens/Words';
+import { AsrSpike } from './spike/AsrSpike';
 import { MicSpike } from './spike/MicSpike';
 import { TtsSpike } from './spike/TtsSpike';
 
@@ -32,6 +33,8 @@ export function Router({ app }: { app: App }) {
       return <ModuleScreen app={app} id="constructions" title="Конструкции" />;
     case '/settings/voice':
       return <VoiceSettings app={app} />;
+    case '/dev/asr': // проверка распознавания речи (ADR-0019, C-28)
+      return <AsrSpike asr={app.platform.asr} random={app.platform.random} />;
     case '/dev/mic': // проверка микрофона: начало речи без кнопки «Сказал» (C-91)
       return <MicSpike mic={app.platform.mic} random={app.platform.random} />;
     case '/dev/data': // скрытая страница тестовых данных для проверки бэкапа

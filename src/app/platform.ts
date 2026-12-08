@@ -1,5 +1,6 @@
 import type { Clock } from '@ports/clock';
 import type { Files } from '@ports/files';
+import type { Asr } from '@ports/asr';
 import type { Mic } from '@ports/mic';
 import type { Network } from '@ports/network';
 import type { Random } from '@ports/random';
@@ -7,6 +8,7 @@ import type { Speech } from '@ports/speech';
 import type { Storage } from '@ports/storage';
 import { createWebClock } from '@services/web/clock';
 import { createWebFiles } from '@services/web/files';
+import { createAppleAsr } from '@services/web/asr-apple';
 import { createWebMic } from '@services/web/mic';
 import { createWebNetwork } from '@services/web/network';
 import { createWebRandom } from '@services/web/random';
@@ -29,6 +31,8 @@ export interface Platform {
   speech: Speech | undefined;
   /** Необязательный: начало речи по громкости (C-91). */
   mic: Mic | undefined;
+  /** Необязательный: распознавание речи (ADR-0019). */
+  asr: Asr | undefined;
 }
 
 export function createPlatform(): Platform {
@@ -43,5 +47,9 @@ export function createPlatform(): Platform {
     // Фразы курса — записанным нейроголосом, остальное — голосом телефона (ADR-0018).
     speech: createRecordedSpeech({ base: speech, baseUrl: import.meta.env.BASE_URL }),
     mic: mic.isAvailable() ? mic : undefined,
+    asr: (() => {
+      const a = createAppleAsr();
+      return a.isAvailable() ? a : undefined;
+    })(),
   };
 }

@@ -4,6 +4,14 @@
 
 ## [Не выпущено]
 
+## [0.1.4] — 2026-12-09
+
+### Добавлено
+- Страница проверки распознавания речи (внизу главной → «проверка распознавания»): распознаёт ли телефон сказанную фразу (ADR-0019).
+
+### Изменено
+- Правило «нейросетей в приложении нет» отменено (ADR-0019): нейросети разрешены, ключи — не в коде.
+
 ## [0.1.3] — 2026-12-09
 
 ### Добавлено
@@ -151,6 +159,7 @@
 - E2E: главный экран, манифест, офлайн, страница спайка — на Chromium и WebKit (профиль iPhone 14 Pro Max).
 - Документы: ручной чек-лист релиза, спайк TTS, снимок бэклога в CSV.
 
+[0.1.4]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.4
 [0.1.3]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.1
