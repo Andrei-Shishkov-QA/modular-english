@@ -1,6 +1,7 @@
-import type { Modifier, ModifierInfo, Part, Variant } from '../content-schema.ts';
+import type { Modifier, ModifierInfo, Part, RuVerb, Variant } from '../content-schema.ts';
 import { nounPhrase, type Filler, type SubjectFiller } from './fillers.ts';
 import { MODALS, verbForm, type IrregularTable } from './morphology.ts';
+import { hintFor } from './hint-ru.ts';
 import { normalizeAnswer } from './normalize.ts';
 
 /**
@@ -11,6 +12,8 @@ import { normalizeAnswer } from './normalize.ts';
 export interface Grammar {
   irregular: IrregularTable;
   modifiers: readonly ModifierInfo[];
+  /** Формы русских глаголов для подсказки (ADR-0021); нет — подсказка в начальной форме. */
+  ruVerbs?: ReadonlyMap<string, RuVerb>;
 }
 
 export interface Assembled {
@@ -136,40 +139,4 @@ export function assemble(
   const body = words.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
   const en = capitalize(body) + (question ? '?' : '.');
   return { en, hint: hintFor(variant, fillers, mods, grammar), promptKey: normalizeAnswer(en) };
-}
-
-/**
- * Русская подсказка (C-44, v0.1.1): «[вчера] мы [не] готовы?».
- * Плейсхолдеры: {SLOT}, {SUBJ:dat}, {ACT:impf}, {м|ж|мн}. «[не]» — сразу после подлежащего,
- * если подсказка с него начинается; «[вчера]» — в начале; вопрос — «?» в конце.
- */
-function hintFor(
-  variant: Variant,
-  fillers: Readonly<Record<string, Filler>>,
-  mods: readonly Modifier[],
-  grammar: Grammar,
-): string {
-  const subject = Object.values(fillers).find((f): f is SubjectFiller => f.kind === 'subject');
-  const formIndex = { m: 0, f: 1, pl: 2 }[subject?.subject.ruForm ?? 'm'];
-  const info = (m: Modifier) => grammar.modifiers.find((x) => x.id === m)?.hintRu ?? m;
-  const neg = mods.includes('neg') ? `[${info('neg')}]` : '';
-  let negPlaced = false;
-  const body = variant.hint.replace(/\{([^}]*)\}/g, (whole, inner: string, at: number) => {
-    if (inner.includes('|')) return inner.split('|')[formIndex] ?? whole;
-    const [slot = '', kase] = inner.split(':');
-    const f = fillers[slot];
-    if (!f) return whole;
-    if (f.kind === 'vp' && kase === 'impf' && !mods.includes('past')) return f.ruImpf ?? f.ru;
-    if (f.kind !== 'subject') return f.ru;
-    const text = kase === 'dat' ? f.subject.ruDat : f.subject.ru;
-    if (at === 0 && neg) {
-      negPlaced = true;
-      return `${text} ${neg}`;
-    }
-    return text;
-  });
-  const head = [mods.includes('past') ? `[${info('past')}]` : '', negPlaced ? '' : neg]
-    .filter(Boolean)
-    .join(' ');
-  return `${head ? `${head} ` : ''}${body}${mods.includes('q') ? info('q') : ''}`;
 }

@@ -3,6 +3,7 @@ import type {
   Construction,
   Irregular,
   ModifierInfo,
+  RuVerb,
   Subject,
   Variant,
 } from '../content-schema.ts';
@@ -38,7 +39,25 @@ const MODS: ModifierInfo[] = [
   { id: 'past', marker: '[YESTERDAY]', hintRu: 'вчера' },
 ];
 
-export const GRAMMAR: Grammar = { irregular: irregularTable(IRREGULAR), modifiers: MODS };
+/** Русские глаголы для подсказки (ADR-0021): только нужные тестам. */
+const RU_VERBS: RuVerb[] = [
+  { inf: 'хотеть', pres: ['хочу', 'хочешь', 'хочет', 'хотим', 'хотите', 'хотят'] },
+  { inf: 'быть', pres: ['', '', '', '', '', ''], past: ['был', 'была', 'были'] },
+  {
+    inf: 'проверять',
+    pres: ['проверяю', 'проверяешь', 'проверяет', 'проверяем', 'проверяете', 'проверяют'],
+  },
+  {
+    inf: 'проверить',
+    fut: ['проверю', 'проверишь', 'проверит', 'проверим', 'проверите', 'проверят'],
+  },
+];
+
+export const GRAMMAR: Grammar = {
+  irregular: irregularTable(IRREGULAR),
+  modifiers: MODS,
+  ruVerbs: new Map(RU_VERBS.map((v) => [v.inf, v])),
+};
 
 const variant = (v: Omit<Variant, 'examples'>): Variant => ({ ...v, examples: [] });
 
@@ -48,14 +67,14 @@ export const V = {
     pattern: [{ slot: 'SUBJ' }, { verb: 'want', finite: true }, { text: 'to' }, { slot: 'ACT' }],
     slots: { SUBJ: { type: 'subject' }, ACT: { type: 'verb_phrase' } },
     modifiers: ['neg', 'q', 'past'],
-    hint: '{SUBJ} хотеть {ACT}',
+    hint: '{SUBJ} {~хотеть} {ACT:neg}',
   }),
   beReady: variant({
     id: 'cx.be-adj.ready',
     pattern: [{ slot: 'SUBJ' }, { verb: 'be', finite: true }, { text: 'ready' }],
     slots: { SUBJ: { type: 'subject' } },
     modifiers: ['neg', 'q', 'past'],
-    hint: '{SUBJ} готов',
+    hint: '{SUBJ} {не} {~быть} {готов|готова|готовы}',
   }),
   can: variant({
     id: 'cx.can.base',

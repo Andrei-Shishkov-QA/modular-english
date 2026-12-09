@@ -38,7 +38,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ} хотеть {ACT}",
+      "hint": "{SUBJ} {~хотеть} {ACT:neg}",
       "listen": {
         "youglish": "I want to"
       },

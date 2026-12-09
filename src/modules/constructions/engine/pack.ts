@@ -4,6 +4,7 @@ import {
   type Collocation,
   type Construction,
   type ModifierInfo,
+  type RuVerb,
   type Subject,
   type Variant,
 } from '../content-schema.ts';
@@ -37,6 +38,7 @@ export function kindOf(path: string): FileKind | null {
   if (path === 'grammar/subjects.json') return 'subjects';
   if (path === 'grammar/modifiers.json') return 'modifiers';
   if (path === 'grammar/irregular-verbs.json') return 'irregular-verbs';
+  if (path === 'grammar/ru-verbs.json') return 'ru-verbs';
   return null;
 }
 
@@ -62,6 +64,7 @@ export function readPack(files: readonly ContentFile[]): {
   let subjects: Subject[] = [];
   let modifiers: ModifierInfo[] = [];
   let irregular: Grammar['irregular'] = new Map();
+  let ruVerbs: NonNullable<Grammar['ruVerbs']> = new Map();
 
   for (const f of files) {
     const kind = kindOf(f.path);
@@ -78,10 +81,11 @@ export function readPack(files: readonly ContentFile[]): {
     if (kind === 'subjects') subjects = r.data as Subject[];
     if (kind === 'modifiers') modifiers = r.data as ModifierInfo[];
     if (kind === 'irregular-verbs') irregular = irregularTable(r.data as never);
+    if (kind === 'ru-verbs') ruVerbs = new Map((r.data as RuVerb[]).map((v) => [v.inf, v]));
   }
   constructions.sort(studyOrder);
   return {
-    pack: { constructions, collocations, subjects, grammar: { irregular, modifiers } },
+    pack: { constructions, collocations, subjects, grammar: { irregular, modifiers, ruVerbs } },
     errors,
   };
 }

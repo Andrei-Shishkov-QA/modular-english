@@ -113,7 +113,7 @@ describe('генератор заданий', () => {
     const [t] = session(1, 1);
     expect(t).toMatchObject({ variantId: 'cx.want-to.base', isNew: true });
     expect(t?.lexiconRefs).toHaveLength(1);
-    expect(t?.hint).toContain('хотеть');
+    expect(t?.hint).toMatch(/хоч|хотел/);
   });
 
   it('нечем заполнить слот — null; комбинации кончились — null, без бесконечного цикла', () => {

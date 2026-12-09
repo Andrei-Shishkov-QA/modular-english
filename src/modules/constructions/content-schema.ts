@@ -110,6 +110,10 @@ export const collocationSchema = z.strictObject({
   ru: z.string().min(1),
   /** Несовершенный вид — для привычного и длящегося: «проверять логи» (`{ACT:impf}` в hint). */
   ruImpf: z.string().min(1).optional(),
+  /** Род существительного для согласования: «нужен ноутбук», «нужна квартира» (v0.2). */
+  ruGender: z.enum(['m', 'f', 'n', 'pl']).optional(),
+  /** Винительный падеж, если отличается: «хотел бы бутылку воды». */
+  ruAcc: z.string().min(1).optional(),
   slotTypes: z.array(z.enum(['verb_phrase', 'noun_phrase'])).min(1),
   topics: z.array(z.string()).optional(),
   cefr: z.enum(['A1', 'A2', 'B1', 'B2']).optional(),
@@ -143,12 +147,25 @@ export const irregularSchema = z.strictObject({
   ing: z.string().optional(),
 });
 
+/** Формы русского глагола для естественной подсказки (v0.2, ADR-0021). */
+const six = z.array(z.string()).length(6);
+export const ruVerbSchema = z.strictObject({
+  inf: z.string().min(1),
+  /** Настоящее: я, ты, он/она, мы, вы, они. */
+  pres: six.optional(),
+  /** Будущее совершенного вида — в том же порядке. */
+  fut: six.optional(),
+  /** Прошедшее: м, ж, мн. Нет — по правилу «-ть → -л». */
+  past: z.array(z.string()).length(3).optional(),
+});
+
 export const FILE_SCHEMAS = {
   construction: constructionSchema,
   collocations: z.array(collocationSchema),
   subjects: z.array(subjectSchema),
   modifiers: z.array(modifierSchema),
   'irregular-verbs': z.array(irregularSchema),
+  'ru-verbs': z.array(ruVerbSchema),
 } as const;
 
 export type Part = z.infer<typeof partSchema>;
@@ -159,6 +176,7 @@ export type Collocation = z.infer<typeof collocationSchema>;
 export type Subject = z.infer<typeof subjectSchema>;
 export type ModifierInfo = z.infer<typeof modifierSchema>;
 export type Irregular = z.infer<typeof irregularSchema>;
+export type RuVerb = z.infer<typeof ruVerbSchema>;
 export type Modifier = (typeof MODIFIERS)[number];
 export type Frequency = (typeof FREQUENCIES)[number];
 export type VerbForm = (typeof VERB_FORMS)[number];

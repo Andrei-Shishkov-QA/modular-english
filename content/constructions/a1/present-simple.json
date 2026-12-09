@@ -31,7 +31,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ} {ACT:impf}",
+      "hint": "{SUBJ} {ACT:pres}",
       "listen": {
         "youglish": "I usually"
       },
