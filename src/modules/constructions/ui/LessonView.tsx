@@ -21,6 +21,8 @@ type View =
 export function LessonView(props: {
   ctx: ModuleContext;
   mode: LessonMode;
+  /** Занятие на одну конструкцию (из карточки). */
+  focus?: string;
   tilesMode: boolean;
   onExit: () => void;
 }) {
@@ -58,7 +60,7 @@ export function LessonView(props: {
     let alive = true;
     void (async () => {
       await ctx.core.sessions.start({ mode: props.mode, onTimeUp: () => (timeUp.current = true) });
-      const input = await lessonInput(ctx, props.mode);
+      const input = await lessonInput(ctx, props.mode, props.focus);
       await refreshWords();
       if (!alive) return;
       lesson.current = createLesson(input);

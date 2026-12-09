@@ -31,7 +31,11 @@ export async function loadHistory(ctx: ModuleContext): Promise<Attempt[]> {
 }
 
 /** Всё для плана занятия. Вызывать после sessions.start — случайность берётся из зерна занятия. */
-export async function lessonInput(ctx: ModuleContext, mode: LessonMode): Promise<LessonInput> {
+export async function lessonInput(
+  ctx: ModuleContext,
+  mode: LessonMode,
+  focus?: string,
+): Promise<LessonInput> {
   const history = await loadHistory(ctx);
   const due = await ctx.core.scheduler.due();
   return {
@@ -43,6 +47,7 @@ export async function lessonInput(ctx: ModuleContext, mode: LessonMode): Promise
     random: ctx.core.sessions.random('lesson'),
     seen: new Set(history.map((a) => a.promptKey)),
     tzOffsetMin: tzOffsetMin(ctx),
+    ...(focus ? { focus } : {}),
   };
 }
 

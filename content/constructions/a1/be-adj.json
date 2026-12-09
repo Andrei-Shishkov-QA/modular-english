@@ -7,8 +7,9 @@
   "frequency": "core",
   "title": "Какой ты: готов, занят",
   "grammar": "be + прилагательное",
+  "formula": "кто + am / is / are + какой",
   "meaning": "Сказать, какой кто-то или в каком он состоянии.",
-  "explanation": "Глагол be меняется по лицу: I am, he is, they are; в прошедшем — was/were. Вопрос — перестановкой: Are you ready?",
+  "explanation": "По-русски «я готов» — без глагола, по-английски без am / is / are нельзя: не «I ready», а I am ready. В прошедшем — was / were. Вопрос — перестановкой: Are you ready?",
   "variants": [
     {
       "id": "cx.be-adj.ready",

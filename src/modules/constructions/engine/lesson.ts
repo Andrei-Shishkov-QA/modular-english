@@ -35,6 +35,8 @@ export interface LessonInput {
   /** Фразы, которые уже были (promptKey) — для «новых фраз» (C-47). */
   seen: ReadonlySet<string>;
   tzOffsetMin?: number;
+  /** Занятие на одну конструкцию (v0.2, карточка): только её разновидности, включая выученные. */
+  focus?: string;
 }
 
 export interface Planned {
@@ -88,7 +90,10 @@ export function createLesson(input: LessonInput) {
   let introduced = false;
   const turns = new Map<string, number>();
   const retries: { variantId: string; exclude: readonly string[]; at: number }[] = [];
-  const progress = () => overview(pack.constructions, attempts, input.tzOffsetMin ?? 0);
+  const progress = () => {
+    const all = overview(pack.constructions, attempts, input.tzOffsetMin ?? 0);
+    return input.focus ? all.filter((p) => p.construction.id === input.focus) : all;
+  };
 
   const warmup = pick
     .shuffle(
@@ -152,7 +157,7 @@ export function createLesson(input: LessonInput) {
   function fromMain(list: ConstructionProgress[]): Planned | null {
     const order = new Map(pack.constructions.map((c, i) => [c.id, i]));
     const active = list
-      .filter((p) => p.stage >= 1 && p.stage <= 3)
+      .filter((p) => p.stage >= 1 && (p.stage <= 3 || input.focus !== undefined))
       .sort(
         (a, b) =>
           a.stage - b.stage ||
