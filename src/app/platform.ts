@@ -9,6 +9,7 @@ import type { Storage } from '@ports/storage';
 import { createWebClock } from '@services/web/clock';
 import { createWebFiles } from '@services/web/files';
 import { createAppleAsr } from '@services/web/asr-apple';
+import { createGoogleAsr } from '@services/web/asr-google';
 import { createWebMic } from '@services/web/mic';
 import { createWebNetwork } from '@services/web/network';
 import { createWebRandom } from '@services/web/random';
@@ -33,6 +34,8 @@ export interface Platform {
   mic: Mic | undefined;
   /** Необязательный: распознавание речи (ADR-0019). */
   asr: Asr | undefined;
+  /** Распознавание Google со своим ключом (ADR-0019): ключ берётся из настроек устройства. */
+  googleAsr: (getKey: () => Promise<string | undefined>) => Asr;
 }
 
 export function createPlatform(): Platform {
@@ -51,5 +54,6 @@ export function createPlatform(): Platform {
       const a = createAppleAsr();
       return a.isAvailable() ? a : undefined;
     })(),
+    googleAsr: (getKey) => createGoogleAsr({ getKey }),
   };
 }
