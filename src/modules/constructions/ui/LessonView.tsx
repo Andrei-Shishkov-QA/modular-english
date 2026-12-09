@@ -3,6 +3,7 @@ import type { ModuleContext, Pos } from '@core/api';
 import { createLesson, type Lesson, type LessonMode, type Planned } from '../engine/lesson.ts';
 import { lessonInput, loadUserWords, packOf, recordOutcome, type Outcome } from '../runtime.ts';
 import { Intro } from './Intro.tsx';
+import { StageIntro } from './StageSheet.tsx';
 import s from './lesson.module.css';
 import { speaker } from './speak.ts';
 import { Summary, type Done } from './Summary.tsx';
@@ -12,9 +13,13 @@ import { TaskCard } from './TaskCard.tsx';
  * Занятие (C-48, ADR-0014 §4): сессию открывает ядро; на конце времени текущее задание
  * доделывается, потом итог; «ещё 3 минуты» — по кнопке. Результат — только в журнал.
  */
+/** Настройка пользователя: конструкция → последний объяснённый этап. */
+const SEEN_KEY = 'constructions.stageSeen';
+
 type View =
   | { kind: 'loading' }
   | { kind: 'intro'; planned: Planned }
+  | { kind: 'stage'; planned: Planned }
   | { kind: 'task'; planned: Planned }
   | { kind: 'summary' };
 
@@ -37,6 +42,8 @@ export function LessonView(props: {
   const [notice, setNotice] = useState<string | null>(null);
   // После первого удачного распознавания следующие задания слушают сами (ADR-0020).
   const [autoListen, setAutoListen] = useState(false);
+  // Какой этап каждой конструкции уже объяснён экраном «Новый этап» (v0.2).
+  const seen = useRef<Record<string, number>>({});
   const say = useMemo(() => speaker(ctx, setNotice), [ctx]);
   const random = useMemo(() => ctx.services.random.fork('tiles'), [ctx]);
 
@@ -53,7 +60,14 @@ export function LessonView(props: {
     const elapsed = s0.plannedMs + s0.extendedMs - ctx.core.sessions.timeLeftMs();
     const p = l.next(elapsed);
     if (!p) return setView({ kind: 'summary' });
-    setView(p.intro ? { kind: 'intro', planned: p } : { kind: 'task', planned: p });
+    const fresh = p.stage.stage > (seen.current[p.construction.id] ?? 0);
+    setView(
+      p.intro
+        ? { kind: 'intro', planned: p }
+        : fresh
+          ? { kind: 'stage', planned: p }
+          : { kind: 'task', planned: p },
+    );
   };
 
   useEffect(() => {
@@ -62,6 +76,7 @@ export function LessonView(props: {
       await ctx.core.sessions.start({ mode: props.mode, onTimeUp: () => (timeUp.current = true) });
       const input = await lessonInput(ctx, props.mode, props.focus);
       await refreshWords();
+      seen.current = (await ctx.core.settings.get<Record<string, number>>(SEEN_KEY)) ?? {};
       if (!alive) return;
       lesson.current = createLesson(input);
       advance();
@@ -89,6 +104,12 @@ export function LessonView(props: {
     await ctx.core.lexicon.setPos(id, pos);
     lesson.current?.setUserWords(await refreshWords());
     advance();
+  };
+
+  const stageSeen = (p: Planned) => {
+    seen.current = { ...seen.current, [p.construction.id]: p.stage.stage };
+    void ctx.core.settings.set(SEEN_KEY, seen.current);
+    setView({ kind: 'task', planned: p });
   };
 
   const finish = async () => {
@@ -126,6 +147,9 @@ export function LessonView(props: {
           say={say}
           onNext={() => setView({ kind: 'task', planned: view.planned })}
         />
+      )}
+      {view.kind === 'stage' && (
+        <StageIntro planned={view.planned} onNext={() => stageSeen(view.planned)} />
       )}
       {view.kind === 'task' && (
         <TaskCard

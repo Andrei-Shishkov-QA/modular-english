@@ -1,0 +1,176 @@
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.top p,
+.sheet p,
+.intro p {
+  margin: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.chip svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.label {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.say {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.tag.fresh {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tags:empty {
+  display: none;
+}
+
+.hint {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.hintToggle {
+  display: flex;
+  justify-content: space-between;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.formula {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(0 0 0 / 35%);
+}
+
+.sheet,
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  max-height: 90vh;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 1.25rem 1.4rem calc(env(safe-area-inset-bottom) + 1.5rem);
+  border-radius: 1.6rem 1.6rem 0 0;
+  background: var(--surface);
+}
+
+.intro {
+  padding-top: 1rem;
+}
+
+.caps {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.h {
+  margin: -0.5rem 0 0;
+  font-size: 1.5rem;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.block .caps {
+  color: var(--muted);
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.steps li {
+  margin-bottom: 0.3rem;
+}
+
+.primary {
+  min-height: 3.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
