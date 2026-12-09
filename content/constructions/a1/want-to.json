@@ -5,7 +5,8 @@
   "type": "verb_pattern",
   "priority": 5,
   "frequency": "core",
-  "title": "want to + глагол",
+  "title": "Что ты хочешь сделать",
+  "grammar": "want to + глагол",
   "meaning": "Чего хочу сделать.",
   "explanation": "want to + глагол: I want to go home. Отрицание и вопрос — через do/does/did: Do you want to…?",
   "variants": [

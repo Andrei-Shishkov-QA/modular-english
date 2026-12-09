@@ -88,7 +88,10 @@ export const constructionSchema = z.strictObject({
   evolvesTo: z
     .array(z.strictObject({ id, cefr: z.enum(['A1', 'A2', 'B1', 'B2']), note: z.string().min(1) }))
     .optional(),
+  /** Название человеческими словами: «Какой ты: готов, занят» (v0.2). */
   title: z.string().min(1),
+  /** Грамматическое название: «be + прилагательное». */
+  grammar: z.string().min(1).optional(),
   meaning: z.string().min(1),
   explanation: z.string().min(1),
   variants: z.array(variantSchema).min(1),

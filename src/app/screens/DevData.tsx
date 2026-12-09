@@ -28,7 +28,7 @@ export function DevData({ app }: { app: App }) {
   }
 
   return (
-    <Page title="Тестовые данные">
+    <Page title="Тестовые данные" back={{ href: '#/settings', label: 'Настройки' }}>
       <p class={styles['note']}>
         Служебная страница для проверки бэкапа. Профиль: {app.user.value.id}
       </p>
@@ -48,9 +48,6 @@ export function DevData({ app }: { app: App }) {
       </div>
       <p role="status" data-testid="dev-status">
         {status.value}
-      </p>
-      <p>
-        <a href="#/">← На главный экран</a>
       </p>
     </Page>
   );

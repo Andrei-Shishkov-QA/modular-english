@@ -5,7 +5,8 @@
   "type": "verb_pattern",
   "priority": 7,
   "frequency": "common",
-  "title": "like + глагол с -ing",
+  "title": "Что ты любишь делать",
+  "grammar": "like + глагол с -ing",
   "meaning": "Что люблю делать.",
   "explanation": "like + действие с -ing: I like cooking. Отрицание и вопрос — через do/does/did: Do you like cooking?",
   "variants": [

@@ -4,6 +4,10 @@ import { packOf } from './runtime.ts';
 import { Root } from './ui/Root.tsx';
 import { readPack, type ConstructionsPack } from './engine/pack.ts';
 import { validatePack } from './engine/validate.ts';
+import type { LessonMode } from './engine/lesson.ts';
+
+const MODES: readonly LessonMode[] = ['normal', 'short', 'review'];
+const lessonMode = (m: unknown): LessonMode | undefined => MODES.find((x) => x === m);
 
 /**
  * Модуль конструкций (ADR-0004, ADR-0014, ADR-0015): пакет контента, занятие и экраны.
@@ -28,8 +32,10 @@ export const constructionsModule: LearningModule = {
     }
   },
 
-  mount(target, ctx) {
-    render(h(Root, { ctx }), target);
+  mount(target, ctx, params) {
+    // С главной можно сразу открыть занятие: { view: 'lesson', mode: 'normal' | 'short' | 'review' }.
+    const mode = params.view === 'lesson' ? lessonMode(params['mode']) : undefined;
+    render(h(Root, { ctx, ...(mode ? { start: mode } : {}) }), target);
     return () => render(null, target);
   },
 };

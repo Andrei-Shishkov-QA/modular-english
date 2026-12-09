@@ -77,6 +77,10 @@
       "type": "string",
       "minLength": 1
     },
+    "grammar": {
+      "type": "string",
+      "minLength": 1
+    },
     "meaning": {
       "type": "string",
       "minLength": 1

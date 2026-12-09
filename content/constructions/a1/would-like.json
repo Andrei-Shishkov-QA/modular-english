@@ -5,7 +5,8 @@
   "type": "formula",
   "priority": 8,
   "frequency": "common",
-  "title": "would like (I'd like…, Would you like…?)",
+  "title": "Вежливо попросить",
+  "grammar": "would like (I'd like…, Would you like…?)",
   "meaning": "Вежливо попросить или предложить.",
   "explanation": "I'd like = I would like, вежливое «хочу». Would you like…? — вежливое предложение.",
   "variants": [

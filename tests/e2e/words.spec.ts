@@ -35,6 +35,8 @@ test('импорт Duocards: отчёт, без дублей, подтвержд
     page.getByTestId('word-row').filter({ hasText: 'requirement' }).getByText('угадано'),
   ).toBeVisible();
 
-  await page.getByRole('link', { name: '← На главный экран' }).click();
+  await page.getByTestId('back').click();
+  await expect(page.getByTestId('words-link')).toContainText('18');
+  await page.getByTestId('settings-link').click();
   await expect(page.getByTestId('data-counts')).toContainText('слов: 18');
 });

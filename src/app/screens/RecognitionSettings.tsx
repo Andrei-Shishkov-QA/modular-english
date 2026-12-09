@@ -112,10 +112,7 @@ export function RecognitionSettings(props: {
 
   const count = (g: Grade) => tries.value.filter((t) => t.grade === g).length;
   return (
-    <Page title="Распознавание речи">
-      <p>
-        <a href="#/">← На главную</a>
-      </p>
+    <Page title="Распознавание речи" back={{ href: '#/settings', label: 'Настройки' }}>
       <fieldset class={styles['sens']} data-testid="asr-engines">
         <legend>Чем распознавать</legend>
         {choices.map((c) => (

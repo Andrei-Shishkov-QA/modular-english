@@ -41,8 +41,8 @@ test('занятие от начала до итога: знакомство →
   await expect(page.getByTestId('start')).toBeVisible();
   await expect(list.first()).toHaveAttribute('data-stage', '1');
 
-  // всё записано в журнал ядра — видно на главном экране
-  await page.goto('./#/');
+  // всё записано в журнал ядра — видно в настройках («Мои данные»)
+  await page.goto('./#/settings');
   await expect(page.getByTestId('data-counts')).toContainText('Попыток: 2');
 });
 
@@ -56,4 +56,23 @@ test('модуль работает офлайн после первого от�
   await page.reload();
   await expect(page.getByTestId('start')).toBeVisible();
   await expect(page.getByTestId('module-inactive')).toHaveCount(0);
+});
+
+test('главная: тема и цвет меняются и сохраняются', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('data-scheme', 'sunset');
+  await page.getByTestId('settings-link').click();
+  await page.getByRole('radio', { name: 'Тёмная' }).click();
+  await page.getByRole('radio', { name: 'Океан' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-scheme', 'ocean');
+  await page.waitForTimeout(300); // запись в IndexedDB — асинхронная
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-scheme', 'ocean');
+});
+
+test('главная: «Начать занятие» сразу открывает занятие', async ({ page }) => {
+  await page.goto('./');
+  await page.getByTestId('lesson-link').click();
+  await expect(page.getByTestId('intro')).toBeVisible();
 });
