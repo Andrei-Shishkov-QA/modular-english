@@ -75,6 +75,8 @@ jobs:
 
   deploy:
     needs: build
+    # Без этого выкладка пропускается, когда проверки пропущены (main) — v0.1.5 так и не вышла.
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
