@@ -52,6 +52,7 @@ export function createWhisperAsr(opts: {
   gpu?: boolean;
   recorder: Recorder;
   load?: () => Promise<Transformers>;
+  hasGpu?: () => boolean;
 }): Asr {
   const load =
     opts.load ?? (() => import(/* @vite-ignore */ CDN) as unknown as Promise<Transformers>);
