@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { deriveSeed, hash32, mulberry32 } from './prng';
-import { UUID_RE, uuidv7 } from './uuid';
+import { UUID_RE, monotonicUuidv7, uuidv7 } from './uuid';
 
 describe('uuidv7', () => {
   it('формат версии 7 и время в начале', () => {
@@ -36,5 +36,16 @@ describe('prng', () => {
     expect(deriveSeed(42, 'ids')).not.toBe(deriveSeed(42, 'session'));
     expect(deriveSeed(42, 'ids')).toBe(deriveSeed(42, 'ids'));
     expect(hash32('')).toBe(0x811c9dc5);
+  });
+
+  it('монотонный генератор: строго по порядку и внутри одной мс, и при переполнении счётчика', () => {
+    const next = monotonicUuidv7(() => 0.999);
+    const ids = [next(5), next(5), next(5), next(4), next(6)];
+    for (const id of ids) expect(id).toMatch(UUID_RE);
+    expect([...ids].sort()).toEqual(ids);
+    const many = monotonicUuidv7(() => 0.5);
+    const seq = Array.from({ length: 5000 }, () => many(1));
+    expect([...seq].sort()).toEqual(seq);
+    expect(new Set(seq).size).toBe(seq.length);
   });
 });

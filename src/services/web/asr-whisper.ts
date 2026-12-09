@@ -48,8 +48,11 @@ export function progressTracker(report: (p: number) => void) {
 
 export function createWhisperAsr(opts: {
   size: 'tiny' | 'base' | 'small';
+  /** v0.1.7: на видеочипе в fp32 Safari на iPhone падал от нехватки памяти — по умолчанию процессор. */
+  gpu?: boolean;
   recorder: Recorder;
   load?: () => Promise<Transformers>;
+  hasGpu?: () => boolean;
 }): Asr {
   const load =
     opts.load ?? (() => import(/* @vite-ignore */ CDN) as unknown as Promise<Transformers>);
@@ -57,13 +60,17 @@ export function createWhisperAsr(opts: {
   const prepare = (progress: (p: number) => void = () => {}) => {
     pipe ??= load()
       .then((tf) => {
-        const gpu = !!(globalThis as { navigator?: { gpu?: unknown } }).navigator?.gpu;
+        const hasGpu =
+          opts.hasGpu ?? (() => !!(globalThis as { navigator?: { gpu?: unknown } }).navigator?.gpu);
+        const gpu = !!opts.gpu && hasGpu();
+        if (opts.gpu && !gpu) throw new Error('Видеочип недоступен в этом браузере (нет WebGPU)');
         return tf.pipeline(
           'automatic-speech-recognition',
           `onnx-community/whisper-${opts.size}.en`,
           {
             device: gpu ? 'webgpu' : 'wasm',
-            dtype: gpu ? 'fp32' : 'q8',
+            // Облегчённые веса: q8 на процессоре; на видеочипе — fp16 кодировщик и q4 декодер.
+            dtype: gpu ? { encoder_model: 'fp16', decoder_model_merged: 'q4' } : 'q8',
             progress_callback: progressTracker(progress),
           },
         );
@@ -75,7 +82,7 @@ export function createWhisperAsr(opts: {
     return pipe;
   };
   return {
-    engine: `Whisper ${opts.size}`,
+    engine: `Whisper ${opts.size}${opts.gpu ? ' (GPU)' : ''}`,
     isAvailable: () => true,
     async prepare(progress) {
       await prepare(progress);

@@ -2,7 +2,7 @@ import { prefixRange } from '@ports/storage';
 import type { Clock } from '@ports/clock';
 import type { Random } from '@ports/random';
 import type { Storage } from '@ports/storage';
-import { uuidv7 } from '@shared/uuid';
+import { monotonicUuidv7 } from '@shared/uuid';
 import {
   exportBackup,
   parseBackup,
@@ -67,7 +67,8 @@ export async function openCore(services: CoreServices, opts: { appVersion: strin
   await storage.open(DB_DEFINITION);
 
   const idRandom = random.fork('ids');
-  const newId = () => uuidv7(clock.now(), () => idRandom.next());
+  const nextId = monotonicUuidv7(() => idRandom.next());
+  const newId = () => nextId(clock.now());
   let deviceId = '';
   const device = deviceSettings({ storage, now: () => clock.now(), deviceId: () => deviceId });
 

@@ -67,6 +67,7 @@ export function createPlatform(): Platform {
           ...(['tiny', 'base', 'small'] as const).map((size) =>
             createWhisperAsr({ size, recorder }),
           ),
+          createWhisperAsr({ size: 'base', gpu: true, recorder }),
         ];
         return engines;
       };
