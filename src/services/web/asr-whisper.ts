@@ -60,13 +60,17 @@ export function createWhisperAsr(opts: {
   const prepare = (progress: (p: number) => void = () => {}) => {
     pipe ??= load()
       .then((tf) => {
-        const gpu = !!(globalThis as { navigator?: { gpu?: unknown } }).navigator?.gpu;
+        const hasGpu =
+          opts.hasGpu ?? (() => !!(globalThis as { navigator?: { gpu?: unknown } }).navigator?.gpu);
+        const gpu = !!opts.gpu && hasGpu();
+        if (opts.gpu && !gpu) throw new Error('Видеочип недоступен в этом браузере (нет WebGPU)');
         return tf.pipeline(
           'automatic-speech-recognition',
           `onnx-community/whisper-${opts.size}.en`,
           {
             device: gpu ? 'webgpu' : 'wasm',
-            dtype: gpu ? 'fp32' : 'q8',
+            // Облегчённые веса: q8 на процессоре; на видеочипе — fp16 кодировщик и q4 декодер.
+            dtype: gpu ? { encoder_model: 'fp16', decoder_model_merged: 'q4' } : 'q8',
             progress_callback: progressTracker(progress),
           },
         );
