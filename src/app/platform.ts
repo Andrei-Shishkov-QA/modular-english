@@ -10,6 +10,8 @@ import { createWebClock } from '@services/web/clock';
 import { createWebFiles } from '@services/web/files';
 import { createAppleAsr } from '@services/web/asr-apple';
 import { createGoogleAsr } from '@services/web/asr-google';
+import { createWhisperAsr } from '@services/web/asr-whisper';
+import { createRecorder } from '@services/web/utterance';
 import { createWebMic } from '@services/web/mic';
 import { createWebNetwork } from '@services/web/network';
 import { createWebRandom } from '@services/web/random';
@@ -34,8 +36,8 @@ export interface Platform {
   mic: Mic | undefined;
   /** Необязательный: распознавание речи (ADR-0019). */
   asr: Asr | undefined;
-  /** Распознавание Google со своим ключом (ADR-0019): ключ берётся из настроек устройства. */
-  googleAsr: (getKey: () => Promise<string | undefined>) => Asr;
+  /** Движки распознавания для проверки (ADR-0019): Google (ключ из настроек устройства), Whisper. */
+  asrEngines: (getKey: () => Promise<string | undefined>) => Asr[];
 }
 
 export function createPlatform(): Platform {
@@ -54,6 +56,20 @@ export function createPlatform(): Platform {
       const a = createAppleAsr();
       return a.isAvailable() ? a : undefined;
     })(),
-    googleAsr: (getKey) => createGoogleAsr({ getKey }),
+    asrEngines: (() => {
+      // Один микрофон на все движки: iPhone спрашивает разрешение один раз.
+      let engines: Asr[] | null = null;
+      return (getKey: () => Promise<string | undefined>) => {
+        if (engines) return engines;
+        const recorder = createRecorder();
+        engines = [
+          createGoogleAsr({ getKey, recorder }),
+          ...(['tiny', 'base', 'small'] as const).map((size) =>
+            createWhisperAsr({ size, recorder }),
+          ),
+        ];
+        return engines;
+      };
+    })(),
   };
 }

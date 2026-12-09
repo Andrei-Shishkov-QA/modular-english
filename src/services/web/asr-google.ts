@@ -14,7 +14,8 @@ export interface GoogleAsrDeps {
   post?: (url: string, body: unknown) => Promise<{ ok: boolean; status: number; json: unknown }>;
 }
 
-const URL = 'https://speech.googleapis.com/v1/speech:recognize?key=';
+// v1p1beta1 — там у подсказки есть сила (boost).
+const URL = 'https://speech.googleapis.com/v1p1beta1/speech:recognize?key=';
 
 const defaultPost: NonNullable<GoogleAsrDeps['post']> = async (url, body) => {
   const r = await fetch(url, {
@@ -39,7 +40,7 @@ export function parseReply(json: unknown): AsrResult | null {
   return alternatives.length ? { text: alternatives[0] ?? '', alternatives } : null;
 }
 
-export function requestBody(u: Utterance, lang: string) {
+export function requestBody(u: Utterance, lang: string, hint?: string) {
   return {
     config: {
       encoding: 'LINEAR16',
@@ -47,6 +48,8 @@ export function requestBody(u: Utterance, lang: string) {
       languageCode: lang,
       maxAlternatives: 5,
       model: 'latest_short',
+      // Ожидаемая фраза — подсказка: «logs» не станет «locks». Грамматику не исправляет.
+      ...(hint ? { speechContexts: [{ phrases: [hint], boost: 15 }] } : {}),
     },
     audio: { content: base64(new Uint8Array(u.pcm.buffer, u.pcm.byteOffset, u.pcm.byteLength)) },
   };
@@ -60,14 +63,16 @@ export function createGoogleAsr(deps: GoogleAsrDeps): Asr & { lastOnsetMs(): num
     engine: 'Google Speech-to-Text',
     isAvailable: () => true,
     lastOnsetMs: () => onset,
-    async listen({ lang, timeoutMs }) {
+    async listen({ lang, timeoutMs, hint, limit }) {
       const key = (await deps.getKey())?.trim();
       if (!key) throw new Error('Нет ключа Google: впишите его выше');
       recorder ??= createRecorder();
-      const u = await recorder.record({ waitMs: timeoutMs ?? 8000 });
+      const u = await recorder.record({ waitMs: timeoutMs ?? 8000, limit });
       onset = u?.onsetMs ?? null;
       if (!u) return null;
-      const r = await post(URL + encodeURIComponent(key), requestBody(u, lang));
+      const t0 = performance.now();
+      const r = await post(URL + encodeURIComponent(key), requestBody(u, lang, hint));
+      const recognizeMs = Math.round(performance.now() - t0);
       if (!r.ok) {
         const msg = (r.json as GoogleReply | null)?.error?.message ?? '';
         throw new Error(
@@ -76,8 +81,10 @@ export function createGoogleAsr(deps: GoogleAsrDeps): Asr & { lastOnsetMs(): num
             : `Google ответил ${r.status}: ${msg}`,
         );
       }
-      return parseReply(r.json);
+      const res = parseReply(r.json);
+      return res && { ...res, timing: { onsetMs: u.onsetMs, speechMs: u.speechMs, recognizeMs } };
     },
     cancel: () => recorder?.stop(),
+    level: () => recorder?.level() ?? 0,
   };
 }

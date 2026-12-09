@@ -2,8 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { base64, concat, downsample, toInt16 } from '@shared/pcm';
 import { createGoogleAsr, parseReply, requestBody } from './asr-google';
 
-const utt = { pcm: new Int16Array([1, -1, 300]), rate: 16000, onsetMs: 420 };
-const recorder = (u: typeof utt | null) => ({ record: async () => u, stop: () => {} });
+const utt = { pcm: new Int16Array([1, -1, 300]), rate: 16000, onsetMs: 420, speechMs: 1500 };
+const recorder = (u: typeof utt | null) => ({
+  record: async () => u,
+  stop: () => {},
+  level: () => 0.1,
+});
 
 describe('звук для распознавания', () => {
   it('48 кГц → 16 кГц усреднением; в 16 бит с ограничением', () => {
@@ -43,6 +47,10 @@ describe('распознавание Google', () => {
       maxAlternatives: 5,
     });
     expect(b.audio.content).toBe(base64(new Uint8Array(utt.pcm.buffer)));
+    expect(b.config).not.toHaveProperty('speechContexts');
+    expect(requestBody(utt, 'en-US', 'We are ready.').config.speechContexts).toEqual([
+      { phrases: ['We are ready.'], boost: 15 },
+    ]);
   });
 
   it('без ключа — понятная ошибка; тишина — null без запроса', async () => {
@@ -73,9 +81,14 @@ describe('распознавание Google', () => {
         };
       },
     });
-    expect(await ok.listen({ lang: 'en-US' })).toEqual({ text: 'hi', alternatives: ['hi'] });
+    expect(await ok.listen({ lang: 'en-US' })).toMatchObject({
+      text: 'hi',
+      alternatives: ['hi'],
+      timing: { onsetMs: 420, speechMs: 1500 },
+    });
     expect(url.endsWith('key=K%201')).toBe(true);
     expect(ok.lastOnsetMs()).toBe(420);
+    expect(ok.level?.()).toBe(0.1);
     const denied = createGoogleAsr({
       getKey: async () => 'k',
       recorder: recorder(utt),

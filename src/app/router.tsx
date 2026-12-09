@@ -5,7 +5,7 @@ import { Home } from './screens/Home';
 import { ModuleScreen } from './screens/ModuleScreen';
 import { VoiceSettings } from './screens/VoiceSettings';
 import { Words } from './screens/Words';
-import { AsrSpike, GOOGLE_KEY } from './spike/AsrSpike';
+import { AsrSpike, GOOGLE_KEY, SENS_KEY } from './spike/AsrSpike';
 import { MicSpike } from './spike/MicSpike';
 import { TtsSpike } from './spike/TtsSpike';
 
@@ -37,9 +37,13 @@ export function Router({ app }: { app: App }) {
       return (
         <AsrSpike
           engines={[
-            app.platform.googleAsr(() => app.core.deviceSettings.get<string>(GOOGLE_KEY)),
+            ...app.platform.asrEngines(() => app.core.deviceSettings.get<string>(GOOGLE_KEY)),
             ...(app.platform.asr ? [app.platform.asr] : []),
           ]}
+          sensStore={{
+            get: () => app.core.deviceSettings.get<number>(SENS_KEY),
+            set: (v) => app.core.deviceSettings.set(SENS_KEY, v),
+          }}
           keyStore={{
             get: () => app.core.deviceSettings.get<string>(GOOGLE_KEY),
             set: (k) => app.core.deviceSettings.set(GOOGLE_KEY, k),
