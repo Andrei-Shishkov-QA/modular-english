@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { Asr } from '@ports/asr';
 import type { Clock } from '@ports/clock';
 import type { Pos } from '@core/api';
 import type { Random } from '@ports/random';
@@ -10,10 +11,12 @@ import type { Outcome } from '../runtime.ts';
 import s from './lesson.module.css';
 import { NotFit } from './NotFit.tsx';
 import type { Say } from './speak.ts';
+import { SpeakAnswer } from './SpeakAnswer.tsx';
 import { Tiles } from './Tiles.tsx';
 
 /**
- * Одно задание (ADR-0014 §6): вслух + «Сказал» → эталон → ✓/✗; печать — по желанию;
+ * Одно задание (ADR-0014 §6, ADR-0020): вслух с распознаванием → ✓/✗ (можно поправить);
+ * без распознавания — «Сказал» → эталон → самопроверка; печать — по желанию;
  * плитки — для знакомства и режима «не могу говорить». Время — до начала ответа.
  */
 
@@ -37,6 +40,11 @@ export function TaskCard(props: {
   userWords: ReadonlyMap<string, string>;
   onAnswer: (o: Outcome) => void;
   onNotFit: (id: string, pos: Pos) => void;
+  /** Распознавание речи (ADR-0020); нет — самопроверка. */
+  asr?: Asr | undefined;
+  /** Слушать сразу, без нажатия: в этом занятии распознавание уже сработало. */
+  autoListen?: boolean;
+  onListened?: (ok: boolean) => void;
 }) {
   const { planned: p, clock } = props;
   const { task, variant } = p;
@@ -45,6 +53,15 @@ export function TaskCard(props: {
   const [typed, setTyped] = useState('');
   const [done, setDone] = useState<Answered | null>(null);
   const [spoken, setSpoken] = useState<number | null>(null);
+  // Распознавание включаем, только если оно настроено (движок выбран, ключ есть).
+  const [voice, setVoice] = useState<'asr' | 'self'>('self');
+  useEffect(() => {
+    const asr = props.asr;
+    if (!asr) return;
+    void (asr.ready?.() ?? Promise.resolve(true)).then((ok) => ok && setVoice('asr'));
+  }, []);
+  const [note, setNote] = useState('');
+  const [bySpeech, setBySpeech] = useState(false);
   const tiles = p.mechanic === 'tiles' || props.tilesMode;
 
   const mark = () => {
@@ -91,8 +108,21 @@ export function TaskCard(props: {
       )}
       {p.newWords.length > 0 && <p class={s['new']}>Новое слово в этой конструкции</p>}
 
+      {note && (
+        <p class={s['meta']} data-testid="asr-note">
+          Распознавание не сработало: {note}
+        </p>
+      )}
       {done ? (
-        <Reveal en={task.en} done={done} say={props.say} onNext={() => submit(done)} />
+        <Reveal
+          en={task.en}
+          done={done}
+          say={props.say}
+          onNext={() => submit(done)}
+          {...(bySpeech && done.result === 'wrong'
+            ? { onOverride: () => submit({ ...done, result: 'correct', checkedBy: 'self' }) }
+            : {})}
+        />
       ) : spoken !== null ? (
         <SelfCheck
           en={task.en}
@@ -119,6 +149,29 @@ export function TaskCard(props: {
               answer: picked.join(' '),
             })
           }
+        />
+      ) : voice === 'asr' && props.asr ? (
+        <SpeakAnswer
+          en={task.en}
+          asr={props.asr}
+          auto={!!props.autoListen}
+          since={() => clock.monotonic() - shown.current.mono}
+          onHeard={(r) => {
+            started.current = r.responseMs;
+            setBySpeech(true);
+            props.onListened?.(true);
+            finish({
+              result: r.correct ? 'correct' : 'wrong',
+              checkedBy: 'auto',
+              responseMs: r.responseMs,
+              answer: r.heard,
+            });
+          }}
+          onFallback={(why) => {
+            setNote(why);
+            setVoice('self');
+            props.onListened?.(false);
+          }}
         />
       ) : (
         <div>
@@ -201,12 +254,21 @@ function SelfCheck(props: { en: string; say: Say; onPick: (ok: boolean) => void 
   );
 }
 
-function Reveal(props: { en: string; done: Answered; say: Say; onNext: () => void }) {
+function Reveal(props: {
+  en: string;
+  done: Answered;
+  say: Say;
+  onNext: () => void;
+  /** Распознавание ошиблось — засчитать как верный (самопроверка). */
+  onOverride?: () => void;
+}) {
   const ok = props.done.result === 'correct';
   return (
     <div>
       <p class={ok ? s['ok'] : s['bad']} data-testid="verdict">
-        {ok ? '✓ Верно' : `✗ Ваш ответ: ${props.done.answer ?? ''}`}
+        {ok
+          ? '✓ Верно'
+          : `✗ ${props.done.checkedBy === 'auto' ? 'Услышал / ваш ответ' : 'Ваш ответ'}: ${props.done.answer ?? ''}`}
       </p>
       <p class={s['answer']} data-testid="reference">
         {props.en}{' '}
@@ -227,6 +289,11 @@ function Reveal(props: { en: string; done: Answered; say: Say; onNext: () => voi
       >
         Дальше
       </button>
+      {props.onOverride && (
+        <button type="button" class={s['btn']} data-testid="override" onClick={props.onOverride}>
+          Я сказал верно — распознавание ошиблось
+        </button>
+      )}
     </div>
   );
 }

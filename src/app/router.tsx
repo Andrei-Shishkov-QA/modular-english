@@ -5,7 +5,8 @@ import { Home } from './screens/Home';
 import { ModuleScreen } from './screens/ModuleScreen';
 import { VoiceSettings } from './screens/VoiceSettings';
 import { Words } from './screens/Words';
-import { AsrSpike, GOOGLE_KEY, SENS_KEY } from './spike/AsrSpike';
+import { GOOGLE_KEY } from './recognition';
+import { RecognitionSettings } from './screens/RecognitionSettings';
 import { MicSpike } from './spike/MicSpike';
 import { TtsSpike } from './spike/TtsSpike';
 
@@ -33,21 +34,12 @@ export function Router({ app }: { app: App }) {
       return <ModuleScreen app={app} id="constructions" title="Конструкции" />;
     case '/settings/voice':
       return <VoiceSettings app={app} />;
-    case '/dev/asr': // проверка распознавания речи (ADR-0019, C-28)
+    case '/settings/asr': // распознавание речи (ADR-0020)
+    case '/dev/asr':
       return (
-        <AsrSpike
-          engines={[
-            ...app.platform.asrEngines(() => app.core.deviceSettings.get<string>(GOOGLE_KEY)),
-            ...(app.platform.asr ? [app.platform.asr] : []),
-          ]}
-          sensStore={{
-            get: () => app.core.deviceSettings.get<number>(SENS_KEY),
-            set: (v) => app.core.deviceSettings.set(SENS_KEY, v),
-          }}
-          keyStore={{
-            get: () => app.core.deviceSettings.get<string>(GOOGLE_KEY),
-            set: (k) => app.core.deviceSettings.set(GOOGLE_KEY, k),
-          }}
+        <RecognitionSettings
+          engines={app.platform.asrEngines(() => app.core.deviceSettings.get<string>(GOOGLE_KEY))}
+          settings={app.core.deviceSettings}
           random={app.platform.random}
           clock={app.platform.clock}
         />

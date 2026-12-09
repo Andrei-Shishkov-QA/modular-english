@@ -10,7 +10,6 @@ import { createWebClock } from '@services/web/clock';
 import { createWebFiles } from '@services/web/files';
 import { createAppleAsr } from '@services/web/asr-apple';
 import { createGoogleAsr } from '@services/web/asr-google';
-import { createWhisperAsr } from '@services/web/asr-whisper';
 import { createRecorder } from '@services/web/utterance';
 import { createWebMic } from '@services/web/mic';
 import { createWebNetwork } from '@services/web/network';
@@ -34,10 +33,8 @@ export interface Platform {
   speech: Speech | undefined;
   /** Необязательный: начало речи по громкости (C-91). */
   mic: Mic | undefined;
-  /** Необязательный: распознавание речи (ADR-0019). */
-  asr: Asr | undefined;
-  /** Движки распознавания для проверки (ADR-0019): Google (ключ из настроек устройства), Whisper. */
-  asrEngines: (getKey: () => Promise<string | undefined>) => Asr[];
+  /** Движки распознавания (ADR-0020): Google (ключ из настроек устройства) и Apple, если есть. */
+  asrEngines: (getKey: () => Promise<string | undefined>) => { google: Asr; apple?: Asr };
 }
 
 export function createPlatform(): Platform {
@@ -52,23 +49,16 @@ export function createPlatform(): Platform {
     // Фразы курса — записанным нейроголосом, остальное — голосом телефона (ADR-0018).
     speech: createRecordedSpeech({ base: speech, baseUrl: import.meta.env.BASE_URL }),
     mic: mic.isAvailable() ? mic : undefined,
-    asr: (() => {
-      const a = createAppleAsr();
-      return a.isAvailable() ? a : undefined;
-    })(),
     asrEngines: (() => {
       // Один микрофон на все движки: iPhone спрашивает разрешение один раз.
-      let engines: Asr[] | null = null;
+      let engines: { google: Asr; apple?: Asr } | null = null;
       return (getKey: () => Promise<string | undefined>) => {
         if (engines) return engines;
-        const recorder = createRecorder();
-        engines = [
-          createGoogleAsr({ getKey, recorder }),
-          ...(['tiny', 'base', 'small'] as const).map((size) =>
-            createWhisperAsr({ size, recorder }),
-          ),
-          createWhisperAsr({ size: 'base', gpu: true, recorder }),
-        ];
+        const apple = createAppleAsr();
+        engines = {
+          google: createGoogleAsr({ getKey, recorder: createRecorder() }),
+          ...(apple.isAvailable() ? { apple } : {}),
+        };
         return engines;
       };
     })(),

@@ -1,6 +1,7 @@
 import type { ModuleManifest } from '@core/api';
 import { bundledPacks } from '@core/content/bundled';
 import { startModule, type ModuleState } from '@core/modules/host';
+import { GOOGLE_KEY, selectedAsr } from './recognition';
 import { voicedSpeech } from '@core/speech/voices';
 import { manifest as constructions } from '@modules/constructions/manifest';
 import type { App } from './boot';
@@ -32,6 +33,10 @@ export function moduleFor(app: App, id: string): Promise<ModuleState> {
           clock: app.platform.clock,
           random: app.platform.random,
           speech: raw ? voicedSpeech(raw, () => app.core.deviceSettings.get(VOICE_KEY)) : undefined,
+          recognition: selectedAsr(
+            app.platform.asrEngines(() => app.core.deviceSettings.get<string>(GOOGLE_KEY)),
+            app.core.deviceSettings,
+          ),
           packs: bundledPacks(),
           log,
           online: () => app.platform.network.online(),

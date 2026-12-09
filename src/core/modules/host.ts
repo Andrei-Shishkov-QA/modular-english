@@ -1,5 +1,6 @@
 import type { Clock } from '@ports/clock';
 import { seededRandom, type Random } from '@ports/random';
+import type { Asr } from '@ports/asr';
 import type { Speech } from '@ports/speech';
 import type {
   ContentPack,
@@ -48,6 +49,8 @@ export interface HostDeps {
   random: Random;
   /** Озвучка с уже выбранным голосом (voicedSpeech) или ничего. */
   speech: Speech | undefined;
+  /** Распознавание речи с выбранным движком (ADR-0020) или ничего. */
+  recognition?: Asr | undefined;
   packs: PackSource;
   log: Logger;
   /** Есть ли сеть (по умолчанию — считаем, что есть). */
@@ -107,6 +110,7 @@ function buildContext(
       clock: deps.clock,
       random: deps.random.fork(m.id),
       ...(deps.speech ? { speech: deps.speech } : {}),
+      ...(deps.recognition ? { recognition: deps.recognition } : {}),
     },
     log: deps.log,
     online: () => deps.online?.() ?? true,
@@ -116,6 +120,7 @@ function buildContext(
 export async function startModule(m: ModuleManifest, deps: HostDeps): Promise<ModuleState> {
   const available = new Set<ServiceName>(['storage', 'clock', 'random']);
   if (deps.speech) available.add('speech');
+  if (deps.recognition) available.add('recognition');
   const problems = checkManifest(m, available);
   if (problems.length > 0) return { status: 'inactive', reasons: problems };
   if (!m.load) return { status: 'inactive', reasons: ['модуль ещё не готов'] };

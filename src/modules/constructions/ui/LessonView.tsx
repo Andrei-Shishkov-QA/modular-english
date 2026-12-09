@@ -33,6 +33,8 @@ export function LessonView(props: {
   const [done, setDone] = useState<Done[]>([]);
   const [words, setWords] = useState<ReadonlyMap<string, string>>(new Map());
   const [notice, setNotice] = useState<string | null>(null);
+  // После первого удачного распознавания следующие задания слушают сами (ADR-0020).
+  const [autoListen, setAutoListen] = useState(false);
   const say = useMemo(() => speaker(ctx, setNotice), [ctx]);
   const random = useMemo(() => ctx.services.random.fork('tiles'), [ctx]);
 
@@ -135,6 +137,9 @@ export function LessonView(props: {
           userWords={words}
           onAnswer={(o) => void onAnswer(view.planned, o)}
           onNotFit={(id, pos) => void onNotFit(id, pos)}
+          asr={props.tilesMode ? undefined : ctx.services.recognition}
+          autoListen={autoListen}
+          onListened={setAutoListen}
         />
       )}
       {view.kind === 'summary' && (

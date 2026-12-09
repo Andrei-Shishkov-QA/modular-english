@@ -6,6 +6,8 @@ import { openCore } from '@core/core';
 import { startModule } from '@core/modules/host';
 import { createFakeServices, type FakeServices } from '@services/fake';
 import { createFakeSpeech } from '@services/fake/speech';
+import { createFakeAsr } from '@services/fake/asr';
+import type { Asr } from '@ports/asr';
 import { COLLOCATIONS, cx, V } from './engine/test-kit.ts';
 import { manifest } from './manifest';
 import { constructionsModule, packSchema } from './module';
@@ -51,13 +53,14 @@ let svc: FakeServices;
 let target: HTMLElement;
 let unmount: (() => void) | undefined;
 
-async function mount(withConstructions = true) {
+async function mount(withConstructions = true, recognition?: Asr) {
   const core = await openCore(svc, { appVersion: '0.1.0' });
   const state = await startModule(manifest, {
     user: core.forUser('u1'),
     clock: svc.clock,
     random: svc.random,
     speech: createFakeSpeech([]),
+    recognition,
     packs: { constructions: async () => files(withConstructions) },
     log: { warn: vi.fn(), error: vi.fn() },
     online: () => svc.network.online(),
@@ -129,6 +132,37 @@ describe('модуль конструкций: занятие', () => {
     ]);
     expect(journal[0]?.contentVersion).toBe('0.9.0');
     expect((await core.forUser('u1').sessions.list())[0]?.status).toBe('finished');
+  });
+
+  it('распознавание: неверно → «я сказал верно»; дальше слушает само; в журнале услышанное', async () => {
+    const asr = createFakeAsr([
+      {
+        text: 'blah blah',
+        alternatives: ['blah blah'],
+        timing: { onsetMs: 700, recognizeMs: 900 },
+      },
+      null,
+    ]);
+    const { core } = await mount(true, asr);
+    fireEvent.click(await screen.findByTestId('start-normal'));
+    fireEvent.click(await screen.findByText('Попробовать'));
+    await solveTiles();
+    fireEvent.click(await screen.findByTestId('next'));
+    await nextTask('slot');
+    const speak = await screen.findByTestId('speak');
+    svc.clock.advance(1500);
+    fireEvent.click(speak);
+    expect((await screen.findByTestId('verdict')).textContent).toContain('Услышал');
+    fireEvent.click(screen.getByTestId('override'));
+    await waitFor(() => expect(screen.getByText(/Заданий: 2/)).toBeTruthy());
+    expect(await screen.findByTestId('missed')).toBeTruthy();
+    const journal = await core.forUser('u1').journal.history();
+    expect(journal[1]).toMatchObject({
+      result: 'correct',
+      checkedBy: 'self',
+      responseMs: 2200,
+      answer: 'blah blah',
+    });
   });
 
   it('время вышло → итог после текущего задания; «Ещё 3 минуты» продолжает', async () => {
