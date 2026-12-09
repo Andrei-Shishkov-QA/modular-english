@@ -94,9 +94,8 @@ afterEach(() => unmount?.());
 describe('модуль конструкций: занятие', () => {
   it('схема пакета: та же проверка, что в CI; пустой пакет — понятное сообщение', async () => {
     expect(packSchema.parse(files()).ok).toBe(true);
-    expect(packSchema.parse([{ path: 'grammar/subjects.json', data: [{ id: 'x' }] }]).ok).toBe(
-      false,
-    );
+    const broken = [{ path: 'grammar/subjects.json', data: [{ id: 'x' }] }];
+    expect(packSchema.parse(broken).ok).toBe(false);
     await mount(false);
     expect(await screen.findByTestId('no-content')).toBeTruthy();
     expect(await manifest.load?.()).toBe(constructionsModule);
@@ -266,7 +265,8 @@ describe('экран «Конструкции»', () => {
   it('«Я это знаю»: 5 верных быстрых ответов → закрытая конструкция сразу на этапе 3', async () => {
     const { core } = await mount();
     const items = await screen.findAllByTestId('construction');
-    fireEvent.click(items[1]?.querySelector('[data-testid="know-it"]') as HTMLElement);
+    fireEvent.click(items[1] as HTMLElement);
+    fireEvent.click(await screen.findByTestId('know-it'));
     for (let i = 0; i < 5; i++) {
       await waitFor(() =>
         expect(screen.getByText(new RegExp(`задание ${i + 1} из 5`))).toBeTruthy(),
@@ -277,16 +277,17 @@ describe('экран «Конструкции»', () => {
     }
     expect((await screen.findByTestId('know-result')).textContent).toContain('Засчитано');
     fireEvent.click(screen.getByTestId('know-back'));
-    await waitFor(() =>
-      expect(screen.getAllByTestId('construction')[1]?.dataset['stage']).toBe('3'),
-    );
+    fireEvent.click(await screen.findByTestId('card-back'));
+    const stageOf = (i: number) => screen.getAllByTestId('construction')[i]?.dataset['stage'];
+    await waitFor(() => expect(stageOf(1)).toBe('3'));
     const journal = await core.forUser('u1').journal.history();
     expect(journal.every((a) => a.mechanicId === 'know-test' && a.level === 3)).toBe(true);
   });
 
   it('«Я это знаю» с ошибками — не засчитано', async () => {
     await mount();
-    fireEvent.click((await screen.findAllByTestId('know-it'))[0] as HTMLElement);
+    fireEvent.click((await screen.findAllByTestId('construction'))[0] as HTMLElement);
+    fireEvent.click(await screen.findByTestId('know-it'));
     for (let i = 0; i < 5; i++) {
       await waitFor(() =>
         expect(screen.getByText(new RegExp(`задание ${i + 1} из 5`))).toBeTruthy(),

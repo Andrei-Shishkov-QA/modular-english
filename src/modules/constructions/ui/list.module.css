@@ -13,6 +13,10 @@
 }
 
 .item {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -22,8 +26,12 @@
   background: var(--surface);
 }
 
-.item p {
-  margin: 0;
+.item > span {
+  display: block;
+}
+
+.item > .top {
+  display: flex;
 }
 
 .locked {
@@ -67,19 +75,10 @@
   overflow: hidden;
 }
 
-.bar div {
+.bar span {
+  display: block;
   height: 4px;
   background: var(--accent);
-}
-
-.know {
-  align-self: flex-start;
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font-weight: 500;
 }
 
 .foot {

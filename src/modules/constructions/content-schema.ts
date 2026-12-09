@@ -92,6 +92,8 @@ export const constructionSchema = z.strictObject({
   title: z.string().min(1),
   /** Грамматическое название: «be + прилагательное». */
   grammar: z.string().min(1).optional(),
+  /** Формула простыми словами для карточки: «кто + am / is / are + какой». */
+  formula: z.string().min(1).optional(),
   meaning: z.string().min(1),
   explanation: z.string().min(1),
   variants: z.array(variantSchema).min(1),

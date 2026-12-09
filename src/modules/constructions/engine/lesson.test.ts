@@ -122,6 +122,26 @@ describe('занятие', () => {
     ]);
   });
 
+  it('занятие на одну конструкцию: только она — и новая, и в работе', () => {
+    const history = startedHistory(V.wantTo.id);
+    const fresh = lesson({ history, mode: 'short', focus: 'cx.need' });
+    const first = fresh.next(0) as Planned;
+    expect(first).toMatchObject({ intro: true, phase: 'new' });
+    expect(first.construction.id).toBe('cx.need');
+    fresh.record(first, answer(first));
+    for (let i = 0; i < 6; i++) {
+      const p = fresh.next(60_000) as Planned;
+      expect(p.construction.id).toBe('cx.need');
+      fresh.record(p, answer(p));
+    }
+    const started = lesson({ history, mode: 'short', focus: 'cx.want-to' });
+    for (let i = 0; i < 6; i++) {
+      const p = started.next(60_000) as Planned;
+      expect(p.construction.id).toBe('cx.want-to');
+      started.record(p, answer(p));
+    }
+  });
+
   it('ошибка → та же разновидность через 2–3 задания, с другим словом', () => {
     const history = [...startedHistory(V.wantTo.id), ...startedHistory(V.need.id)];
     const l = lesson({ history });
