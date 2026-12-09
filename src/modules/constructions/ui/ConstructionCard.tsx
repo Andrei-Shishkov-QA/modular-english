@@ -5,28 +5,12 @@ import { FREQUENCY_LABEL, type ConstructionProgress } from '../engine/overview.t
 import type { ConstructionsPack } from '../engine/pack.ts';
 import s from './card.module.css';
 import type { Say } from './speak.ts';
+import { STAGE_TEXTS } from './stage-texts.ts';
 
 /**
  * Карточка конструкции (макет v0.2): что это, как строится, примеры, путь по этапам;
  * «Заниматься · 5 минут» (только эта конструкция) и «Я это уже знаю».
  */
-
-export const STAGES = [
-  { name: 'Знакомство', what: 'Слушаешь примеры и собираешь фразу из плиток.' },
-  {
-    name: 'Форма',
-    what: 'Видишь русскую фразу — говоришь её целиком. Слова одни и те же, меняется одно: кто, потом «не», вопрос, «вчера».',
-  },
-  {
-    name: 'Свои слова',
-    what: 'То же, но с твоими словами из DuoCards, по 3 за раз. Иногда — переделать готовую фразу: в вопрос, в «не», во «вчера».',
-  },
-  {
-    name: 'Автоматизм',
-    what: 'Вперемешку с другими конструкциями, без подсказки. Цель — начать говорить быстрее чем за 3 секунды.',
-  },
-  { name: 'Выучена', what: 'Иногда повторяем, чтобы не забылась.' },
-] as const;
 
 export function ConstructionCard(props: {
   progress: ConstructionProgress;
@@ -107,7 +91,7 @@ export function ConstructionCard(props: {
 
       <div class={s['stack']} data-testid="card-stages">
         <p class={s['label']}>Путь по этапам</p>
-        {STAGES.map((st, i) => {
+        {STAGE_TEXTS.map((st, i) => {
           const here = !p.locked && i === p.stage;
           return (
             <div key={st.name} class={`${s['stage']} ${here ? s['here'] : ''}`}>

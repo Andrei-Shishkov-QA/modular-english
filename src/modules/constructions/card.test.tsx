@@ -6,6 +6,7 @@ import { startModule } from '@core/modules/host';
 import { createFakeServices, type FakeServices } from '@services/fake';
 import { createFakeSpeech } from '@services/fake/speech';
 import { manifest } from './manifest';
+import { solveTiles } from './ui/test-ui.ts';
 
 // Карточка конструкции и занятие на одну конструкцию (v0.2) — на настоящем пакете.
 
@@ -69,5 +70,28 @@ describe('карточка конструкции', () => {
     fireEvent.click(screen.getByTestId('stop'));
     fireEvent.click(await screen.findByTestId('finish'));
     await screen.findByTestId('construction-card');
+  });
+
+  it('задание: экран «Новый этап» — один раз; плашка этапа ⓘ открывает шторку', async () => {
+    await mount();
+    fireEvent.click((await screen.findAllByTestId('construction'))[0] as HTMLElement);
+    fireEvent.click(await screen.findByTestId('study'));
+    fireEvent.click(await screen.findByText('Попробовать'));
+    await solveTiles(svc.clock);
+    fireEvent.click(await screen.findByTestId('next'));
+    const intro = await screen.findByTestId('stage-intro');
+    expect(intro.textContent).toContain('Этап 1: форма');
+    fireEvent.click(screen.getByTestId('stage-go'));
+    expect((await screen.findByTestId('prompt')).textContent).not.toContain('[');
+    expect(screen.getByTestId('hint').textContent).toContain('кто + am / is / are + какой');
+    fireEvent.click(screen.getByTestId('stage-chip'));
+    expect((await screen.findByTestId('stage-sheet')).textContent).toContain('Что ты делаешь');
+    fireEvent.click(screen.getByTestId('sheet-close'));
+    expect(screen.queryByTestId('stage-sheet')).toBeNull();
+    fireEvent.click(screen.getByTestId('stop'));
+    fireEvent.click(await screen.findByTestId('finish'));
+    fireEvent.click(await screen.findByTestId('study'));
+    await screen.findByTestId('task');
+    expect(screen.queryByTestId('stage-intro')).toBeNull();
   });
 });

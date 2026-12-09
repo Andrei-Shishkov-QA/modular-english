@@ -28,6 +28,7 @@ test('занятие от начала до итога: знакомство →
   await expect(page.getByTestId('verdict')).toContainText('Верно');
   await page.getByTestId('next').click();
 
+  await page.getByTestId('stage-go').click(); // экран «Новый этап»
   await expect(page.getByTestId('task')).toHaveAttribute('data-mechanic', 'slot');
   await page.getByTestId('said').click();
   await expect(page.getByTestId('reference')).toBeVisible();

@@ -10,6 +10,7 @@ import { createFakeAsr } from '@services/fake/asr';
 import type { Asr } from '@ports/asr';
 import { COLLOCATIONS, cx, V } from './engine/test-kit.ts';
 import { manifest } from './manifest';
+import { nextTask, solveTiles } from './ui/test-ui.ts';
 import { constructionsModule, packSchema } from './module';
 
 const example = {
@@ -70,20 +71,6 @@ async function mount(withConstructions = true, recognition?: Asr) {
   return { core, ctx: state.ctx as ModuleContext };
 }
 
-/** Дождаться следующей карточки задания с этой механикой. */
-async function nextTask(mechanic: string) {
-  await waitFor(() => expect(screen.getByTestId('task').dataset['mechanic']).toBe(mechanic));
-}
-
-/** Собрать плитки в верном порядке (порядок — в data-order). */
-async function solveTiles() {
-  const tiles = await screen.findAllByTestId('tile');
-  const sorted = [...tiles].sort((a, b) => Number(a.dataset['order']) - Number(b.dataset['order']));
-  svc.clock.advance(1200);
-  for (const t of sorted) fireEvent.click(t);
-  fireEvent.click(screen.getByText('Готово'));
-}
-
 beforeEach(() => {
   svc = createFakeServices();
   target = document.createElement('div');
@@ -106,7 +93,7 @@ describe('модуль конструкций: занятие', () => {
     fireEvent.click(await screen.findByTestId('start-normal'));
     expect((await screen.findByTestId('intro')).textContent).toContain('I want to go.');
     fireEvent.click(screen.getByText('Попробовать'));
-    await solveTiles();
+    await solveTiles(svc.clock);
     expect((await screen.findByTestId('verdict')).textContent).toContain('Верно');
     fireEvent.click(screen.getByTestId('next'));
 
@@ -145,7 +132,7 @@ describe('модуль конструкций: занятие', () => {
     const { core } = await mount(true, asr);
     fireEvent.click(await screen.findByTestId('start-normal'));
     fireEvent.click(await screen.findByText('Попробовать'));
-    await solveTiles();
+    await solveTiles(svc.clock);
     fireEvent.click(await screen.findByTestId('next'));
     await nextTask('slot');
     const speak = await screen.findByTestId('speak');
@@ -169,7 +156,7 @@ describe('модуль конструкций: занятие', () => {
     fireEvent.click(await screen.findByTestId('start-short'));
     fireEvent.click(await screen.findByText('Попробовать'));
     svc.clock.advance(5 * 60_000);
-    await solveTiles();
+    await solveTiles(svc.clock);
     fireEvent.click(await screen.findByTestId('next'));
     fireEvent.click(await screen.findByTestId('extend'));
     await nextTask('slot');
@@ -186,7 +173,7 @@ describe('модуль конструкций: занятие', () => {
     fireEvent.click(await screen.findByTestId('tiles-mode'));
     fireEvent.click(screen.getByTestId('start-normal'));
     fireEvent.click(await screen.findByText('Попробовать'));
-    await solveTiles();
+    await solveTiles(svc.clock);
     fireEvent.click(await screen.findByTestId('next'));
     await nextTask('slot');
     const input = target.querySelector('input:not([type])') as HTMLInputElement;
@@ -228,7 +215,7 @@ describe('режим «не могу говорить»', () => {
     fireEvent.click(await screen.findByTestId('tiles-mode'));
     fireEvent.click(screen.getByTestId('start-normal'));
     fireEvent.click(await screen.findByText('Попробовать'));
-    await solveTiles();
+    await solveTiles(svc.clock);
     fireEvent.click(await screen.findByTestId('next'));
     await nextTask('slot');
     expect(screen.queryByTestId('said')).toBeNull();
