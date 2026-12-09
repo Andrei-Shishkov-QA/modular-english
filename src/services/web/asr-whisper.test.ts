@@ -53,6 +53,14 @@ describe('распознавание Whisper', () => {
     expect(w.engine).toBe('Whisper base');
     expect(w.level?.()).toBe(0.2);
     w.cancel();
+    const gpuless = createWhisperAsr({
+      size: 'base',
+      gpu: true,
+      recorder: recorder(utt),
+      load: async () => tf,
+    });
+    expect(gpuless.engine).toBe('Whisper base (GPU)');
+    await expect(gpuless.prepare?.(() => {})).rejects.toThrow('нет WebGPU');
     const silent = createWhisperAsr({
       size: 'tiny',
       recorder: recorder(null),

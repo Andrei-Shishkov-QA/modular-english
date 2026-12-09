@@ -48,6 +48,8 @@ export function progressTracker(report: (p: number) => void) {
 
 export function createWhisperAsr(opts: {
   size: 'tiny' | 'base' | 'small';
+  /** v0.1.7: на видеочипе в fp32 Safari на iPhone падал от нехватки памяти — по умолчанию процессор. */
+  gpu?: boolean;
   recorder: Recorder;
   load?: () => Promise<Transformers>;
 }): Asr {
@@ -75,7 +77,7 @@ export function createWhisperAsr(opts: {
     return pipe;
   };
   return {
-    engine: `Whisper ${opts.size}`,
+    engine: `Whisper ${opts.size}${opts.gpu ? ' (GPU)' : ''}`,
     isAvailable: () => true,
     async prepare(progress) {
       await prepare(progress);

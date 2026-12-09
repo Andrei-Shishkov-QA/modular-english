@@ -4,6 +4,11 @@
 
 ## [Не выпущено]
 
+## [0.1.7] — 2026-12-09
+
+### Исправлено
+- Whisper на iPhone ронял страницу (Safari: «повторно возникла проблема»): модель шла на видеочип в тяжёлом режиме. Теперь tiny/base/small — на процессоре с облегчёнными весами; отдельная кнопка «Whisper base (GPU)» — облегчённый вариант на видеочипе.
+
 ## [0.1.6] — 2026-12-09
 
 ### Добавлено
@@ -173,6 +178,7 @@
 - E2E: главный экран, манифест, офлайн, страница спайка — на Chromium и WebKit (профиль iPhone 14 Pro Max).
 - Документы: ручной чек-лист релиза, спайк TTS, снимок бэклога в CSV.
 
+[0.1.7]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.7
 [0.1.6]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.6
 [0.1.5]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.5
 [0.1.4]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.4
