@@ -5,6 +5,7 @@
  */
 import type { Clock } from '@ports/clock';
 import type { Random } from '@ports/random';
+import type { Asr } from '@ports/asr';
 import type { Speech } from '@ports/speech';
 import type { AttemptInput, AttemptResult } from './journal/journal';
 import type { DueQuery } from './knowledge/knowledge';
@@ -136,6 +137,8 @@ export interface ModuleContext {
     random: Random;
     /** Голос уже выбран ядром (ADR-0009); может не быть — упрощённый режим (правило 6). */
     speech?: Speech;
+    /** Распознавание речи (ADR-0020); может не быть или быть выключено — тогда самопроверка. */
+    recognition?: Asr;
   };
   log: Logger;
   /** Есть ли сеть сейчас — только чтобы спрятать онлайн-кнопки (YouGlish, C-67). */

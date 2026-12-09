@@ -50,6 +50,10 @@ export function Home({ app }: { app: App }) {
       <p>
         <a href="#/settings/voice" data-testid="voice-link">
           Голос озвучки
+        </a>{' '}
+        ·{' '}
+        <a href="#/settings/asr" data-testid="asr-link">
+          Распознавание речи
         </a>
       </p>
       <BackupPanel app={app} />
@@ -58,10 +62,6 @@ export function Home({ app }: { app: App }) {
         <a href="#/dev/data">Служебное: тестовые данные</a> ·{' '}
         <a href="#/dev/mic" data-testid="mic-link">
           проверка микрофона
-        </a>{' '}
-        ·{' '}
-        <a href="#/dev/asr" data-testid="asr-link">
-          проверка распознавания
         </a>
       </p>
     </Page>

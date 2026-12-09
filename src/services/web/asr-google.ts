@@ -40,7 +40,7 @@ export function parseReply(json: unknown): AsrResult | null {
   return alternatives.length ? { text: alternatives[0] ?? '', alternatives } : null;
 }
 
-export function requestBody(u: Utterance, lang: string, hint?: string) {
+export function requestBody(u: Utterance, lang: string, hints?: readonly string[]) {
   return {
     config: {
       encoding: 'LINEAR16',
@@ -48,8 +48,8 @@ export function requestBody(u: Utterance, lang: string, hint?: string) {
       languageCode: lang,
       maxAlternatives: 5,
       model: 'latest_short',
-      // Ожидаемая фраза — подсказка: «logs» не станет «locks». Грамматику не исправляет.
-      ...(hint ? { speechContexts: [{ phrases: [hint], boost: 15 }] } : {}),
+      // Подсказка — ожидаемые слова: «logs» не станет «locks» (ADR-0020).
+      ...(hints?.length ? { speechContexts: [{ phrases: [...hints], boost: 15 }] } : {}),
     },
     audio: { content: base64(new Uint8Array(u.pcm.buffer, u.pcm.byteOffset, u.pcm.byteLength)) },
   };
@@ -63,7 +63,7 @@ export function createGoogleAsr(deps: GoogleAsrDeps): Asr & { lastOnsetMs(): num
     engine: 'Google Speech-to-Text',
     isAvailable: () => true,
     lastOnsetMs: () => onset,
-    async listen({ lang, timeoutMs, hint, limit }) {
+    async listen({ lang, timeoutMs, hints, limit }) {
       const key = (await deps.getKey())?.trim();
       if (!key) throw new Error('Нет ключа Google: впишите его выше');
       recorder ??= createRecorder();
@@ -71,7 +71,7 @@ export function createGoogleAsr(deps: GoogleAsrDeps): Asr & { lastOnsetMs(): num
       onset = u?.onsetMs ?? null;
       if (!u) return null;
       const t0 = performance.now();
-      const r = await post(URL + encodeURIComponent(key), requestBody(u, lang, hint));
+      const r = await post(URL + encodeURIComponent(key), requestBody(u, lang, hints));
       const recognizeMs = Math.round(performance.now() - t0);
       if (!r.ok) {
         const msg = (r.json as GoogleReply | null)?.error?.message ?? '';

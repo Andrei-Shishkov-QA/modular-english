@@ -13,7 +13,7 @@ export const manifest: ModuleManifest = {
     { id: 'mutation', title: 'Мутация по маркеру', levels: [3] },
     { id: 'prompt', title: 'Перевод по подсказке', levels: [2, 3] },
   ],
-  services: { required: ['storage', 'clock', 'random'], optional: ['speech'] },
+  services: { required: ['storage', 'clock', 'random'], optional: ['speech', 'recognition'] },
   content: { pack: 'constructions' },
   load: async () => (await import('./module')).constructionsModule,
 };

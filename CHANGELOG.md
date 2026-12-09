@@ -4,6 +4,15 @@
 
 ## [Не выпущено]
 
+## [0.1.8] — 2026-12-09
+
+### Добавлено
+- Задания проверяют сказанное вслух (ADR-0020): «🎤 Сказать» → распознавание → ✓ или ✗ с тем, что услышано; если распознавание ошиблось — «Я сказал верно». После первого удачного ответа следующие задания слушают сами.
+- Экран «Распознавание речи» (на главной рядом с «Голос озвучки»): Google или Apple или выключено, ключ Google, чувствительность, проверка на фразах.
+
+### Удалено
+- Whisper: на iPhone либо неточно, либо 9 секунд на фразу.
+
 ## [0.1.7] — 2026-12-09
 
 ### Исправлено
@@ -179,6 +188,7 @@
 - E2E: главный экран, манифест, офлайн, страница спайка — на Chromium и WebKit (профиль iPhone 14 Pro Max).
 - Документы: ручной чек-лист релиза, спайк TTS, снимок бэклога в CSV.
 
+[0.1.8]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.8
 [0.1.7]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.7
 [0.1.6]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.6
 [0.1.5]: https://github.com/Andrei-Shishkov-QA/modular-english/releases/tag/v0.1.5

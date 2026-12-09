@@ -140,3 +140,9 @@ table {
   padding-left: 1rem;
   overflow-wrap: anywhere;
 }
+
+.listening {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1rem 0;
+}

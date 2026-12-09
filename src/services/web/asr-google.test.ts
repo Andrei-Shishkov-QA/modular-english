@@ -48,7 +48,7 @@ describe('распознавание Google', () => {
     });
     expect(b.audio.content).toBe(base64(new Uint8Array(utt.pcm.buffer)));
     expect(b.config).not.toHaveProperty('speechContexts');
-    expect(requestBody(utt, 'en-US', 'We are ready.').config.speechContexts).toEqual([
+    expect(requestBody(utt, 'en-US', ['We are ready.']).config.speechContexts).toEqual([
       { phrases: ['We are ready.'], boost: 15 },
     ]);
   });

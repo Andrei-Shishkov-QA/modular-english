@@ -15,8 +15,7 @@ export function createFakeServices(opts: { seed?: number; start?: number } = {})
     random: createFakeRandom(opts.seed),
     files: createFakeFiles(),
     mic: createFakeMic(),
-    asr: createFakeAsr(),
-    asrEngines: () => [createFakeAsr()],
+    asrEngines: () => ({ google: createFakeAsr() }),
     network: createFakeNetwork(),
     auth: createFakeAuth(),
   };
