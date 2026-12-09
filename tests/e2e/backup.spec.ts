@@ -22,10 +22,11 @@ async function wipe(page: Page) {
   await page.getByRole('button', { name: 'Стереть все данные на устройстве' }).click();
   await page.getByRole('button', { name: /Точно стереть/ }).click();
   await expect(page.getByRole('heading', { name: 'Модульный английский' })).toBeVisible();
+  await page.goto('./#/settings');
 }
 
 test('бэкап → очистка → восстановление', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/settings');
   await expect(counts(page)).toHaveText(/Попыток: 0/);
 
   await page.goto('./#/dev/data');
@@ -33,7 +34,7 @@ test('бэкап → очистка → восстановление', async ({ 
   await page.getByRole('button', { name: 'Добавить 5 тестовых попыток' }).click();
   await expect(page.getByTestId('dev-status')).toHaveText(/5/);
 
-  await page.goto('./#/');
+  await page.goto('./#/settings');
   await expect(counts(page)).toHaveText('Попыток: 5 · сессий: 1 · слов: 0');
 
   const downloading = page.waitForEvent('download');
@@ -68,7 +69,7 @@ test('бэкап → очистка → восстановление', async ({ 
 });
 
 test('чужой файл — понятная ошибка, данные не тронуты', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/settings');
   await expect(counts(page)).toHaveText(/Попыток: \d+/);
   const choosing = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Загрузить бэкап' }).click();

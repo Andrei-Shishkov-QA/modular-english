@@ -7,6 +7,7 @@ import { VoiceSettings } from './screens/VoiceSettings';
 import { Words } from './screens/Words';
 import { GOOGLE_KEY } from './recognition';
 import { RecognitionSettings } from './screens/RecognitionSettings';
+import { Settings } from './screens/Settings';
 import { MicSpike } from './spike/MicSpike';
 import { TtsSpike } from './spike/TtsSpike';
 
@@ -32,6 +33,20 @@ export function Router({ app }: { app: App }) {
       return <Words app={app} />;
     case '/m/constructions':
       return <ModuleScreen app={app} id="constructions" title="Конструкции" />;
+    case '/m/constructions/normal': // занятие сразу с главной (v0.2)
+    case '/m/constructions/short':
+    case '/m/constructions/review':
+      return (
+        <ModuleScreen
+          key={route.value}
+          app={app}
+          id="constructions"
+          title="Конструкции"
+          params={{ view: 'lesson', mode: route.value.split('/')[3] }}
+        />
+      );
+    case '/settings':
+      return <Settings app={app} />;
     case '/settings/voice':
       return <VoiceSettings app={app} />;
     case '/settings/asr': // распознавание речи (ADR-0020)

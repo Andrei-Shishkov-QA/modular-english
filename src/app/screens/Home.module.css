@@ -36,7 +36,7 @@
   padding: 0.5rem 1rem;
   border: 1px solid var(--accent);
   border-radius: 0.6rem;
-  background: #fff;
+  background: var(--surface);
   color: var(--accent);
 }
 
@@ -54,7 +54,7 @@
   padding: 0.75rem 1rem;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 .main {
@@ -62,9 +62,144 @@
   padding: 0.9rem 1rem;
   border-radius: 0.9rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 1.15rem;
   font-weight: 600;
   text-decoration: none;
+  text-align: center;
+}
+
+/* Главная v0.2 */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  color: var(--muted);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.hero p {
+  margin: 0;
+}
+
+.kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.heroTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.heroSub {
+  opacity: 0.9;
+}
+
+.heroBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  margin-top: 0.25rem;
+  border-radius: 0.9rem;
+  background: var(--on-accent);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.heroLink {
+  align-self: center;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--on-accent);
+  font-weight: 500;
+}
+
+.section {
+  margin: 1.5rem 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.letter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.rowTitle {
+  font-weight: 600;
+}
+
+.rowSub {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.chev {
+  flex: none;
+  color: var(--muted);
+}
+
+.foot {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
   text-align: center;
 }

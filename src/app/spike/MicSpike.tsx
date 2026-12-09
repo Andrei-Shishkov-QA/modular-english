@@ -90,10 +90,7 @@ export function MicSpike({ mic, random }: { mic: Mic | undefined; random: Random
   const heard = level.value >= limit;
   const times = results.value.map((r) => r.ms).filter((x): x is number => x !== null);
   return (
-    <Page title="Проверка микрофона">
-      <p>
-        <a href="#/">← На главную</a>
-      </p>
+    <Page title="Проверка микрофона" back={{ href: '#/settings', label: 'Настройки' }}>
       <p class={styles['note']}>
         Приложение слушает только громкость — ловит момент, когда вы начали говорить. Слова не
         распознаются, ничего не записывается и никуда не отправляется.

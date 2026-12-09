@@ -5,7 +5,8 @@
   "type": "verb_form",
   "priority": 10,
   "frequency": "core",
-  "title": "will + глагол",
+  "title": "Пообещать или решить сразу",
+  "grammar": "will + глагол",
   "meaning": "Обещать или решить сейчас, что сделаю.",
   "explanation": "will + глагол без to: I'll check the logs. Отрицание — won't, вопрос — перестановкой: Will you help?",
   "variants": [

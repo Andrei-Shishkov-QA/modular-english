@@ -38,10 +38,7 @@ export function VoiceSettings({ app }: { app: App }) {
   const list = voices.value;
   const current = list ? pickVoice(list, chosen.value) : null;
   return (
-    <Page title="Голос озвучки">
-      <p>
-        <a href="#/">← На главную</a>
-      </p>
+    <Page title="Голос озвучки" back={{ href: '#/settings', label: 'Настройки' }}>
       {list === null && <p>Ищу голоса…</p>}
       {list?.length === 0 && (
         <p class={styles['warn']} data-testid="no-voices">

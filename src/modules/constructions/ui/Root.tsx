@@ -17,8 +17,10 @@ type View =
   | { kind: 'know'; c: Construction }
   | { kind: 'sources' };
 
-export function Root({ ctx }: { ctx: ModuleContext }) {
-  const [view, setView] = useState<View>({ kind: 'home' });
+export function Root({ ctx, start }: { ctx: ModuleContext; start?: LessonMode }) {
+  const [view, setView] = useState<View>(
+    start ? { kind: 'lesson', mode: start } : { kind: 'home' },
+  );
   const [tilesMode, setTilesMode] = useState(false);
   const [list, setList] = useState<ConstructionProgress[]>([]);
   const pack = packOf(ctx).data;

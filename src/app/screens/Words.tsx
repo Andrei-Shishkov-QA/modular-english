@@ -55,7 +55,7 @@ export function Words({ app }: { app: App }) {
   const o = outcome.value;
 
   return (
-    <Page title="Мои слова">
+    <Page title="Мои слова" back={{ href: '#/', label: 'Главная' }}>
       <p class={home['note']}>
         Слова из Duocards подставляются в конструкции. Часть речи приложение угадывает само —
         проверять ничего не нужно. Если слово попадёт не туда, нажмите «Не подходит» в упражнении
@@ -122,9 +122,6 @@ export function Words({ app }: { app: App }) {
           ))}
         </ul>
       )}
-      <p>
-        <a href="#/">← На главный экран</a>
-      </p>
     </Page>
   );
 }

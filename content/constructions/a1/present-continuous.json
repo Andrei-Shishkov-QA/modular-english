@@ -5,7 +5,8 @@
   "type": "verb_form",
   "priority": 3,
   "frequency": "core",
-  "title": "Present Continuous",
+  "title": "Что ты делаешь сейчас",
+  "grammar": "Present Continuous",
   "meaning": "Что делаю прямо сейчас.",
   "explanation": "be + глагол с -ing: I'm checking the logs. Вопрос — перестановкой: Are you working?",
   "variants": [

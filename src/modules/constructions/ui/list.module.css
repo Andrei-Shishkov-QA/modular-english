@@ -1,0 +1,97 @@
+.h2 {
+  margin: 1.5rem 0 0.1rem;
+  font-size: 1.15rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.item p {
+  margin: 0;
+}
+
+.locked {
+  opacity: 0.6;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+
+.title {
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.stage {
+  flex: none;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.example {
+  color: var(--muted);
+}
+
+.bar {
+  height: 4px;
+  margin-top: 0.2rem;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bar div {
+  height: 4px;
+  background: var(--accent);
+}
+
+.know {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.foot {
+  text-align: center;
+}
+
+.link {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}

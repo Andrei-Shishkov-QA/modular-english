@@ -5,7 +5,8 @@
   "type": "verb_form",
   "priority": 2,
   "frequency": "core",
-  "title": "Present Simple (и Past Simple)",
+  "title": "Что ты делаешь обычно и что делал",
+  "grammar": "Present Simple (и Past Simple)",
   "meaning": "Что обычно делаю, что делал вчера.",
   "explanation": "Обычное действие: I check, he checks. Отрицание и вопрос — через do/does, в прошедшем — через did: Did you check?",
   "variants": [

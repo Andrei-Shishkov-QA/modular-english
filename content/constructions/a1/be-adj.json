@@ -5,7 +5,8 @@
   "type": "sentence_pattern",
   "priority": 1,
   "frequency": "core",
-  "title": "be + прилагательное",
+  "title": "Какой ты: готов, занят",
+  "grammar": "be + прилагательное",
   "meaning": "Сказать, какой кто-то или в каком он состоянии.",
   "explanation": "Глагол be меняется по лицу: I am, he is, they are; в прошедшем — was/were. Вопрос — перестановкой: Are you ready?",
   "variants": [

@@ -1,11 +1,19 @@
 :root {
-  --bg: #f7f5f0;
-  --text: #1d1d1f;
-  --muted: #5f6368;
-  --accent: #1f4e79;
-  --line: #d9d4c7;
+  /* Цветовая схема (v0.2): акцент для светлой и тёмной темы; по умолчанию «Закат». */
+  --accent-l: #d9480f;
+  --accent-d: #ff8a3d;
+  --bg: #f6f6f4;
+  --surface: #fff;
+  --text: #18181b;
+  --muted: #5b5b66;
+  --line: #e4e4e7;
   --ok: #2e7d32;
   --warn: #b26a00;
+  --bad: #b91c1c;
+  --accent: var(--accent-l);
+  --on-accent: #fff;
+  --soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --radius: 1rem;
   color-scheme: light;
   font-family:
     system-ui,
@@ -49,4 +57,67 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+/* Тёмная тема: выбрана явно или «как в системе» (атрибута нет или data-theme="system"). */
+:root[data-theme='dark'] {
+  --bg: #121214;
+  --surface: #1c1c21;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #2e2e35;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --accent: var(--accent-d);
+  --on-accent: #121214;
+  --soft: color-mix(in srgb, var(--accent) 20%, transparent);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121214;
+    --surface: #1c1c21;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --line: #2e2e35;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --accent: var(--accent-d);
+    --on-accent: #121214;
+    --soft: color-mix(in srgb, var(--accent) 20%, transparent);
+    color-scheme: dark;
+  }
+}
+
+/* Шесть цветовых схем (макеты v0.2). */
+:root[data-scheme='red'] {
+  --accent-l: #dc2626;
+  --accent-d: #ff6b6b;
+}
+
+:root[data-scheme='indigo'] {
+  --accent-l: #4f46e5;
+  --accent-d: #818cf8;
+}
+
+:root[data-scheme='emerald'] {
+  --accent-l: #047857;
+  --accent-d: #34d399;
+}
+
+:root[data-scheme='ocean'] {
+  --accent-l: #0369a1;
+  --accent-d: #38bdf8;
+}
+
+:root[data-scheme='plum'] {
+  --accent-l: #9333ea;
+  --accent-d: #c084fc;
+}
+
+a {
+  color: var(--accent);
 }

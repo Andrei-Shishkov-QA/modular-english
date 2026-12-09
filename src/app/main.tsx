@@ -4,6 +4,7 @@ import { Page } from '@ui/Page';
 import { boot } from './boot';
 import { createPlatform } from './platform';
 import { Router } from './router';
+import { applyLook, loadLook } from './theme';
 import './styles.css';
 
 // Сервис-воркер: кэширует приложение для работы офлайн и тихо обновляет его.
@@ -25,7 +26,10 @@ const root = document.getElementById('root');
 if (root) {
   render(<Page title="Модульный английский">Загрузка…</Page>, root);
   boot(createPlatform(), __APP_VERSION__).then(
-    (app) => render(<Router app={app} />, root),
+    async (app) => {
+      applyLook(document, await loadLook(app.core.deviceSettings));
+      render(<Router app={app} />, root);
+    },
     (e: unknown) =>
       render(
         <Page title="Не удалось запустить">

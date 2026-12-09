@@ -5,7 +5,8 @@
   "type": "verb_form",
   "priority": 9,
   "frequency": "common",
-  "title": "be going to + глагол",
+  "title": "Что ты собираешься сделать",
+  "grammar": "be going to + глагол",
   "meaning": "Что собираюсь сделать.",
   "explanation": "be + going to + глагол: I'm going to call the team. Вопрос — перестановкой: Are you going to stay?",
   "variants": [
