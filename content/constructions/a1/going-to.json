@@ -38,7 +38,7 @@
         }
       },
       "modifiers": ["neg", "q"],
-      "hint": "{SUBJ} собираться {ACT}",
+      "hint": "{SUBJ} {~собираться} {ACT:neg}",
       "listen": {
         "youglish": "I'm going to"
       },

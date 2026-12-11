@@ -21,29 +21,40 @@ export interface Report {
 const MIN_EXAMPLES = 6;
 const MIN_FILLERS = 10;
 
-function checkVariant(v: Variant, add: (m: string) => void): void {
+/** Шаблон русской фразы (ADR-0021): слоты, формы, служебные глаголы из словаря. */
+function checkHint(v: Variant, ruVerbs: Grammar['ruVerbs'], add: (m: string) => void): void {
+  for (const m of v.hint.matchAll(/\{([^}]*)\}/g)) {
+    const inner = m[1] ?? '';
+    if (inner === 'не') continue;
+    const [spec = '', agree] = inner.split('@');
+    if (agree !== undefined && v.slots[agree]?.type !== 'noun_phrase') {
+      add(`${v.id}: в hint {${inner}} — согласовать можно только с существительным`);
+    }
+    if (spec.includes('|')) {
+      const need = agree ? 4 : 3;
+      if (spec.split('|').length !== need) add(`${v.id}: в hint {${inner}} нужно ${need} формы`);
+    } else if (spec.startsWith('~')) {
+      if (!ruVerbs?.has(spec.slice(1))) add(`${v.id}: глагола «${spec.slice(1)}» нет в ru-verbs`);
+    } else {
+      const [slot = '', kase] = spec.split(':');
+      const type = v.slots[slot]?.type;
+      if (!type) add(`${v.id}: в hint неизвестный слот {${inner}}`);
+      const fits = { dat: 'subject', acc: 'noun_phrase' }[kase ?? ''] ?? 'verb_phrase';
+      if (type && kase !== undefined && type !== fits) {
+        add(`${v.id}: в hint {${inner}} — такая форма не подходит к слоту`);
+      }
+    }
+  }
+}
+
+function checkVariant(v: Variant, ruVerbs: Grammar['ruVerbs'], add: (m: string) => void): void {
   const used = v.pattern.flatMap((p) => ('slot' in p ? [p.slot] : []));
   for (const s of used)
     if (!v.slots[s]) add(`${v.id}: слот ${s} есть в pattern, но не описан в slots`);
   for (const s of Object.keys(v.slots)) {
     if (!used.includes(s)) add(`${v.id}: слот ${s} описан, но не используется в pattern`);
   }
-  for (const m of v.hint.matchAll(/\{([^}]*)\}/g)) {
-    const inner = m[1] ?? '';
-    if (inner.includes('|')) {
-      if (inner.split('|').length !== 3) add(`${v.id}: в hint {${inner}} нужно 3 формы: м|ж|мн`);
-      continue;
-    }
-    const [slot = '', kase] = inner.split(':');
-    if (!v.slots[slot]) add(`${v.id}: в hint неизвестный слот {${inner}}`);
-    else if (kase === 'impf') {
-      if (v.slots[slot]?.type !== 'verb_phrase') {
-        add(`${v.id}: в hint {${inner}} — :impf бывает только у глагольного слота`);
-      }
-    } else if (kase !== undefined && (kase !== 'dat' || v.slots[slot]?.type !== 'subject')) {
-      add(`${v.id}: в hint {${inner}} — падеж :dat бывает только у подлежащего`);
-    }
-  }
+  checkHint(v, ruVerbs, add);
   const finite = v.pattern.filter((p) => 'finite' in p && p.finite);
   if (finite.length > 1) add(`${v.id}: спрягаемый глагол (finite) должен быть один`);
   if (v.modifiers.length > 0 && finite.length === 0) {
@@ -142,7 +153,7 @@ export function validatePack(files: readonly ContentFile[]): Report {
 
   const live = constructions.flatMap((c) => c.variants.filter((v) => !v.retired));
   for (const v of live) {
-    checkVariant(v, (m) => errors.push(m));
+    checkVariant(v, grammar.ruVerbs, (m) => errors.push(m));
     if (!errors.some((e) => e.startsWith(`${v.id}:`)))
       smoke(v, grammar, subjects, (m) => errors.push(m));
     checkFirstFillers(v, collById, errors, warnings);

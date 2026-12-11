@@ -42,7 +42,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ} мочь {ACT}",
+      "hint": "{SUBJ} {~мочь} {ACT}",
       "listen": {
         "youglish": "can you"
       },

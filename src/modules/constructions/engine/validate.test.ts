@@ -7,7 +7,7 @@ const grammar = (name: string): ContentFile => ({
   path: `grammar/${name}.json`,
   data: JSON.parse(readFileSync(`content/constructions/grammar/${name}.json`, 'utf8')),
 });
-const GRAMMAR_FILES = ['subjects', 'modifiers', 'irregular-verbs'].map(grammar);
+const GRAMMAR_FILES = ['subjects', 'modifiers', 'irregular-verbs', 'ru-verbs'].map(grammar);
 
 const example = {
   en: 'I want to go.',
@@ -113,10 +113,8 @@ describe('проверка пакета конструкций', () => {
     expect(text).toMatch(/v\.unused: слот EXTRA описан, но не используется/);
     expect(text).toMatch(/v\.hint: в hint неизвестный слот \{NOPE\}/);
     expect(text).toMatch(/v\.forms: в hint \{a\|b\} нужно 3 формы/);
-    expect(text).toMatch(
-      /v\.forms: в hint \{SUBJ:impf\} — :impf бывает только у глагольного слота/,
-    );
-    expect(text).toMatch(/v\.forms: в hint \{ACT:dat\} — падеж :dat бывает только у подлежащего/);
+    expect(text).toMatch(/v\.forms: в hint \{SUBJ:impf\} — такая форма не подходит к слоту/);
+    expect(text).toMatch(/v\.forms: в hint \{ACT:dat\} — такая форма не подходит к слоту/);
     expect(text).toMatch(/v\.two-finite: спрягаемый глагол \(finite\) должен быть один/);
     expect(text).toMatch(/v\.no-finite: модификаторам нужен спрягаемый глагол/);
     expect(text).toMatch(/v\.must: у «must» нет прошедшего/);

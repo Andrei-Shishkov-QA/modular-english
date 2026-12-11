@@ -35,7 +35,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ:dat} нужно: {OBJ}",
+      "hint": "{SUBJ:dat} {не} {нужен|нужна|нужно|нужны@OBJ} {~быть@OBJ} {OBJ}",
       "listen": {
         "youglish": "I need a"
       },
@@ -147,7 +147,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ:dat} нужно {ACT}",
+      "hint": "{SUBJ:dat} {~нужно} {ACT:neg}",
       "listen": {
         "youglish": "I need to"
       },

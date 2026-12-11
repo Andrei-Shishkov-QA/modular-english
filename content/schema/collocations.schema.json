@@ -49,6 +49,19 @@
         "type": "string",
         "minLength": 1
       },
+      "ruGender": {
+        "type": "string",
+        "enum": [
+          "m",
+          "f",
+          "n",
+          "pl"
+        ]
+      },
+      "ruAcc": {
+        "type": "string",
+        "minLength": 1
+      },
       "slotTypes": {
         "minItems": 1,
         "type": "array",

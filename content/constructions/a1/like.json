@@ -35,7 +35,7 @@
         }
       },
       "modifiers": ["neg", "q", "past"],
-      "hint": "{SUBJ} любить {ACT:impf}",
+      "hint": "{SUBJ} {~любить} {ACT:impf}",
       "listen": {
         "youglish": "I like"
       },

@@ -38,7 +38,7 @@
         }
       },
       "modifiers": ["q"],
-      "hint": "{SUBJ} {хотел|хотела|хотели} бы {OBJ}",
+      "hint": "{SUBJ} {хотел|хотела|хотели} бы {OBJ:acc}",
       "listen": {
         "youglish": "I'd like a"
       },

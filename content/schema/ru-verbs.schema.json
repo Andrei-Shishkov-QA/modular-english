@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "inf": {
+        "type": "string",
+        "minLength": 1
+      },
+      "pres": {
+        "minItems": 6,
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "fut": {
+        "minItems": 6,
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "past": {
+        "minItems": 3,
+        "maxItems": 3,
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "inf"
+    ],
+    "additionalProperties": false
+  }
+}

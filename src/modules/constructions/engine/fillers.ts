@@ -7,6 +7,10 @@ import type { Collocation, SlotSpec, Subject } from '../content-schema.ts';
 
 export interface NounFiller {
   kind: 'np';
+  /** Род для согласования в подсказке; нет (свои слова) — «нужно: …». */
+  ruGender?: 'm' | 'f' | 'n' | 'pl';
+  /** Винительный падеж, если отличается: «бутылку воды». */
+  ruAcc?: string;
   /** Слово как есть, без артикля: артикль ставится по слоту. Готовые группы («the logs») — с ним. */
   text: string;
   ru: string;
@@ -40,7 +44,10 @@ export function fromCollocation(c: Collocation): (NounFiller | VerbFiller)[] {
     if (c.ruImpf) vp.ruImpf = c.ruImpf;
     return [vp];
   }
-  return [{ kind: 'np', text: c.en.text, ru: c.ru, hasDet: true, ref }];
+  const np: NounFiller = { kind: 'np', text: c.en.text, ru: c.ru, hasDet: true, ref };
+  if (c.ruGender) np.ruGender = c.ruGender;
+  if (c.ruAcc) np.ruAcc = c.ruAcc;
+  return [np];
 }
 
 /** Минимум полей записи словаря, нужный сборщику (структурно совместим с LexiconEntry). */
