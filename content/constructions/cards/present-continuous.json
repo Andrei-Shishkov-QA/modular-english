@@ -1,0 +1,245 @@
+{
+  "construction": "cx.present-continuous",
+  "cards": [
+    {
+      "id": "present-continuous.01",
+      "en": "I'm working from home today.",
+      "ru": "Сегодня я работаю из дома.",
+      "tags": ["i"]
+    },
+    {
+      "id": "present-continuous.02",
+      "en": "She's talking on the phone.",
+      "ru": "Она говорит по телефону.",
+      "tags": ["she"]
+    },
+    {
+      "id": "present-continuous.03",
+      "en": "We're having lunch.",
+      "ru": "Мы обедаем.",
+      "tags": ["we"]
+    },
+    {
+      "id": "present-continuous.04",
+      "en": "He's fixing a bug right now.",
+      "ru": "Он сейчас исправляет баг.",
+      "tags": ["he"]
+    },
+    {
+      "id": "present-continuous.05",
+      "en": "They're waiting for us.",
+      "ru": "Они нас ждут.",
+      "tags": ["they"]
+    },
+    {
+      "id": "present-continuous.06",
+      "en": "It's raining.",
+      "ru": "Идёт дождь.",
+      "tags": ["it"]
+    },
+    {
+      "id": "present-continuous.07",
+      "en": "You're doing great.",
+      "ru": "У тебя отлично получается.",
+      "tags": ["you"]
+    },
+    {
+      "id": "present-continuous.08",
+      "en": "I'm looking for my keys.",
+      "ru": "Я ищу ключи.",
+      "tags": ["i"]
+    },
+    {
+      "id": "present-continuous.09",
+      "en": "We're testing the new build.",
+      "ru": "Мы тестируем новую сборку.",
+      "tags": ["we"]
+    },
+    {
+      "id": "present-continuous.10",
+      "en": "She's cooking dinner.",
+      "ru": "Она готовит ужин.",
+      "tags": ["she"]
+    },
+    {
+      "id": "present-continuous.11",
+      "en": "The kids are playing outside.",
+      "ru": "Дети играют на улице.",
+      "tags": ["they"]
+    },
+    {
+      "id": "present-continuous.12",
+      "en": "I'm learning English.",
+      "ru": "Я учу английский.",
+      "tags": ["i"]
+    },
+    {
+      "id": "present-continuous.13",
+      "en": "He's driving to Dilijan.",
+      "ru": "Он едет в Дилижан.",
+      "tags": ["he"]
+    },
+    {
+      "id": "present-continuous.14",
+      "en": "I'm not feeling well.",
+      "ru": "Мне нехорошо.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "present-continuous.15",
+      "en": "She isn't working today.",
+      "ru": "Она сегодня не работает.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "present-continuous.16",
+      "en": "We aren't doing anything.",
+      "ru": "Мы ничего не делаем.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "present-continuous.17",
+      "en": "He isn't listening.",
+      "ru": "Он не слушает.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "present-continuous.18",
+      "en": "They aren't coming.",
+      "ru": "Они не придут.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "present-continuous.19",
+      "en": "It isn't working.",
+      "ru": "Не работает.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "present-continuous.20",
+      "en": "You aren't listening to me.",
+      "ru": "Ты меня не слушаешь.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "present-continuous.21",
+      "en": "The app isn't loading.",
+      "ru": "Приложение не загружается.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "present-continuous.22",
+      "en": "What are you doing?",
+      "ru": "Что делаешь?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "present-continuous.23",
+      "en": "Are you coming?",
+      "ru": "Ты идёшь?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "present-continuous.24",
+      "en": "Is she sleeping?",
+      "ru": "Она спит?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "present-continuous.25",
+      "en": "Is it still raining?",
+      "ru": "Дождь ещё идёт?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "present-continuous.26",
+      "en": "Are they still working?",
+      "ru": "Они ещё работают?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "present-continuous.27",
+      "en": "Is he working on the bug?",
+      "ru": "Он занимается этим багом?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "present-continuous.28",
+      "en": "Are we doing this right?",
+      "ru": "Мы правильно делаем?",
+      "tags": ["we", "q"]
+    },
+    {
+      "id": "present-continuous.29",
+      "en": "Where are you going?",
+      "ru": "Куда идёшь?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "present-continuous.30",
+      "en": "Am I talking too fast?",
+      "ru": "Я слишком быстро говорю?",
+      "tags": ["i", "q"]
+    },
+    {
+      "id": "present-continuous.31",
+      "en": "We're staying at a hotel near the center.",
+      "ru": "Мы живём в отеле рядом с центром.",
+      "tags": ["we"]
+    },
+    {
+      "id": "present-continuous.32",
+      "en": "They're building a new metro station.",
+      "ru": "Они строят новую станцию метро.",
+      "tags": ["they"]
+    },
+    {
+      "id": "present-continuous.33",
+      "en": "It's getting cold.",
+      "ru": "Становится холодно.",
+      "tags": ["it"]
+    },
+    {
+      "id": "present-continuous.34",
+      "en": "You're not making sense.",
+      "ru": "Что-то ты непонятно говоришь.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "present-continuous.35",
+      "en": "I'm not using it right now.",
+      "ru": "Я им сейчас не пользуюсь.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "present-continuous.36",
+      "en": "Is the server running?",
+      "ru": "Сервер работает?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "present-continuous.37",
+      "en": "Are they having fun?",
+      "ru": "Им весело?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "present-continuous.38",
+      "en": "He's reading a book about Python.",
+      "ru": "Он читает книгу про Python.",
+      "tags": ["he"]
+    },
+    {
+      "id": "present-continuous.39",
+      "en": "She's waiting for a taxi.",
+      "ru": "Она ждёт такси.",
+      "tags": ["she"]
+    },
+    {
+      "id": "present-continuous.40",
+      "en": "We're not going out tonight.",
+      "ru": "Сегодня вечером мы никуда не идём.",
+      "tags": ["we", "neg"]
+    }
+  ]
+}
