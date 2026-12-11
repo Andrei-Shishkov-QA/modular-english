@@ -1,0 +1,245 @@
+{
+  "construction": "cx.present-simple",
+  "cards": [
+    {
+      "id": "present-simple.01",
+      "en": "I work in IT.",
+      "ru": "Я работаю в IT.",
+      "tags": ["i"]
+    },
+    {
+      "id": "present-simple.02",
+      "en": "She lives in Yerevan.",
+      "ru": "Она живёт в Ереване.",
+      "tags": ["she"]
+    },
+    {
+      "id": "present-simple.03",
+      "en": "We start at ten.",
+      "ru": "Мы начинаем в десять.",
+      "tags": ["we"]
+    },
+    {
+      "id": "present-simple.04",
+      "en": "He drinks a lot of coffee.",
+      "ru": "Он пьёт много кофе.",
+      "tags": ["he"]
+    },
+    {
+      "id": "present-simple.05",
+      "en": "They speak Russian.",
+      "ru": "Они говорят по-русски.",
+      "tags": ["they"]
+    },
+    {
+      "id": "present-simple.06",
+      "en": "It costs five thousand drams.",
+      "ru": "Это стоит пять тысяч драмов.",
+      "tags": ["it"]
+    },
+    {
+      "id": "present-simple.07",
+      "en": "You know everything.",
+      "ru": "Ты всё знаешь.",
+      "tags": ["you"]
+    },
+    {
+      "id": "present-simple.08",
+      "en": "I test mobile apps.",
+      "ru": "Я тестирую мобильные приложения.",
+      "tags": ["i"]
+    },
+    {
+      "id": "present-simple.09",
+      "en": "The shop opens at nine.",
+      "ru": "Магазин открывается в девять.",
+      "tags": ["it"]
+    },
+    {
+      "id": "present-simple.10",
+      "en": "My brother plays the guitar.",
+      "ru": "Мой брат играет на гитаре.",
+      "tags": ["he"]
+    },
+    {
+      "id": "present-simple.11",
+      "en": "We usually eat at home.",
+      "ru": "Обычно мы едим дома.",
+      "tags": ["we"]
+    },
+    {
+      "id": "present-simple.12",
+      "en": "She walks to work.",
+      "ru": "Она ходит на работу пешком.",
+      "tags": ["she"]
+    },
+    {
+      "id": "present-simple.13",
+      "en": "I don't eat meat.",
+      "ru": "Я не ем мясо.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "present-simple.14",
+      "en": "She doesn't drink coffee.",
+      "ru": "Она не пьёт кофе.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "present-simple.15",
+      "en": "We don't work on Sundays.",
+      "ru": "По воскресеньям мы не работаем.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "present-simple.16",
+      "en": "He doesn't speak Armenian.",
+      "ru": "Он не говорит по-армянски.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "present-simple.17",
+      "en": "They don't live here.",
+      "ru": "Они здесь не живут.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "present-simple.18",
+      "en": "This button doesn't work.",
+      "ru": "Эта кнопка не работает.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "present-simple.19",
+      "en": "You don't understand.",
+      "ru": "Ты не понимаешь.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "present-simple.20",
+      "en": "Do you work from home?",
+      "ru": "Ты работаешь из дома?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "present-simple.21",
+      "en": "Where do you live?",
+      "ru": "Где ты живёшь?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "present-simple.22",
+      "en": "Does she speak English?",
+      "ru": "Она говорит по-английски?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "present-simple.23",
+      "en": "Does it hurt?",
+      "ru": "Больно?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "present-simple.24",
+      "en": "Do they have kids?",
+      "ru": "У них есть дети?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "present-simple.25",
+      "en": "What time does he start work?",
+      "ru": "Во сколько он начинает работу?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "present-simple.26",
+      "en": "Do we pay now or later?",
+      "ru": "Платим сейчас или потом?",
+      "tags": ["we", "q"]
+    },
+    {
+      "id": "present-simple.27",
+      "en": "How much does it cost?",
+      "ru": "Сколько это стоит?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "present-simple.28",
+      "en": "I went to Garni yesterday.",
+      "ru": "Вчера я ездил в Гарни.",
+      "tags": ["i", "past"]
+    },
+    {
+      "id": "present-simple.29",
+      "en": "She called me last night.",
+      "ru": "Она звонила мне вчера вечером.",
+      "tags": ["she", "past"]
+    },
+    {
+      "id": "present-simple.30",
+      "en": "We found a bug on the login screen.",
+      "ru": "Мы нашли баг на экране входа.",
+      "tags": ["we", "past"]
+    },
+    {
+      "id": "present-simple.31",
+      "en": "He bought a new car.",
+      "ru": "Он купил новую машину.",
+      "tags": ["he", "past"]
+    },
+    {
+      "id": "present-simple.32",
+      "en": "They didn't come.",
+      "ru": "Они не пришли.",
+      "tags": ["they", "past", "neg"]
+    },
+    {
+      "id": "present-simple.33",
+      "en": "I didn't sleep well.",
+      "ru": "Я плохо спал.",
+      "tags": ["i", "past", "neg"]
+    },
+    {
+      "id": "present-simple.34",
+      "en": "Did you see my email?",
+      "ru": "Ты видел моё письмо?",
+      "tags": ["you", "past", "q"]
+    },
+    {
+      "id": "present-simple.35",
+      "en": "It rained all day.",
+      "ru": "Весь день шёл дождь.",
+      "tags": ["it", "past"]
+    },
+    {
+      "id": "present-simple.36",
+      "en": "Did she pass the interview?",
+      "ru": "Она прошла собеседование?",
+      "tags": ["she", "past", "q"]
+    },
+    {
+      "id": "present-simple.37",
+      "en": "You look tired.",
+      "ru": "У тебя усталый вид.",
+      "tags": ["you"]
+    },
+    {
+      "id": "present-simple.38",
+      "en": "He works late on Fridays.",
+      "ru": "По пятницам он задерживается на работе.",
+      "tags": ["he"]
+    },
+    {
+      "id": "present-simple.39",
+      "en": "I don't know.",
+      "ru": "Не знаю.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "present-simple.40",
+      "en": "Does he cook?",
+      "ru": "Он готовит?",
+      "tags": ["he", "q"]
+    }
+  ]
+}
