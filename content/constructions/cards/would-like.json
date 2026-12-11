@@ -1,0 +1,245 @@
+{
+  "construction": "cx.would-like",
+  "cards": [
+    {
+      "id": "would-like.01",
+      "en": "I'd like a coffee, please.",
+      "ru": "Кофе, пожалуйста.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.02",
+      "en": "I'd like to book a table for two.",
+      "ru": "Я хотел бы забронировать столик на двоих.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.03",
+      "en": "We'd like to check in.",
+      "ru": "Мы хотели бы заселиться.",
+      "tags": ["we"]
+    },
+    {
+      "id": "would-like.04",
+      "en": "She'd like to see the menu.",
+      "ru": "Она хотела бы посмотреть меню.",
+      "tags": ["she"]
+    },
+    {
+      "id": "would-like.05",
+      "en": "He'd like to talk to you.",
+      "ru": "Он хотел бы с тобой поговорить.",
+      "tags": ["he"]
+    },
+    {
+      "id": "would-like.06",
+      "en": "They'd like a room with a view.",
+      "ru": "Они хотели бы номер с видом.",
+      "tags": ["they"]
+    },
+    {
+      "id": "would-like.07",
+      "en": "I'd like to pay by card.",
+      "ru": "Я хотел бы оплатить картой.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.08",
+      "en": "We'd like the bill, please.",
+      "ru": "Счёт, пожалуйста.",
+      "tags": ["we"]
+    },
+    {
+      "id": "would-like.09",
+      "en": "I'd like a glass of water.",
+      "ru": "Мне, пожалуйста, стакан воды.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.10",
+      "en": "She'd like to work in IT.",
+      "ru": "Она хотела бы работать в IT.",
+      "tags": ["she"]
+    },
+    {
+      "id": "would-like.11",
+      "en": "I'd like to ask a question.",
+      "ru": "Я хотел бы задать вопрос.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.12",
+      "en": "We'd like to stay one more night.",
+      "ru": "Мы хотели бы остаться ещё на одну ночь.",
+      "tags": ["we"]
+    },
+    {
+      "id": "would-like.13",
+      "en": "He'd like a window seat.",
+      "ru": "Он хотел бы место у окна.",
+      "tags": ["he"]
+    },
+    {
+      "id": "would-like.14",
+      "en": "They'd like to visit Garni.",
+      "ru": "Они хотели бы съездить в Гарни.",
+      "tags": ["they"]
+    },
+    {
+      "id": "would-like.15",
+      "en": "I'd like two tickets to Gyumri.",
+      "ru": "Два билета до Гюмри, пожалуйста.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.16",
+      "en": "I'd like to see the city.",
+      "ru": "Я хотел бы посмотреть город.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.17",
+      "en": "We'd like to order.",
+      "ru": "Мы готовы заказать.",
+      "tags": ["we"]
+    },
+    {
+      "id": "would-like.18",
+      "en": "She'd like some tea.",
+      "ru": "Она бы выпила чаю.",
+      "tags": ["she"]
+    },
+    {
+      "id": "would-like.19",
+      "en": "He'd like to join your team.",
+      "ru": "Он хотел бы попасть в вашу команду.",
+      "tags": ["he"]
+    },
+    {
+      "id": "would-like.20",
+      "en": "I'd like to try the khorovats.",
+      "ru": "Я бы попробовал хоровац.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.21",
+      "en": "They'd like to meet you.",
+      "ru": "Они хотели бы с тобой познакомиться.",
+      "tags": ["they"]
+    },
+    {
+      "id": "would-like.22",
+      "en": "I'd like the chicken, please.",
+      "ru": "Мне курицу, пожалуйста.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.23",
+      "en": "Would you like a coffee?",
+      "ru": "Хочешь кофе?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.24",
+      "en": "Would you like to come with us?",
+      "ru": "Не хочешь пойти с нами?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.25",
+      "en": "What would you like to drink?",
+      "ru": "Что будете пить?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.26",
+      "en": "Would she like some tea?",
+      "ru": "Она будет чай?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "would-like.27",
+      "en": "Would he like to join us?",
+      "ru": "Он не хочет к нам присоединиться?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "would-like.28",
+      "en": "Would they like a taxi?",
+      "ru": "Им вызвать такси?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "would-like.29",
+      "en": "Where would you like to sit?",
+      "ru": "Где бы вы хотели сесть?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.30",
+      "en": "Would you like some help?",
+      "ru": "Тебе помочь?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.31",
+      "en": "What would you like to eat?",
+      "ru": "Что будешь есть?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.32",
+      "en": "Would you like to try it?",
+      "ru": "Хочешь попробовать?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.33",
+      "en": "How would you like to pay?",
+      "ru": "Как будете платить?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.34",
+      "en": "Would you like anything else?",
+      "ru": "Что-нибудь ещё?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.35",
+      "en": "Would they like to stay for dinner?",
+      "ru": "Они останутся на ужин?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "would-like.36",
+      "en": "We'd like a table by the window.",
+      "ru": "Нам столик у окна, пожалуйста.",
+      "tags": ["we"]
+    },
+    {
+      "id": "would-like.37",
+      "en": "I'd like to change my booking.",
+      "ru": "Я хотел бы изменить бронь.",
+      "tags": ["i"]
+    },
+    {
+      "id": "would-like.38",
+      "en": "She'd like to learn Armenian.",
+      "ru": "Она хотела бы выучить армянский.",
+      "tags": ["she"]
+    },
+    {
+      "id": "would-like.39",
+      "en": "Would you like to see the photos?",
+      "ru": "Хочешь посмотреть фото?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "would-like.40",
+      "en": "He'd like a beer.",
+      "ru": "Он будет пиво.",
+      "tags": ["he"]
+    }
+  ]
+}
