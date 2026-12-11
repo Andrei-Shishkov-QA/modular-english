@@ -1,0 +1,245 @@
+{
+  "construction": "cx.will",
+  "cards": [
+    {
+      "id": "will.01",
+      "en": "I'll call you later.",
+      "ru": "Я тебе позвоню попозже.",
+      "tags": ["i"]
+    },
+    {
+      "id": "will.02",
+      "en": "It'll be fine.",
+      "ru": "Всё будет хорошо.",
+      "tags": ["it"]
+    },
+    {
+      "id": "will.03",
+      "en": "She'll be here at six.",
+      "ru": "Она будет здесь в шесть.",
+      "tags": ["she"]
+    },
+    {
+      "id": "will.04",
+      "en": "We'll take a taxi.",
+      "ru": "Возьмём такси.",
+      "tags": ["we"]
+    },
+    {
+      "id": "will.05",
+      "en": "He'll fix it tomorrow.",
+      "ru": "Он завтра это починит.",
+      "tags": ["he"]
+    },
+    {
+      "id": "will.06",
+      "en": "They'll love it.",
+      "ru": "Им понравится.",
+      "tags": ["they"]
+    },
+    {
+      "id": "will.07",
+      "en": "You'll like Yerevan.",
+      "ru": "Тебе понравится Ереван.",
+      "tags": ["you"]
+    },
+    {
+      "id": "will.08",
+      "en": "I'll have the soup, please.",
+      "ru": "Мне суп, пожалуйста.",
+      "tags": ["i"]
+    },
+    {
+      "id": "will.09",
+      "en": "I'll send you the report.",
+      "ru": "Я пришлю тебе отчёт.",
+      "tags": ["i"]
+    },
+    {
+      "id": "will.10",
+      "en": "It'll take ten minutes.",
+      "ru": "Это займёт десять минут.",
+      "tags": ["it"]
+    },
+    {
+      "id": "will.11",
+      "en": "We'll see.",
+      "ru": "Посмотрим.",
+      "tags": ["we"]
+    },
+    {
+      "id": "will.12",
+      "en": "I'll help you.",
+      "ru": "Я тебе помогу.",
+      "tags": ["i"]
+    },
+    {
+      "id": "will.13",
+      "en": "I won't be long.",
+      "ru": "Я ненадолго.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "will.14",
+      "en": "It won't work.",
+      "ru": "Не сработает.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "will.15",
+      "en": "She won't mind.",
+      "ru": "Она не будет против.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "will.16",
+      "en": "He won't tell anyone.",
+      "ru": "Он никому не скажет.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "will.17",
+      "en": "They won't be late.",
+      "ru": "Они не опоздают.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "will.18",
+      "en": "We won't forget.",
+      "ru": "Мы не забудем.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "will.19",
+      "en": "You won't believe it.",
+      "ru": "Ты не поверишь.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "will.20",
+      "en": "It won't take long.",
+      "ru": "Это недолго.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "will.21",
+      "en": "Will you help me?",
+      "ru": "Поможешь мне?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "will.22",
+      "en": "Will it rain tomorrow?",
+      "ru": "Завтра будет дождь?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "will.23",
+      "en": "Will she be there?",
+      "ru": "Она там будет?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "will.24",
+      "en": "Will they come?",
+      "ru": "Они придут?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "will.25",
+      "en": "What will you have?",
+      "ru": "Что будешь?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "will.26",
+      "en": "Will he be OK?",
+      "ru": "С ним всё будет в порядке?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "will.27",
+      "en": "Will we make it on time?",
+      "ru": "Мы успеем?",
+      "tags": ["we", "q"]
+    },
+    {
+      "id": "will.28",
+      "en": "Will it be expensive?",
+      "ru": "Это будет дорого?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "will.29",
+      "en": "I'll be back in five minutes.",
+      "ru": "Вернусь через пять минут.",
+      "tags": ["i"]
+    },
+    {
+      "id": "will.30",
+      "en": "She'll call you back.",
+      "ru": "Она тебе перезвонит.",
+      "tags": ["she"]
+    },
+    {
+      "id": "will.31",
+      "en": "They'll arrive on Monday.",
+      "ru": "Они приедут в понедельник.",
+      "tags": ["they"]
+    },
+    {
+      "id": "will.32",
+      "en": "He'll be thirty next year.",
+      "ru": "В следующем году ему будет тридцать.",
+      "tags": ["he"]
+    },
+    {
+      "id": "will.33",
+      "en": "You'll be OK.",
+      "ru": "С тобой всё будет хорошо.",
+      "tags": ["you"]
+    },
+    {
+      "id": "will.34",
+      "en": "We'll be at home tonight.",
+      "ru": "Вечером мы будем дома.",
+      "tags": ["we"]
+    },
+    {
+      "id": "will.35",
+      "en": "I won't do it again.",
+      "ru": "Больше не буду.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "will.36",
+      "en": "Will you be at work tomorrow?",
+      "ru": "Завтра будешь на работе?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "will.37",
+      "en": "Maybe I'll buy a new phone.",
+      "ru": "Может, куплю новый телефон.",
+      "tags": ["i"]
+    },
+    {
+      "id": "will.38",
+      "en": "The release will be ready on Friday.",
+      "ru": "Релиз будет готов в пятницу.",
+      "tags": ["it"]
+    },
+    {
+      "id": "will.39",
+      "en": "Will you send me the link?",
+      "ru": "Скинешь мне ссылку?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "will.40",
+      "en": "She won't eat that.",
+      "ru": "Она это есть не станет.",
+      "tags": ["she", "neg"]
+    }
+  ]
+}
