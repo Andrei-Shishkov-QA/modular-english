@@ -1,0 +1,245 @@
+{
+  "construction": "cx.can",
+  "cards": [
+    {
+      "id": "can.01",
+      "en": "I can swim.",
+      "ru": "Я умею плавать.",
+      "tags": ["i"]
+    },
+    {
+      "id": "can.02",
+      "en": "She can speak Armenian.",
+      "ru": "Она говорит по-армянски.",
+      "tags": ["she"]
+    },
+    {
+      "id": "can.03",
+      "en": "We can meet at six.",
+      "ru": "Мы можем встретиться в шесть.",
+      "tags": ["we"]
+    },
+    {
+      "id": "can.04",
+      "en": "He can fix this bug.",
+      "ru": "Он может исправить этот баг.",
+      "tags": ["he"]
+    },
+    {
+      "id": "can.05",
+      "en": "You can sit here.",
+      "ru": "Можешь сесть сюда.",
+      "tags": ["you"]
+    },
+    {
+      "id": "can.06",
+      "en": "They can help us.",
+      "ru": "Они могут нам помочь.",
+      "tags": ["they"]
+    },
+    {
+      "id": "can.07",
+      "en": "I can cook dolma.",
+      "ru": "Я умею готовить долму.",
+      "tags": ["i"]
+    },
+    {
+      "id": "can.08",
+      "en": "It can wait.",
+      "ru": "Это может подождать.",
+      "tags": ["it"]
+    },
+    {
+      "id": "can.09",
+      "en": "You can call me Andy.",
+      "ru": "Можешь звать меня Энди.",
+      "tags": ["you"]
+    },
+    {
+      "id": "can.10",
+      "en": "I can test it today.",
+      "ru": "Я могу протестировать это сегодня.",
+      "tags": ["i"]
+    },
+    {
+      "id": "can.11",
+      "en": "She can drive.",
+      "ru": "Она умеет водить.",
+      "tags": ["she"]
+    },
+    {
+      "id": "can.12",
+      "en": "We can take a taxi.",
+      "ru": "Можем взять такси.",
+      "tags": ["we"]
+    },
+    {
+      "id": "can.13",
+      "en": "I can't find my keys.",
+      "ru": "Не могу найти ключи.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "can.14",
+      "en": "He can't come today.",
+      "ru": "Он сегодня не может прийти.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "can.15",
+      "en": "We can't open the file.",
+      "ru": "Мы не можем открыть файл.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "can.16",
+      "en": "She can't swim.",
+      "ru": "Она не умеет плавать.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "can.17",
+      "en": "They can't hear you.",
+      "ru": "Они тебя не слышат.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "can.18",
+      "en": "You can't park here.",
+      "ru": "Здесь нельзя парковаться.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "can.19",
+      "en": "It can't be true.",
+      "ru": "Не может быть.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "can.20",
+      "en": "Can you help me?",
+      "ru": "Поможешь мне?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "can.21",
+      "en": "Can I pay by card?",
+      "ru": "Можно оплатить картой?",
+      "tags": ["i", "q"]
+    },
+    {
+      "id": "can.22",
+      "en": "Can she speak English?",
+      "ru": "Она говорит по-английски?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "can.23",
+      "en": "Can we meet tomorrow?",
+      "ru": "Можем встретиться завтра?",
+      "tags": ["we", "q"]
+    },
+    {
+      "id": "can.24",
+      "en": "Can he fix it?",
+      "ru": "Он сможет это починить?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "can.25",
+      "en": "Can they come on Friday?",
+      "ru": "Они смогут прийти в пятницу?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "can.26",
+      "en": "Can I open the window?",
+      "ru": "Можно открыть окно?",
+      "tags": ["i", "q"]
+    },
+    {
+      "id": "can.27",
+      "en": "I could swim when I was five.",
+      "ru": "Я умел плавать уже в пять лет.",
+      "tags": ["i", "past"]
+    },
+    {
+      "id": "can.28",
+      "en": "She could speak French as a child.",
+      "ru": "В детстве она говорила по-французски.",
+      "tags": ["she", "past"]
+    },
+    {
+      "id": "can.29",
+      "en": "We couldn't find the hotel.",
+      "ru": "Мы не смогли найти отель.",
+      "tags": ["we", "past", "neg"]
+    },
+    {
+      "id": "can.30",
+      "en": "He couldn't come yesterday.",
+      "ru": "Он вчера не смог прийти.",
+      "tags": ["he", "past", "neg"]
+    },
+    {
+      "id": "can.31",
+      "en": "I couldn't sleep last night.",
+      "ru": "Я не мог уснуть этой ночью.",
+      "tags": ["i", "past", "neg"]
+    },
+    {
+      "id": "can.32",
+      "en": "They couldn't reproduce the bug.",
+      "ru": "Они не смогли воспроизвести баг.",
+      "tags": ["they", "past", "neg"]
+    },
+    {
+      "id": "can.33",
+      "en": "We could see Ararat from the hotel.",
+      "ru": "Из отеля нам был виден Арарат.",
+      "tags": ["we", "past"]
+    },
+    {
+      "id": "can.34",
+      "en": "He could read at four.",
+      "ru": "Он умел читать в четыре года.",
+      "tags": ["he", "past"]
+    },
+    {
+      "id": "can.35",
+      "en": "I can call you back later.",
+      "ru": "Могу перезвонить попозже.",
+      "tags": ["i"]
+    },
+    {
+      "id": "can.36",
+      "en": "Can you say that again?",
+      "ru": "Можешь повторить?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "can.37",
+      "en": "I can't eat spicy food.",
+      "ru": "Я не могу есть острое.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "can.38",
+      "en": "They can stay with us.",
+      "ru": "Они могут остановиться у нас.",
+      "tags": ["they"]
+    },
+    {
+      "id": "can.39",
+      "en": "Can it wait until Monday?",
+      "ru": "Это может подождать до понедельника?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "can.40",
+      "en": "She can work from home.",
+      "ru": "Она может работать из дома.",
+      "tags": ["she"]
+    }
+  ]
+}
