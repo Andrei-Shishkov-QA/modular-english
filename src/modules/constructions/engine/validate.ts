@@ -163,7 +163,10 @@ export function validatePack(files: readonly ContentFile[]): Report {
       warnings.push(`${v.id}: примеров ${v.examples.length}, нужно 6–8`);
     }
   }
-  for (const [cx, list] of pack.cards) errors.push(...checkCards(cx, list, knownIds));
+  for (const [cx, list] of pack.cards) {
+    const mods = constructions.find((c) => c.id === cx)?.variants.flatMap((v) => v.modifiers ?? []);
+    errors.push(...checkCards(cx, list, knownIds, mods ? new Set(mods) : undefined));
+  }
   for (const type of ['noun_phrase', 'verb_phrase'] as const) {
     const needed = live.some((v) => Object.values(v.slots).some((s) => s.type === type));
     const have = collocations.filter((c) => c.slotTypes.includes(type)).length;

@@ -51,4 +51,15 @@ describe('база карточек', () => {
     expect(text).toContain('форма «neg»: 0 карточек');
     expect(text).toContain('лиц 1, нужно не меньше 5');
   });
+
+  it('формы берутся из конструкции: у will нет «вчера»', () => {
+    const noPast = good().map((c) => ({
+      ...c,
+      tags: c.tags.filter((t) => t !== 'past'),
+    }));
+    const forms = new Set(['neg', 'q'] as const);
+    expect(checkCards('cx.be-adj', noPast, known, forms)).toEqual([]);
+    const text = checkCards('cx.be-adj', good(), known, forms).join('\n');
+    expect(text).toContain('be-adj.31: формы «past» у конструкции нет');
+  });
 });
