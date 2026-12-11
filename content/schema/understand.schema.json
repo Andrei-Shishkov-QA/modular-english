@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "construction": {
+      "type": "string",
+      "format": "starts_with",
+      "pattern": "^cx\\..*"
+    },
+    "info": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "steps": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "pick",
+              "parts",
+              "quiz"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "groups": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string"
+                },
+                "do": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "why": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tasks": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-z]+\\.[a-z0-9]+$"
+                          },
+                          "type": {
+                            "type": "string",
+                            "const": "choice"
+                          },
+                          "ask": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "options": {
+                            "minItems": 2,
+                            "maxItems": 4,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "tag": {
+                            "type": "string",
+                            "enum": [
+                              "rule",
+                              "remember",
+                              "dontmix",
+                              "mistake"
+                            ]
+                          },
+                          "why": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "more": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type",
+                          "ask",
+                          "options",
+                          "tag",
+                          "why"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-z]+\\.[a-z0-9]+$"
+                          },
+                          "type": {
+                            "type": "string",
+                            "const": "build"
+                          },
+                          "ask": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "chips": {
+                            "minItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "answer": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "why": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type",
+                          "ask",
+                          "chips",
+                          "answer",
+                          "why"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-z]+\\.[a-z0-9]+$"
+                          },
+                          "type": {
+                            "type": "string",
+                            "const": "multi"
+                          },
+                          "ask": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "items": {
+                            "minItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "ok": {
+                                  "type": "boolean"
+                                },
+                                "why": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "text",
+                                "ok"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type",
+                          "ask",
+                          "items"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "do",
+                "why",
+                "tasks"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "groups"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "construction",
+    "info",
+    "steps"
+  ],
+  "additionalProperties": false
+}

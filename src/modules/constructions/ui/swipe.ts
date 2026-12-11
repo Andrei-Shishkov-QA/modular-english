@@ -52,6 +52,8 @@ export function useSwipe(enabled: boolean, onSwipe: (s: Swipe) => void) {
   const handlers = {
     onPointerDown: (e: PointerEvent) => {
       if (!enabled || drag.current) return;
+      // кнопки на карточке (▶) — свои нажатия, не смахивание
+      if ((e.target as HTMLElement).closest?.('button')) return;
       const doc = (e.currentTarget as HTMLElement).ownerDocument;
       const width = doc.documentElement.clientWidth || (doc.defaultView?.innerWidth ?? 0);
       if (atEdge(e.clientX, width)) return;

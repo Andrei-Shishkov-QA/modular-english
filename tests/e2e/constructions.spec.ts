@@ -99,3 +99,18 @@ test('главная: занятий по программе нет; прямо�
   await page.goto('./#/m/constructions/normal');
   await expect(page.getByTestId('flashcard')).toBeVisible();
 });
+
+test('«Понять»: шаг «Выбери шаблон» — тап, пометка и «почему», в журнал', async ({ page }) => {
+  await page.goto('./#/m/constructions');
+  await page.getByTestId('construction').first().click();
+  await expect(page.getByTestId('understand-block')).toBeVisible();
+  await page.getByTestId('u-step-pick').click();
+  await page.getByTestId('u-why').click();
+  await expect(page.getByTestId('u-why-text')).toBeVisible();
+  await page.locator('[data-testid="u-option"][data-right="true"]').click();
+  await expect(page.getByTestId('u-verdict')).toHaveAttribute('data-ok', 'true');
+  await page.getByTestId('u-next').click();
+  await expect(page.getByTestId('u-count')).toHaveText('2 / 6');
+  await page.getByTestId('u-stop').click();
+  await expect(page.getByTestId('u-step-pick')).toContainText('верно 1 из 6');
+});

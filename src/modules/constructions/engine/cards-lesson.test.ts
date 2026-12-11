@@ -20,6 +20,7 @@ const pack: ConstructionsPack = {
   collocations: [],
   subjects: [],
   grammar: GRAMMAR,
+  understand: new Map(),
   cards: new Map([
     ['cx.a', A],
     ['cx.b', B],

@@ -37,6 +37,7 @@ describe('итог занятия (C-47)', () => {
 describe('«Я это знаю»: задания теста', () => {
   const pack: ConstructionsPack = {
     cards: new Map(),
+    understand: new Map(),
     constructions: [],
     collocations: COLLOCATIONS,
     subjects: SUBJECTS,

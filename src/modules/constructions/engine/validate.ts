@@ -1,6 +1,7 @@
 import type { Collocation, Subject, Variant } from '../content-schema.ts';
 import { AssembleError, assemble, modifierSets, type Grammar } from './assemble.ts';
 import { checkCards } from './cards-validate.ts';
+import { checkUnderstand } from './understand-validate.ts';
 import type { Filler } from './fillers.ts';
 import { MODALS } from './morphology.ts';
 import { readPack, type ContentFile } from './pack.ts';
@@ -167,6 +168,7 @@ export function validatePack(files: readonly ContentFile[]): Report {
     const mods = constructions.find((c) => c.id === cx)?.variants.flatMap((v) => v.modifiers ?? []);
     errors.push(...checkCards(cx, list, knownIds, mods ? new Set(mods) : undefined));
   }
+  for (const file of pack.understand.values()) errors.push(...checkUnderstand(file, knownIds));
   for (const type of ['noun_phrase', 'verb_phrase'] as const) {
     const needed = live.some((v) => Object.values(v.slots).some((s) => s.type === type));
     const have = collocations.filter((c) => c.slotTypes.includes(type)).length;

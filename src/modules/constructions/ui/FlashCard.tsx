@@ -5,6 +5,7 @@ import type { CardOutcome } from '../runtime.ts';
 import type { Say } from './speak.ts';
 import s from './cards.module.css';
 import { ASK } from './card-stage-texts.ts';
+import { usePress } from './press.ts';
 import { SWIPE_PX, useSwipe, type Swipe } from './swipe.ts';
 
 /**
@@ -69,12 +70,23 @@ export function FlashCard(props: {
   const knowAlpha = leaving === 'know' ? 1 : Math.max(0, Math.min(1, dx / SWIPE_PX));
   const dunnoAlpha = leaving === 'dunno' ? 1 : Math.max(0, Math.min(1, -dx / SWIPE_PX));
 
+  const play = usePress(
+    clock,
+    () => say(card.en),
+    () => say(card.en, true),
+  );
   const en = (big: boolean) => (
     <div class={s['line']}>
       <p class={big ? s['front'] : s['back']} lang="en" data-testid="card-en">
         {card.en}
       </p>
-      <button type="button" class={s['play']} aria-label="Послушать" onClick={() => say(card.en)}>
+      <button
+        type="button"
+        class={s['play']}
+        aria-label="Послушать (долго — медленно)"
+        data-testid="play"
+        {...play}
+      >
         <Play size={18} />
       </button>
     </div>
@@ -107,13 +119,13 @@ export function FlashCard(props: {
             <button
               type="button"
               class={s['listen']}
-              aria-label="Послушать ещё раз"
+              aria-label="Послушать ещё раз (долго — медленно)"
               data-testid="listen-again"
-              onClick={() => say(card.en)}
+              {...play}
             >
               <Play size={48} />
             </button>
-            <p class={s['ask']}>Нажми, чтобы послушать ещё раз</p>
+            <p class={s['ask']}>Нажми — ещё раз · держи — медленно</p>
           </>
         )}
         {direction === 'en-ru' && en(true)}

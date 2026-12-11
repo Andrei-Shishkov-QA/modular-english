@@ -1,0 +1,669 @@
+{
+  "construction": "cx.be-adj",
+  "info": [
+    "Зачем: сказать, какой кто-то или где он — готов, занят, устал, дома.",
+    "Без am нельзя: в английской фразе всегда есть глагол. «Я готов» → I am ready.",
+    "Present Simple — am / is / are: сейчас или вообще.",
+    "Past Simple — was / were: раньше.",
+    "Будущее will be — в шаблоне «Пообещать или решить сразу». I have been busy — позже, на A2.",
+    "Коротко: I'm, you're, he's, she's, it's, we're, they're · isn't, aren't · wasn't, weren't.",
+    "be — самый частый глагол английского."
+  ],
+  "steps": [
+    {
+      "id": "pick",
+      "title": "Выбери шаблон",
+      "groups": [
+        {
+          "id": "pick",
+          "do": "Какой шаблон нужен?",
+          "why": "В разговоре ты сначала выбираешь шаблон, потом подставляешь слова. Тренируем этот выбор — так не будет ошибок вроде I am agree.",
+          "tasks": [
+            {
+              "id": "pick.1",
+              "type": "choice",
+              "ask": "Я устал",
+              "options": ["cx.be-adj", "cx.present-continuous", "cx.need", "cx.can"],
+              "tag": "rule",
+              "why": "«Устал» — какой ты, а не действие."
+            },
+            {
+              "id": "pick.2",
+              "type": "choice",
+              "ask": "Я сейчас работаю",
+              "options": ["cx.present-continuous", "cx.be-adj", "cx.like", "cx.will"],
+              "tag": "rule",
+              "why": "Действие прямо сейчас."
+            },
+            {
+              "id": "pick.3",
+              "type": "choice",
+              "ask": "Магазин закрыт",
+              "options": ["cx.be-adj", "cx.present-simple", "cx.want-to", "cx.going-to"],
+              "tag": "rule",
+              "why": "Какой магазин — закрытый. Не действие."
+            },
+            {
+              "id": "pick.4",
+              "type": "choice",
+              "ask": "Мне нужен врач",
+              "options": ["cx.need", "cx.be-adj", "cx.would-like", "cx.present-continuous"],
+              "tag": "rule",
+              "why": "«Нужен» — это need."
+            },
+            {
+              "id": "pick.5",
+              "type": "choice",
+              "ask": "Я согласен",
+              "options": ["cx.present-simple", "cx.be-adj", "cx.can", "cx.like"],
+              "tag": "dontmix",
+              "why": "agree — глагол «соглашаюсь»: I agree, без am.",
+              "more": [
+                "По-русски «согласен» похоже на «готов».",
+                "Но в английском это действие: I agree.",
+                "Ошибка I am agree — одна из самых частых."
+              ]
+            },
+            {
+              "id": "pick.6",
+              "type": "choice",
+              "ask": "Я боюсь",
+              "options": ["cx.be-adj", "cx.present-simple", "cx.want-to", "cx.need"],
+              "tag": "remember",
+              "why": "По-английски «какой» — afraid: I'm afraid."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "title": "Устройство",
+      "groups": [
+        {
+          "id": "parts.build",
+          "do": "Собери фразу",
+          "why": "Чтобы руки знали порядок кусочков: кто + am / is / are + какой.",
+          "tasks": [
+            {
+              "id": "parts.b1",
+              "type": "build",
+              "ask": "Она занята",
+              "chips": ["She", "is", "are", "busy", "am"],
+              "answer": ["She", "is", "busy"],
+              "why": "she → is."
+            },
+            {
+              "id": "parts.b2",
+              "type": "build",
+              "ask": "Мы устали",
+              "chips": ["We", "are", "is", "tired", "am"],
+              "answer": ["We", "are", "tired"],
+              "why": "we → are."
+            },
+            {
+              "id": "parts.b3",
+              "type": "build",
+              "ask": "Я дома",
+              "chips": ["I", "am", "is", "at home", "are"],
+              "answer": ["I", "am", "at home"],
+              "why": "I → am. «Где» тоже встаёт после am."
+            }
+          ]
+        },
+        {
+          "id": "parts.forms",
+          "do": "Выбери форму",
+          "why": "Главная развилка конструкции: am, is или are.",
+          "tasks": [
+            {
+              "id": "parts.f1",
+              "type": "choice",
+              "ask": "I + ?",
+              "options": ["am", "is", "are"],
+              "tag": "rule",
+              "why": "После I — только am."
+            },
+            {
+              "id": "parts.f2",
+              "type": "choice",
+              "ask": "he + ?",
+              "options": ["is", "am", "are"],
+              "tag": "rule",
+              "why": "he, she, it → is."
+            },
+            {
+              "id": "parts.f3",
+              "type": "choice",
+              "ask": "she + ?",
+              "options": ["is", "am", "are"],
+              "tag": "rule",
+              "why": "he, she, it → is."
+            },
+            {
+              "id": "parts.f4",
+              "type": "choice",
+              "ask": "it + ?",
+              "options": ["is", "am", "are"],
+              "tag": "rule",
+              "why": "he, she, it → is."
+            },
+            {
+              "id": "parts.f5",
+              "type": "choice",
+              "ask": "we + ?",
+              "options": ["are", "am", "is"],
+              "tag": "rule",
+              "why": "we, you, they → are."
+            },
+            {
+              "id": "parts.f6",
+              "type": "choice",
+              "ask": "you + ?",
+              "options": ["are", "am", "is"],
+              "tag": "rule",
+              "why": "you — всегда are."
+            },
+            {
+              "id": "parts.f7",
+              "type": "choice",
+              "ask": "they + ?",
+              "options": ["are", "am", "is"],
+              "tag": "rule",
+              "why": "we, you, they → are."
+            }
+          ]
+        },
+        {
+          "id": "parts.time",
+          "do": "Скажи то же про прошлое",
+          "why": "Время меняет одно слово, остальное стоит.",
+          "tasks": [
+            {
+              "id": "parts.t1",
+              "type": "choice",
+              "ask": "She is busy → раньше",
+              "options": ["She was busy", "She were busy"],
+              "tag": "rule",
+              "why": "she → was."
+            },
+            {
+              "id": "parts.t2",
+              "type": "choice",
+              "ask": "They are late → раньше",
+              "options": ["They were late", "They was late"],
+              "tag": "rule",
+              "why": "they → were."
+            },
+            {
+              "id": "parts.t3",
+              "type": "choice",
+              "ask": "I am tired → раньше",
+              "options": ["I was tired", "I were tired"],
+              "tag": "rule",
+              "why": "I → was."
+            }
+          ]
+        },
+        {
+          "id": "parts.fits",
+          "do": "Отметь, что подходит",
+          "why": "Видеть границы шаблона: что им сказать можно, а что нет.",
+          "tasks": [
+            {
+              "id": "parts.m1",
+              "type": "multi",
+              "ask": "Что строится по шаблону «кто + am / is / are + какой или где»?",
+              "items": [
+                {
+                  "text": "Я устал",
+                  "ok": true
+                },
+                {
+                  "text": "Я работаю",
+                  "ok": false,
+                  "why": "Действие — другой шаблон."
+                },
+                {
+                  "text": "Он был готов",
+                  "ok": true
+                },
+                {
+                  "text": "Магазин открыт",
+                  "ok": true
+                },
+                {
+                  "text": "Я хочу спать",
+                  "ok": false,
+                  "why": "«Хочу» — шаблон want to."
+                },
+                {
+                  "text": "Они дома",
+                  "ok": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "Вопросник",
+      "groups": [
+        {
+          "id": "quiz.A",
+          "title": "А. Утверждение",
+          "do": "Выбери верный вариант",
+          "why": "Вспоминать ответ полезнее, чем перечитывать правило. Объяснение после ответа связывает правило с живой фразой.",
+          "tasks": [
+            {
+              "id": "quiz.01",
+              "type": "choice",
+              "ask": "«Я готов»",
+              "options": ["I am ready", "I ready", "I is ready", "I be ready"],
+              "tag": "rule",
+              "why": "После I — am."
+            },
+            {
+              "id": "quiz.02",
+              "type": "choice",
+              "ask": "«Он голоден»",
+              "options": ["He is hungry", "He are hungry", "He hungry", "He am hungry"],
+              "tag": "rule",
+              "why": "he, she, it → is."
+            },
+            {
+              "id": "quiz.03",
+              "type": "choice",
+              "ask": "«Мы устали»",
+              "options": ["We are tired", "We is tired", "We tired", "We am tired"],
+              "tag": "rule",
+              "why": "we, you, they → are."
+            },
+            {
+              "id": "quiz.04",
+              "type": "choice",
+              "ask": "«Ты прав»",
+              "options": ["You are right", "You is right", "You right", "You am right"],
+              "tag": "remember",
+              "why": "you — всегда are, даже про одного человека."
+            },
+            {
+              "id": "quiz.05",
+              "type": "choice",
+              "ask": "«Это важно»",
+              "options": ["It is important", "Is important", "It are important", "This important"],
+              "tag": "rule",
+              "why": "Без «кто» английской фразы нет: «это» → it."
+            },
+            {
+              "id": "quiz.06",
+              "type": "choice",
+              "ask": "«Сегодня холодно»",
+              "options": ["It is cold today", "Is cold today", "Today cold", "It are cold today"],
+              "tag": "remember",
+              "why": "Погода и время — через it is."
+            },
+            {
+              "id": "quiz.07",
+              "type": "choice",
+              "ask": "I am коротко",
+              "options": ["I'm", "Im", "I'am", "Iam"],
+              "tag": "remember",
+              "why": "Апостроф вместо a."
+            },
+            {
+              "id": "quiz.08",
+              "type": "choice",
+              "ask": "She is busy коротко",
+              "options": ["She's busy", "Shes busy", "She'is busy", "She busy"],
+              "tag": "remember",
+              "why": "is → 's."
+            },
+            {
+              "id": "quiz.09",
+              "type": "choice",
+              "ask": "«Мой начальник доволен»",
+              "options": [
+                "My boss is happy",
+                "My boss are happy",
+                "My boss happy",
+                "My boss am happy"
+              ],
+              "tag": "rule",
+              "why": "Один человек (не I и не you) → is."
+            },
+            {
+              "id": "quiz.10",
+              "type": "choice",
+              "ask": "«Мои друзья дома»",
+              "options": [
+                "My friends are at home",
+                "My friends is at home",
+                "My friends at home",
+                "My friends am at home"
+              ],
+              "tag": "rule",
+              "why": "Много → are."
+            },
+            {
+              "id": "quiz.11",
+              "type": "choice",
+              "ask": "They ___ late.",
+              "options": ["are", "is", "am", "be"],
+              "tag": "rule",
+              "why": "they → are."
+            },
+            {
+              "id": "quiz.12",
+              "type": "choice",
+              "ask": "Почему в I am ready есть am, а в «Я готов» глагола нет?",
+              "options": [
+                "В английской фразе всегда есть глагол",
+                "am значит «я»",
+                "am значит «готов»",
+                "Так короче"
+              ],
+              "tag": "rule",
+              "why": "По-русски глагол можно пропустить, по-английски нельзя."
+            }
+          ]
+        },
+        {
+          "id": "quiz.B",
+          "title": "Б. «Не» и вопрос",
+          "do": "Выбери верный вариант",
+          "why": "Вспоминать ответ полезнее, чем перечитывать правило. Объяснение после ответа связывает правило с живой фразой.",
+          "tasks": [
+            {
+              "id": "quiz.13",
+              "type": "choice",
+              "ask": "«Я не готов»",
+              "options": ["I am not ready", "I not ready", "I don't ready", "I no ready"],
+              "tag": "rule",
+              "why": "not — сразу после am / is / are."
+            },
+            {
+              "id": "quiz.14",
+              "type": "choice",
+              "ask": "«Он не занят»",
+              "options": ["He isn't busy", "He doesn't busy", "He not busy", "He isn't be busy"],
+              "tag": "mistake",
+              "why": "do / does здесь не нужны: «не» ставим к is."
+            },
+            {
+              "id": "quiz.15",
+              "type": "choice",
+              "ask": "are not коротко",
+              "options": ["aren't", "arn't", "are'nt", "ar'n't"],
+              "tag": "remember",
+              "why": "Апостроф вместо o."
+            },
+            {
+              "id": "quiz.16",
+              "type": "choice",
+              "ask": "I am not коротко",
+              "options": ["I'm not", "I amn't", "I'm'nt", "I not"],
+              "tag": "remember",
+              "why": "amn't не бывает."
+            },
+            {
+              "id": "quiz.17",
+              "type": "choice",
+              "ask": "«Ты готов?»",
+              "options": ["Are you ready?", "You are ready?", "Do you ready?", "Is you ready?"],
+              "tag": "rule",
+              "why": "Вопрос: are переезжает вперёд."
+            },
+            {
+              "id": "quiz.18",
+              "type": "choice",
+              "ask": "«Она занята?»",
+              "options": ["Is she busy?", "Does she busy?", "She is busy?", "Are she busy?"],
+              "tag": "rule",
+              "why": "is вперёд, does не нужен."
+            },
+            {
+              "id": "quiz.19",
+              "type": "choice",
+              "ask": "«Магазин открыт?»",
+              "options": [
+                "Is the shop open?",
+                "The shop is open?",
+                "Does the shop open?",
+                "Is open the shop?"
+              ],
+              "tag": "rule",
+              "why": "is вперёд, остальное на месте."
+            },
+            {
+              "id": "quiz.20",
+              "type": "choice",
+              "ask": "Is she busy? — «Да»",
+              "options": ["Yes, she is.", "Yes, she's.", "Yes, she does.", "Yes, is."],
+              "tag": "remember",
+              "why": "В коротком ответе she's нельзя — только she is."
+            },
+            {
+              "id": "quiz.21",
+              "type": "choice",
+              "ask": "Are you tired? — «Нет»",
+              "options": ["No, I'm not.", "No, I don't.", "No, I amn't.", "No, you aren't."],
+              "tag": "rule",
+              "why": "Отвечаем тем же глаголом: are → am not."
+            },
+            {
+              "id": "quiz.22",
+              "type": "choice",
+              "ask": "Вопрос из They are late",
+              "options": ["Are they late?", "Do they late?", "They are late?", "Late they are?"],
+              "tag": "rule",
+              "why": "are вперёд."
+            },
+            {
+              "id": "quiz.23",
+              "type": "choice",
+              "ask": "«Это недорого»",
+              "options": [
+                "It isn't expensive",
+                "It doesn't expensive",
+                "It not expensive",
+                "Isn't it expensive"
+              ],
+              "tag": "mistake",
+              "why": "expensive — «какой», значит isn't, а не doesn't."
+            },
+            {
+              "id": "quiz.24",
+              "type": "choice",
+              "ask": "«Их нет дома»",
+              "options": [
+                "They aren't at home",
+                "They don't at home",
+                "They isn't at home",
+                "They not at home"
+              ],
+              "tag": "dontmix",
+              "why": "По-русски «их нет», по-английски «они не дома»."
+            }
+          ]
+        },
+        {
+          "id": "quiz.C",
+          "title": "В. Прошлое",
+          "do": "Выбери верный вариант",
+          "why": "Вспоминать ответ полезнее, чем перечитывать правило. Объяснение после ответа связывает правило с живой фразой.",
+          "tasks": [
+            {
+              "id": "quiz.25",
+              "type": "choice",
+              "ask": "«Я был занят»",
+              "options": ["I was busy", "I were busy", "I am busy", "I be busy"],
+              "tag": "rule",
+              "why": "I, he, she, it → was."
+            },
+            {
+              "id": "quiz.26",
+              "type": "choice",
+              "ask": "«Они были довольны»",
+              "options": ["They were happy", "They was happy", "They are happy", "They been happy"],
+              "tag": "rule",
+              "why": "we, you, they → were."
+            },
+            {
+              "id": "quiz.27",
+              "type": "choice",
+              "ask": "«Ты был прав»",
+              "options": ["You were right", "You was right", "You are right", "You be right"],
+              "tag": "remember",
+              "why": "you — всегда were, даже про одного."
+            },
+            {
+              "id": "quiz.28",
+              "type": "choice",
+              "ask": "Какая фраза — про прошлое?",
+              "options": ["She was ready", "She is ready", "She's ready", "Is she ready?"],
+              "tag": "rule",
+              "why": "was → раньше, is → сейчас."
+            },
+            {
+              "id": "quiz.29",
+              "type": "choice",
+              "ask": "«Он не был готов»",
+              "options": [
+                "He wasn't ready",
+                "He didn't ready",
+                "He not was ready",
+                "He weren't ready"
+              ],
+              "tag": "mistake",
+              "why": "did здесь не нужен: «не» ставим к was."
+            },
+            {
+              "id": "quiz.30",
+              "type": "choice",
+              "ask": "«Ты вчера был занят?»",
+              "options": [
+                "Were you busy yesterday?",
+                "Was you busy yesterday?",
+                "Did you busy yesterday?",
+                "You were busy yesterday?"
+              ],
+              "tag": "rule",
+              "why": "were вперёд; you → were."
+            },
+            {
+              "id": "quiz.31",
+              "type": "choice",
+              "ask": "«Вчера было холодно»",
+              "options": [
+                "It was cold yesterday",
+                "Was cold yesterday",
+                "It were cold yesterday",
+                "Yesterday cold"
+              ],
+              "tag": "rule",
+              "why": "it → was, без it нельзя."
+            },
+            {
+              "id": "quiz.32",
+              "type": "choice",
+              "ask": "is в прошлом",
+              "options": ["was", "were", "been", "did"],
+              "tag": "rule",
+              "why": "is → was, are → were."
+            }
+          ]
+        },
+        {
+          "id": "quiz.D",
+          "title": "Г. Не путать",
+          "do": "Выбери верный вариант",
+          "why": "Вспоминать ответ полезнее, чем перечитывать правило. Объяснение после ответа связывает правило с живой фразой.",
+          "tasks": [
+            {
+              "id": "quiz.33",
+              "type": "choice",
+              "ask": "Чем отличаются She is busy и She is working?",
+              "options": [
+                "Первое — какая она, второе — что делает сейчас",
+                "Ничем",
+                "Первое — прошлое",
+                "Второе — вопрос"
+              ],
+              "tag": "dontmix",
+              "why": "После is слово на -ing — действие сейчас, это шаблон «Что ты делаешь сейчас».",
+              "more": [
+                "busy — «какая»: занятая.",
+                "working — «что делает»: работает прямо сейчас.",
+                "Оба с is, но смысл разный."
+              ]
+            },
+            {
+              "id": "quiz.34",
+              "type": "choice",
+              "ask": "«Я согласен»",
+              "options": ["I agree", "I am agree", "I'm agree", "I agreed am"],
+              "tag": "mistake",
+              "why": "agree — глагол «соглашаюсь», am не нужен."
+            },
+            {
+              "id": "quiz.35",
+              "type": "choice",
+              "ask": "«Я боюсь»",
+              "options": ["I'm afraid", "I afraid", "I'm fear", "I fear am"],
+              "tag": "remember",
+              "why": "По-английски это «какой»: afraid, поэтому с am."
+            },
+            {
+              "id": "quiz.36",
+              "type": "choice",
+              "ask": "«Мне холодно»",
+              "options": ["I'm cold", "Me is cold", "To me cold", "I have cold"],
+              "tag": "remember",
+              "why": "Не «мне», а «я холодный»: I'm cold."
+            },
+            {
+              "id": "quiz.37",
+              "type": "choice",
+              "ask": "«Мне 30 лет»",
+              "options": ["I'm 30", "I have 30 years", "Me 30", "I'm 30 years"],
+              "tag": "remember",
+              "why": "Возраст — через am: I'm 30 или I'm 30 years old."
+            },
+            {
+              "id": "quiz.38",
+              "type": "choice",
+              "ask": "«Он опаздывает»",
+              "options": ["He's late", "He lates", "He is lating", "He late"],
+              "tag": "remember",
+              "why": "late — «какой» (поздний), поэтому is late."
+            },
+            {
+              "id": "quiz.39",
+              "type": "choice",
+              "ask": "«Я голоден»",
+              "options": ["I'm hungry", "I have hungry", "I hungry", "I'm hunger"],
+              "tag": "mistake",
+              "why": "hungry — «голодный», hunger — «голод»."
+            },
+            {
+              "id": "quiz.40",
+              "type": "choice",
+              "ask": "«Завтра я буду занят»",
+              "options": [
+                "I'll be busy tomorrow",
+                "I will busy tomorrow",
+                "I'm be busy tomorrow",
+                "I was busy tomorrow"
+              ],
+              "tag": "dontmix",
+              "why": "Будущее — will be. Подробно — в шаблоне «Пообещать или решить сразу»."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

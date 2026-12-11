@@ -6,10 +6,10 @@ import type { ModuleContext } from '@core/api';
  */
 export function speaker(ctx: ModuleContext, onNoVoice: (why: string) => void) {
   let warned = false;
-  return (text: string) => {
+  return (text: string, slow = false) => {
     const speech = ctx.services.speech;
     if (!speech) return;
-    speech.speak(text, { lang: 'en' }).catch((e: unknown) => {
+    speech.speak(text, { lang: 'en', ...(slow ? { rate: SLOW_RATE } : {}) }).catch((e: unknown) => {
       if (warned) return;
       warned = true;
       const reason = (e as { reason?: string }).reason;
@@ -22,4 +22,7 @@ export function speaker(ctx: ModuleContext, onNoVoice: (why: string) => void) {
   };
 }
 
-export type Say = (text: string) => void;
+/** Медленно — долгим нажатием на ▶. */
+export const SLOW_RATE = 0.7;
+
+export type Say = (text: string, slow?: boolean) => void;

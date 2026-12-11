@@ -6,6 +6,8 @@ import { variantRef } from './engine/pack.ts';
 import type { QueueItem } from './engine/words.ts';
 import type { CardItem } from './engine/cards-lesson.ts';
 import { cardRef } from './engine/cards-progress.ts';
+import { understandMechanic, understandRef, type UItem } from './engine/understand.ts';
+import type { UStepId } from './understand-schema.ts';
 
 /**
  * Связка модуля с ядром (ADR-0004): всё живое — только через ctx.
@@ -122,4 +124,56 @@ export async function recordCard(
 export async function cardsDue(ctx: ModuleContext): Promise<Set<string>> {
   const due = await ctx.core.scheduler.due();
   return new Set(due.map((k) => k.itemRef).filter((r) => r.startsWith('constructions:card:')));
+}
+
+/** Ответ на задание «Понять» (ADR-0024). */
+export interface UnderstandOutcome {
+  ok: boolean;
+  /** До первого тапа, мс. */
+  responseMs: number;
+  shownAt: number;
+  answer: string;
+}
+
+export async function recordUnderstand(
+  ctx: ModuleContext,
+  cx: string,
+  step: UStepId,
+  item: UItem,
+  o: UnderstandOutcome,
+): Promise<Attempt> {
+  const { task } = item;
+  const expected =
+    task.type === 'choice'
+      ? (task.options[0] as string)
+      : task.type === 'build'
+        ? task.answer.join(' ')
+        : task.items
+            .filter((x) => x.ok)
+            .map((x) => x.text)
+            .join('; ');
+  const { attempt } = await ctx.core.journal.record({
+    moduleId: MODULE_ID,
+    mechanicId: understandMechanic(step),
+    level: step === 'quiz' ? 2 : 1,
+    itemRef: understandRef(cx, task.id),
+    lexiconRefs: [],
+    modifiers: [],
+    expected,
+    promptKey: `understand:${cx}:${task.id}`,
+    answer: o.answer,
+    result: o.ok ? 'correct' : 'wrong',
+    checkedBy: 'auto',
+    responseMs: Math.max(0, Math.round(o.responseMs)),
+    shownAt: o.shownAt,
+  });
+  return attempt;
+}
+
+/** Задания «Понять», которым пора на повторение (FSRS). */
+export async function understandDue(ctx: ModuleContext): Promise<Set<string>> {
+  const due = await ctx.core.scheduler.due();
+  return new Set(
+    due.map((k) => k.itemRef).filter((r) => r.startsWith('constructions:understand:')),
+  );
 }

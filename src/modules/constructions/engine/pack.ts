@@ -10,6 +10,7 @@ import {
   type Subject,
   type Variant,
 } from '../content-schema.ts';
+import type { UnderstandFile } from '../understand-schema.ts';
 import type { Grammar } from './assemble.ts';
 import { irregularTable } from './morphology.ts';
 
@@ -33,6 +34,8 @@ export interface ConstructionsPack {
   grammar: Grammar;
   /** Карточки по конструкциям (ADR-0023): id конструкции → карточки. */
   cards: Map<string, Card[]>;
+  /** «Понять» (ADR-0024): id конструкции → задания на понимание. */
+  understand: Map<string, UnderstandFile>;
 }
 
 /** Что лежит в файле — по его пути внутри пакета. */
@@ -44,6 +47,7 @@ export function kindOf(path: string): FileKind | null {
   if (path === 'grammar/irregular-verbs.json') return 'irregular-verbs';
   if (path === 'grammar/ru-verbs.json') return 'ru-verbs';
   if (/^cards\/[^/]+\.json$/.test(path)) return 'cards';
+  if (/^understand\/[^/]+\.json$/.test(path)) return 'understand';
   return null;
 }
 
@@ -71,6 +75,7 @@ export function readPack(files: readonly ContentFile[]): {
   let irregular: Grammar['irregular'] = new Map();
   let ruVerbs: NonNullable<Grammar['ruVerbs']> = new Map();
   const cards = new Map<string, Card[]>();
+  const understand = new Map<string, UnderstandFile>();
 
   for (const f of files) {
     const kind = kindOf(f.path);
@@ -91,6 +96,10 @@ export function readPack(files: readonly ContentFile[]): {
       const file = r.data as CardsFile;
       cards.set(file.construction, file.cards);
     }
+    if (kind === 'understand') {
+      const file = r.data as UnderstandFile;
+      understand.set(file.construction, file);
+    }
     if (kind === 'ru-verbs') ruVerbs = new Map((r.data as RuVerb[]).map((v) => [v.inf, v]));
   }
   constructions.sort(studyOrder);
@@ -101,6 +110,7 @@ export function readPack(files: readonly ContentFile[]): {
       subjects,
       grammar: { irregular, modifiers, ruVerbs },
       cards,
+      understand,
     },
     errors,
   };

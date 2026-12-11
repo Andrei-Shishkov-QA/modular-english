@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useMemo } from 'preact/hooks';
 import type { Construction } from '../content-schema.ts';
 import { formsOf } from '../engine/forms.ts';
@@ -34,6 +35,8 @@ export function ConstructionCard(props: {
   onStudy?: ((c: Construction) => void) | undefined;
   onKnowIt?: ((c: Construction) => void) | undefined;
   knowLabel: string;
+  /** Блок перед путём по этапам (например, «Понять», ADR-0024). */
+  children?: ComponentChildren;
 }) {
   const { pack } = props;
   const p = { locked: props.locked };
@@ -103,6 +106,8 @@ export function ConstructionCard(props: {
           ))}
         </div>
       )}
+
+      {props.children}
 
       <div class={s['stack']} data-testid="card-stages">
         <p class={s['label']}>Путь по этапам</p>

@@ -10,6 +10,7 @@ import { LESSON, T } from './thresholds.ts';
 
 const PACK: ConstructionsPack = {
   cards: new Map(),
+  understand: new Map(),
   constructions: [
     cx('cx.want-to', [V.wantTo], { priority: 1 }),
     cx('cx.need', [V.need], { priority: 2 }),

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { understandFileSchema } from './understand-schema.ts';
 
 /**
  * Схемы контента модуля конструкций (ADR-0006, уточнения — ADR-0013).
@@ -185,6 +186,7 @@ export const FILE_SCHEMAS = {
   'irregular-verbs': z.array(irregularSchema),
   'ru-verbs': z.array(ruVerbSchema),
   cards: cardsFileSchema,
+  understand: understandFileSchema,
 } as const;
 
 export type Part = z.infer<typeof partSchema>;

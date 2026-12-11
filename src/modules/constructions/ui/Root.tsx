@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import type { ModuleContext } from '@core/api';
+import type { Attempt, ModuleContext } from '@core/api';
 import type { Construction } from '../content-schema.ts';
 import {
   cardsOverview,
@@ -18,6 +18,9 @@ import s from './lesson.module.css';
 import { Sources } from './Sources.tsx';
 import { speaker } from './speak.ts';
 import { Start } from './Start.tsx';
+import { Understand } from './Understand.tsx';
+import { UnderstandBlock } from './UnderstandBlock.tsx';
+import type { UStepId } from '../understand-schema.ts';
 
 /**
  * Экран модуля на карточках (ADR-0023): режимы и список конструкций → карточка
@@ -34,6 +37,7 @@ type View =
   | { kind: 'card'; id: string }
   | { kind: 'lesson'; mode: LessonMode; focus?: string }
   | { kind: 'know'; c: Construction }
+  | { kind: 'understand'; c: Construction; step: UStepId }
   | { kind: 'sources' };
 
 function listItem(p: CardsProgress, i: number, all: readonly CardsProgress[]): ListItem {
@@ -65,13 +69,17 @@ export function Root({ ctx, start }: { ctx: ModuleContext; start?: LessonMode })
     start ? { kind: 'lesson', mode: start } : { kind: 'home' },
   );
   const [list, setList] = useState<CardsProgress[]>([]);
+  const [history, setHistory] = useState<Attempt[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const say = useMemo(() => speaker(ctx, setNotice), [ctx]);
   const pack = packOf(ctx).data;
 
   useEffect(() => {
     if (view.kind !== 'home' && view.kind !== 'card') return;
-    void loadHistory(ctx).then((h) => setList(cardsOverview(pack.constructions, pack.cards, h)));
+    void loadHistory(ctx).then((h) => {
+      setHistory(h);
+      setList(cardsOverview(pack.constructions, pack.cards, h));
+    });
   }, [view.kind]);
 
   const home = () => setView({ kind: 'home' });
@@ -91,11 +99,16 @@ export function Root({ ctx, start }: { ctx: ModuleContext; start?: LessonMode })
     const back = () => setView({ kind: 'card', id: view.c.id });
     return <CardsKnow ctx={ctx} construction={view.c} onExit={back} />;
   }
+  if (view.kind === 'understand') {
+    const back = () => setView({ kind: 'card', id: view.c.id });
+    return <Understand ctx={ctx} construction={view.c} step={view.step} onExit={back} />;
+  }
   if (view.kind === 'sources') return <Sources constructions={pack.constructions} onBack={home} />;
   if (view.kind === 'card') {
     const i = list.findIndex((p) => p.construction.id === view.id);
     const p = list[i];
     const has = !!p && p.cards.length > 0;
+    const understand = p && pack.understand.get(p.construction.id);
     const prev = list
       .slice(0, Math.max(0, i))
       .filter((x) => x.cards.length > 0)
@@ -127,7 +140,15 @@ export function Root({ ctx, start }: { ctx: ModuleContext; start?: LessonMode })
             }
             onKnowIt={has && p.info.stage < 4 ? (c) => setView({ kind: 'know', c }) : undefined}
             knowLabel="Я это уже знаю — проверка из 10 карточек"
-          />
+          >
+            {understand && (
+              <UnderstandBlock
+                file={understand}
+                history={history}
+                onStep={(step) => setView({ kind: 'understand', c: p.construction, step })}
+              />
+            )}
+          </ConstructionCard>
         )}
       </div>
     );

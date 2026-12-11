@@ -1,0 +1,205 @@
+/* «Понять» (ADR-0024): одна строка «что сделать», ответы тапами, объяснение тезисами. */
+
+.task {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.do {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.info {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.ask {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.options,
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.chips {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.option,
+.chip,
+.reset,
+.secondary,
+.primary,
+.step {
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.05rem;
+  text-align: left;
+}
+
+.chip {
+  font-weight: 600;
+}
+
+.chip:disabled {
+  opacity: 0.3;
+}
+
+.reset {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.option:disabled {
+  opacity: 1;
+}
+
+.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.right {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 15%, var(--surface));
+}
+
+.wrong {
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 15%, var(--surface));
+}
+
+.built {
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--line);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.verdict p {
+  margin: 0;
+}
+
+.okText {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.badText {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.more summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.more ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-align: center;
+}
+
+.secondary {
+  text-align: center;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.num {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.stepTitle {
+  flex: 1;
+  font-weight: 600;
+}
