@@ -23,6 +23,12 @@ import { Start } from './Start.tsx';
  * Экран модуля на карточках (ADR-0023): режимы и список конструкций → карточка
  * конструкции → занятие (вся программа или одна конструкция) или «Я это знаю» → обратно.
  */
+/**
+ * Занятия по всей программе (10 / 5 минут, «Только повторение») пока скрыты: учим по одной
+ * конструкции — тап в списке → карточка → «Заниматься» (Андрей, 2026-12-11). Код остаётся.
+ */
+const PROGRAM_LESSONS = false;
+
 type View =
   | { kind: 'home' }
   | { kind: 'card'; id: string }
@@ -128,10 +134,12 @@ export function Root({ ctx, start }: { ctx: ModuleContext; start?: LessonMode })
   }
   return (
     <div>
-      <Start
-        constructions={pack.constructions.length}
-        onStart={(mode) => setView({ kind: 'lesson', mode })}
-      />
+      {PROGRAM_LESSONS && (
+        <Start
+          constructions={pack.constructions.length}
+          onStart={(mode) => setView({ kind: 'lesson', mode })}
+        />
+      )}
       {list.length > 0 && (
         <ConstructionList
           list={list.map(listItem)}

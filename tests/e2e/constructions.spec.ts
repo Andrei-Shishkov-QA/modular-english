@@ -22,7 +22,9 @@ test('занятие на карточках: на слух → «Показат
   const list = page.getByTestId('construction');
   await expect(list).toHaveCount(10);
   await expect(list.first()).toContainText('Ядро — учить первым');
-  await page.getByTestId('start-normal').click();
+  await expect(page.getByTestId('start')).toHaveCount(0); // занятия по программе скрыты
+  await list.first().click();
+  await page.getByTestId('study').click();
 
   const card = page.getByTestId('flashcard');
   await expect(card).toHaveAttribute('data-direction', 'listen');
@@ -55,7 +57,8 @@ test('занятие на карточках: на слух → «Показат
   await page.getByTestId('stop').click();
   await expect(page.getByTestId('summary-counts')).toHaveText('Карточек: 3 · знаю: 2 · не знаю: 1');
   await page.getByTestId('finish').click();
-  await expect(page.getByTestId('start')).toBeVisible();
+  await expect(page.getByTestId('construction-card')).toBeVisible();
+  await page.getByTestId('card-back').click();
   await expect(list.first()).toContainText('Этап 1 из 4');
 
   // всё записано в журнал ядра — видно в настройках («Мои данные»)
@@ -65,13 +68,13 @@ test('занятие на карточках: на слух → «Показат
 
 test('модуль работает офлайн после первого открытия', async ({ page, context }) => {
   await page.goto('./#/m/constructions');
-  await expect(page.getByTestId('start')).toBeVisible();
+  await expect(page.getByTestId('construction-list')).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByTestId('start')).toBeVisible();
+  await expect(page.getByTestId('construction-list')).toBeVisible();
   await expect(page.getByTestId('module-inactive')).toHaveCount(0);
 });
 
@@ -88,8 +91,11 @@ test('главная: тема и цвет меняются и сохраняю�
   await expect(page.locator('html')).toHaveAttribute('data-scheme', 'ocean');
 });
 
-test('главная: «Начать занятие» сразу открывает занятие', async ({ page }) => {
+test('главная: занятий по программе нет; прямой адрес занятия ещё работает', async ({ page }) => {
   await page.goto('./');
-  await page.getByTestId('lesson-link').click();
+  await expect(page.getByTestId('constructions-link')).toBeVisible();
+  await expect(page.getByTestId('lesson-link')).toHaveCount(0);
+  await expect(page.getByTestId('review-link')).toHaveCount(0);
+  await page.goto('./#/m/constructions/normal');
   await expect(page.getByTestId('flashcard')).toBeVisible();
 });

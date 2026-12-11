@@ -5,6 +5,12 @@ import type { App } from '../boot';
 import styles from './Home.module.css';
 
 /** Главная (макет v0.2): занятие, разделы, настройки — шестерёнкой. Данные и бэкап — в настройках. */
+/**
+ * Занятия по всей программе (10 / 5 минут, «Повторение») пока скрыты: учим по одной
+ * конструкции из её карточки (решение Андрея 2026-12-11). Код маршрутов остаётся.
+ */
+const PROGRAM_LESSONS = false;
+
 export function Home({ app }: { app: App }) {
   const words = useSignal<number | null>(null);
   const userId = app.user.value.id;
@@ -36,17 +42,19 @@ export function Home({ app }: { app: App }) {
           Бета-версия: здесь новое до выкладки. <a href="../">Основная версия</a>
         </p>
       )}
-      <section class={styles['hero']}>
-        <p class={styles['kicker']}>Конструкции</p>
-        <p class={styles['heroTitle']}>Занятие на 10 минут</p>
-        <p class={styles['heroSub']}>Разминка, повторение и новое — по порядку.</p>
-        <a href="#/m/constructions/normal" class={styles['heroBtn']} data-testid="lesson-link">
-          Начать занятие
-        </a>
-        <a href="#/m/constructions/short" class={styles['heroLink']} data-testid="short-link">
-          Короткое — 5 минут
-        </a>
-      </section>
+      {PROGRAM_LESSONS && (
+        <section class={styles['hero']}>
+          <p class={styles['kicker']}>Конструкции</p>
+          <p class={styles['heroTitle']}>Занятие на 10 минут</p>
+          <p class={styles['heroSub']}>Разминка, повторение и новое — по порядку.</p>
+          <a href="#/m/constructions/normal" class={styles['heroBtn']} data-testid="lesson-link">
+            Начать занятие
+          </a>
+          <a href="#/m/constructions/short" class={styles['heroLink']} data-testid="short-link">
+            Короткое — 5 минут
+          </a>
+        </section>
+      )}
 
       <p class={styles['section']}>Разделы</p>
       <nav class={styles['rows']}>
@@ -64,13 +72,15 @@ export function Home({ app }: { app: App }) {
           sub={`Мой словарь и импорт из DuoCards${words.value === null ? '' : ` · ${words.value}`}`}
           testId="words-link"
         />
-        <Row
-          href="#/m/constructions/review"
-          letter="П"
-          title="Повторение"
-          sub="Только то, что пора повторить"
-          testId="review-link"
-        />
+        {PROGRAM_LESSONS && (
+          <Row
+            href="#/m/constructions/review"
+            letter="П"
+            title="Повторение"
+            sub="Только то, что пора повторить"
+            testId="review-link"
+          />
+        )}
       </nav>
 
       {!persisted && (
