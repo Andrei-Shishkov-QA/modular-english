@@ -31,6 +31,11 @@ export function Home({ app }: { app: App }) {
 
   return (
     <Page title="Модульный английский" action={settings} small>
+      {app.core.appVersion.includes('-beta') && (
+        <p class={styles['beta']} data-testid="beta-banner">
+          Бета-версия: здесь новое до выкладки. <a href="../">Основная версия</a>
+        </p>
+      )}
       <section class={styles['hero']}>
         <p class={styles['kicker']}>Конструкции</p>
         <p class={styles['heroTitle']}>Занятие на 10 минут</p>

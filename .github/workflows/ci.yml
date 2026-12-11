@@ -1,10 +1,12 @@
 name: CI
 
 # Проверки на каждый PR и push в main (ADR-0007). Первая ошибка — красный PR.
+# Бета (ADR-0022): push в beta — без e2e, быстро; зелёный CI на beta запускает Deploy.
+# Полные проверки — в PR beta → main («выкатываем»).
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, beta]
   workflow_call:
 
 concurrency:
@@ -55,9 +57,11 @@ jobs:
         run: npm run build
 
       - name: Браузеры для e2e
+        if: github.ref != 'refs/heads/beta'
         run: npx playwright install --with-deps chromium webkit
 
       - name: E2E (Chromium + WebKit iPhone 14 Pro Max)
+        if: github.ref != 'refs/heads/beta'
         run: npm run e2e
 
       - name: Отчёты
