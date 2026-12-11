@@ -8,6 +8,11 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
   version: string;
 };
 
+// Канал выкладки (ADR-0022): VITE_CHANNEL=beta — бета по адресу /beta/, своя метка версии.
+const beta = process.env['VITE_CHANNEL'] === 'beta';
+const sha = (process.env['GITHUB_SHA'] ?? 'local').slice(0, 7);
+const version = beta ? `${pkg.version}-beta.${sha}` : pkg.version;
+
 const src = (p: string) => fileURLToPath(new URL(`./src/${p}`, import.meta.url));
 
 export default defineConfig({
@@ -15,7 +20,7 @@ export default defineConfig({
   // а маршруты у нас hash (#/...), поэтому так работает и локально, и на Pages.
   base: './',
   define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
+    __APP_VERSION__: JSON.stringify(version),
   },
   resolve: {
     alias: {
@@ -36,8 +41,8 @@ export default defineConfig({
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.svg'],
       manifest: {
         id: './',
-        name: 'Модульный английский',
-        short_name: 'Английский',
+        name: beta ? 'Модульный английский (бета)' : 'Модульный английский',
+        short_name: beta ? 'Английский β' : 'Английский',
         description: 'Тренажёр английских конструкций до автоматизма',
         lang: 'ru',
         start_url: './',
@@ -59,6 +64,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{html,js,css,png,svg,webmanifest,json}'],
         navigateFallback: 'index.html',
+        // Бета живёт в /beta/ со своим service worker — основной не должен её подменять.
+        navigateFallbackDenylist: [/\/beta\//],
         cleanupOutdatedCaches: true,
         // Записи фраз (ADR-0018) не входят в установку: скачиваются, когда фраза впервые
         // звучит, и дальше играют без интернета.
