@@ -1,0 +1,245 @@
+{
+  "construction": "cx.want-to",
+  "cards": [
+    {
+      "id": "want-to.01",
+      "en": "I want to sleep.",
+      "ru": "Хочу спать.",
+      "tags": ["i"]
+    },
+    {
+      "id": "want-to.02",
+      "en": "She wants to learn Spanish.",
+      "ru": "Она хочет выучить испанский.",
+      "tags": ["she"]
+    },
+    {
+      "id": "want-to.03",
+      "en": "We want to go to Lake Sevan.",
+      "ru": "Мы хотим поехать на Севан.",
+      "tags": ["we"]
+    },
+    {
+      "id": "want-to.04",
+      "en": "He wants to be a developer.",
+      "ru": "Он хочет стать разработчиком.",
+      "tags": ["he"]
+    },
+    {
+      "id": "want-to.05",
+      "en": "They want to buy a flat in Yerevan.",
+      "ru": "Они хотят купить квартиру в Ереване.",
+      "tags": ["they"]
+    },
+    {
+      "id": "want-to.06",
+      "en": "I want to try lahmajo.",
+      "ru": "Хочу попробовать лахмаджо.",
+      "tags": ["i"]
+    },
+    {
+      "id": "want-to.07",
+      "en": "My son wants to play outside.",
+      "ru": "Сын хочет погулять на улице.",
+      "tags": ["he"]
+    },
+    {
+      "id": "want-to.08",
+      "en": "We want to order now.",
+      "ru": "Мы хотим сделать заказ.",
+      "tags": ["we"]
+    },
+    {
+      "id": "want-to.09",
+      "en": "She wants to work remotely.",
+      "ru": "Она хочет работать удалённо.",
+      "tags": ["she"]
+    },
+    {
+      "id": "want-to.10",
+      "en": "I want to change jobs.",
+      "ru": "Хочу сменить работу.",
+      "tags": ["i"]
+    },
+    {
+      "id": "want-to.11",
+      "en": "They want to watch a movie.",
+      "ru": "Они хотят посмотреть фильм.",
+      "tags": ["they"]
+    },
+    {
+      "id": "want-to.12",
+      "en": "The dog wants to go out.",
+      "ru": "Собака хочет гулять.",
+      "tags": ["it"]
+    },
+    {
+      "id": "want-to.13",
+      "en": "I don't want to go.",
+      "ru": "Не хочу идти.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "want-to.14",
+      "en": "She doesn't want to wait.",
+      "ru": "Она не хочет ждать.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "want-to.15",
+      "en": "We don't want to be late.",
+      "ru": "Мы не хотим опоздать.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "want-to.16",
+      "en": "He doesn't want to talk about it.",
+      "ru": "Он не хочет об этом говорить.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "want-to.17",
+      "en": "They don't want to cook tonight.",
+      "ru": "Они не хотят сегодня готовить.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "want-to.18",
+      "en": "You don't want to know.",
+      "ru": "Тебе лучше не знать.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "want-to.19",
+      "en": "I don't want to work this weekend.",
+      "ru": "Не хочу работать в эти выходные.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "want-to.20",
+      "en": "Do you want to come with us?",
+      "ru": "Хочешь с нами?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "want-to.21",
+      "en": "What do you want to eat?",
+      "ru": "Что хочешь поесть?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "want-to.22",
+      "en": "Does she want to join us?",
+      "ru": "Она хочет к нам присоединиться?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "want-to.23",
+      "en": "Do they want to stay?",
+      "ru": "Они хотят остаться?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "want-to.24",
+      "en": "Does he want to try?",
+      "ru": "Он хочет попробовать?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "want-to.25",
+      "en": "Do you want to grab a coffee?",
+      "ru": "Хочешь сходить на кофе?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "want-to.26",
+      "en": "Do you want to see the photos?",
+      "ru": "Хочешь посмотреть фотки?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "want-to.27",
+      "en": "I wanted to call you.",
+      "ru": "Я хотел тебе позвонить.",
+      "tags": ["i", "past"]
+    },
+    {
+      "id": "want-to.28",
+      "en": "She wanted to stay longer.",
+      "ru": "Она хотела остаться подольше.",
+      "tags": ["she", "past"]
+    },
+    {
+      "id": "want-to.29",
+      "en": "We wanted to see Ararat.",
+      "ru": "Мы хотели увидеть Арарат.",
+      "tags": ["we", "past"]
+    },
+    {
+      "id": "want-to.30",
+      "en": "He didn't want to go to the meeting.",
+      "ru": "Он не хотел идти на встречу.",
+      "tags": ["he", "past", "neg"]
+    },
+    {
+      "id": "want-to.31",
+      "en": "They wanted to leave early.",
+      "ru": "Они хотели уйти пораньше.",
+      "tags": ["they", "past"]
+    },
+    {
+      "id": "want-to.32",
+      "en": "Did you want to say something?",
+      "ru": "Ты что-то хотел сказать?",
+      "tags": ["you", "past", "q"]
+    },
+    {
+      "id": "want-to.33",
+      "en": "I didn't want to wake you up.",
+      "ru": "Не хотел тебя будить.",
+      "tags": ["i", "past", "neg"]
+    },
+    {
+      "id": "want-to.34",
+      "en": "Does your cat want to eat?",
+      "ru": "Твой кот хочет есть?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "want-to.35",
+      "en": "We want to visit Gyumri.",
+      "ru": "Мы хотим съездить в Гюмри.",
+      "tags": ["we"]
+    },
+    {
+      "id": "want-to.36",
+      "en": "He wants to fix it himself.",
+      "ru": "Он хочет сам это починить.",
+      "tags": ["he"]
+    },
+    {
+      "id": "want-to.37",
+      "en": "She didn't want to leave.",
+      "ru": "Она не хотела уходить.",
+      "tags": ["she", "past", "neg"]
+    },
+    {
+      "id": "want-to.38",
+      "en": "They don't want to move.",
+      "ru": "Они не хотят переезжать.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "want-to.39",
+      "en": "Did they want to come?",
+      "ru": "Они хотели прийти?",
+      "tags": ["they", "past", "q"]
+    },
+    {
+      "id": "want-to.40",
+      "en": "I want to test it again.",
+      "ru": "Хочу протестировать ещё раз.",
+      "tags": ["i"]
+    }
+  ]
+}
