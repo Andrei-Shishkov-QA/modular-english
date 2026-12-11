@@ -1,0 +1,245 @@
+{
+  "construction": "cx.going-to",
+  "cards": [
+    {
+      "id": "going-to.01",
+      "en": "I'm going to call my mom tonight.",
+      "ru": "Сегодня вечером я позвоню маме.",
+      "tags": ["i"]
+    },
+    {
+      "id": "going-to.02",
+      "en": "We're going to fly to Tbilisi in May.",
+      "ru": "В мае мы летим в Тбилиси.",
+      "tags": ["we"]
+    },
+    {
+      "id": "going-to.03",
+      "en": "She's going to cook khorovats.",
+      "ru": "Она собирается приготовить хоровац.",
+      "tags": ["she"]
+    },
+    {
+      "id": "going-to.04",
+      "en": "He's going to fix the bug tomorrow.",
+      "ru": "Он завтра исправит этот баг.",
+      "tags": ["he"]
+    },
+    {
+      "id": "going-to.05",
+      "en": "They're going to move to Yerevan.",
+      "ru": "Они собираются переехать в Ереван.",
+      "tags": ["they"]
+    },
+    {
+      "id": "going-to.06",
+      "en": "It's going to rain.",
+      "ru": "Сейчас пойдёт дождь.",
+      "tags": ["it"]
+    },
+    {
+      "id": "going-to.07",
+      "en": "You're going to love this place.",
+      "ru": "Тебе здесь очень понравится.",
+      "tags": ["you"]
+    },
+    {
+      "id": "going-to.08",
+      "en": "I'm going to buy a new laptop.",
+      "ru": "Я собираюсь купить новый ноутбук.",
+      "tags": ["i"]
+    },
+    {
+      "id": "going-to.09",
+      "en": "We're going to test the new release.",
+      "ru": "Мы будем тестировать новый релиз.",
+      "tags": ["we"]
+    },
+    {
+      "id": "going-to.10",
+      "en": "It's going to be hot tomorrow.",
+      "ru": "Завтра будет жарко.",
+      "tags": ["it"]
+    },
+    {
+      "id": "going-to.11",
+      "en": "He's going to learn Armenian.",
+      "ru": "Он собирается учить армянский.",
+      "tags": ["he"]
+    },
+    {
+      "id": "going-to.12",
+      "en": "I'm going to write the report after lunch.",
+      "ru": "После обеда напишу отчёт.",
+      "tags": ["i"]
+    },
+    {
+      "id": "going-to.13",
+      "en": "I'm not going to wait.",
+      "ru": "Я не буду ждать.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "going-to.14",
+      "en": "She isn't going to come.",
+      "ru": "Она не придёт.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "going-to.15",
+      "en": "We aren't going to work this weekend.",
+      "ru": "В эти выходные мы не работаем.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "going-to.16",
+      "en": "He isn't going to change the code.",
+      "ru": "Он не будет менять код.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "going-to.17",
+      "en": "They aren't going to stay long.",
+      "ru": "Они не собираются задерживаться.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "going-to.18",
+      "en": "It isn't going to be easy.",
+      "ru": "Будет непросто.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "going-to.19",
+      "en": "You aren't going to believe this.",
+      "ru": "Ты не поверишь.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "going-to.20",
+      "en": "I'm not going to buy it.",
+      "ru": "Я не буду это покупать.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "going-to.21",
+      "en": "Are you going to come?",
+      "ru": "Ты придёшь?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "going-to.22",
+      "en": "Is she going to call back?",
+      "ru": "Она перезвонит?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "going-to.23",
+      "en": "Are we going to take a taxi?",
+      "ru": "Мы поедем на такси?",
+      "tags": ["we", "q"]
+    },
+    {
+      "id": "going-to.24",
+      "en": "Is it going to rain today?",
+      "ru": "Сегодня будет дождь?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "going-to.25",
+      "en": "Are they going to fix it?",
+      "ru": "Они это починят?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "going-to.26",
+      "en": "Is he going to join the call?",
+      "ru": "Он подключится к созвону?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "going-to.27",
+      "en": "What are you going to eat?",
+      "ru": "Что будешь есть?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "going-to.28",
+      "en": "Am I going to need a visa?",
+      "ru": "Мне понадобится виза?",
+      "tags": ["i", "q"]
+    },
+    {
+      "id": "going-to.29",
+      "en": "She's going to visit her parents on Sunday.",
+      "ru": "В воскресенье она едет к родителям.",
+      "tags": ["she"]
+    },
+    {
+      "id": "going-to.30",
+      "en": "They're going to open a café in Yerevan.",
+      "ru": "Они собираются открыть кафе в Ереване.",
+      "tags": ["they"]
+    },
+    {
+      "id": "going-to.31",
+      "en": "We're going to watch a movie tonight.",
+      "ru": "Сегодня вечером мы будем смотреть фильм.",
+      "tags": ["we"]
+    },
+    {
+      "id": "going-to.32",
+      "en": "You're going to be late.",
+      "ru": "Ты опоздаешь.",
+      "tags": ["you"]
+    },
+    {
+      "id": "going-to.33",
+      "en": "I'm going to take a day off.",
+      "ru": "Я возьму выходной.",
+      "tags": ["i"]
+    },
+    {
+      "id": "going-to.34",
+      "en": "Where are you going to stay?",
+      "ru": "Где ты остановишься?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "going-to.35",
+      "en": "He's going to be a great tester.",
+      "ru": "Из него выйдет отличный тестировщик.",
+      "tags": ["he"]
+    },
+    {
+      "id": "going-to.36",
+      "en": "It's not going to work.",
+      "ru": "Это не сработает.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "going-to.37",
+      "en": "Are you going to order pizza?",
+      "ru": "Будешь заказывать пиццу?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "going-to.38",
+      "en": "We aren't going to make it.",
+      "ru": "Мы не успеем.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "going-to.39",
+      "en": "Is the build going to be ready by Friday?",
+      "ru": "Сборка будет готова к пятнице?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "going-to.40",
+      "en": "They're going to play football after work.",
+      "ru": "После работы они будут играть в футбол.",
+      "tags": ["they"]
+    }
+  ]
+}
