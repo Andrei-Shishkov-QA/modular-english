@@ -1,11 +1,14 @@
 import type { LessonMode } from '../engine/lesson.ts';
 import s from './lesson.module.css';
 
-/** Начало: режим занятия (ADR-0014 §5) и «не могу говорить» — ответы плитками (§6). */
+/**
+ * Начало: режим занятия (ADR-0014 §5) и «не могу говорить» — ответы плитками (§6).
+ * Плитки — только у замороженного генератора (ADR-0023): без onTilesMode галочки нет.
+ */
 export function Start(props: {
   constructions: number;
-  tilesMode: boolean;
-  onTilesMode: (on: boolean) => void;
+  tilesMode?: boolean;
+  onTilesMode?: (on: boolean) => void;
   onStart: (mode: LessonMode) => void;
 }) {
   if (props.constructions === 0) {
@@ -43,17 +46,19 @@ export function Start(props: {
           Только повторение
         </button>
       </div>
-      <p>
-        <label>
-          <input
-            type="checkbox"
-            data-testid="tiles-mode"
-            checked={props.tilesMode}
-            onChange={(e) => props.onTilesMode((e.target as HTMLInputElement).checked)}
-          />{' '}
-          Не могу говорить — отвечать плитками
-        </label>
-      </p>
+      {props.onTilesMode && (
+        <p>
+          <label>
+            <input
+              type="checkbox"
+              data-testid="tiles-mode"
+              checked={props.tilesMode ?? false}
+              onChange={(e) => props.onTilesMode?.((e.target as HTMLInputElement).checked)}
+            />{' '}
+            Не могу говорить — отвечать плитками
+          </label>
+        </p>
+      )}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 // Все английские фразы пакета конструкций — для озвучки заранее (ADR-0018).
 // node scripts/tts/list-phrases.ts [--first] > phrases.json
 //   --first — только первые слова каждой разновидности (этап 1): то, что слышно с самого начала.
+//   Английские фразы карточек (content/constructions/cards/) — всегда, в начале списка.
 // Свои слова пользователя (DuoCards) сюда не попадают: их фразы читает голос телефона.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -32,6 +33,9 @@ if (errors.length) throw new Error(errors.join('\n'));
 
 const out = new Map<string, string>();
 const add = (en: string) => out.set(audioKey(en), en);
+
+// Карточки (ADR-0023) — первыми: они звучат в занятиях с первой минуты. Всегда, и с --first.
+for (const c of pack.constructions) for (const card of pack.cards.get(c.id) ?? []) add(card.en);
 
 for (const c of pack.constructions) {
   for (const v of liveVariants(c)) {

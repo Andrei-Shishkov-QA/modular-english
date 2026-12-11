@@ -37,7 +37,8 @@ async function mount() {
     online: () => svc.network.online(),
   });
   if (state.status !== 'ready') throw new Error(state.reasons.join('; '));
-  unmount = state.module.mount(target, state.ctx, {});
+  // замороженный генератор заданий (ADR-0023)
+  unmount = state.module.mount(target, state.ctx, { legacy: true });
   return core;
 }
 

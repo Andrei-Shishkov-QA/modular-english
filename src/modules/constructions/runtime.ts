@@ -4,6 +4,8 @@ import { levelOf, type MechanicId } from './engine/mechanics.ts';
 import type { ConstructionsPack } from './engine/pack.ts';
 import { variantRef } from './engine/pack.ts';
 import type { QueueItem } from './engine/words.ts';
+import type { CardItem } from './engine/cards-lesson.ts';
+import { cardRef } from './engine/cards-progress.ts';
 
 /**
  * Связка модуля с ядром (ADR-0004): всё живое — только через ctx.
@@ -79,4 +81,45 @@ export async function recordOutcome(ctx: ModuleContext, p: Planned, o: Outcome):
     shownAt: o.shownAt,
   });
   return attempt;
+}
+
+/** Ответ по карточке (ADR-0023): «знаю / не знаю» и время до «Показать». */
+export interface CardOutcome {
+  known: boolean;
+  responseMs: number;
+  shownAt: number;
+}
+
+const CARD_LEVEL = { listen: 1, 'en-ru': 2, 'ru-en': 3 } as const;
+const FORM_TAGS = ['neg', 'q', 'past'];
+
+/** Карточка → журнал ядра (правило 4): каждая карточка × направление — свой itemRef. */
+export async function recordCard(
+  ctx: ModuleContext,
+  item: CardItem,
+  o: CardOutcome,
+): Promise<Attempt> {
+  const { card, direction } = item;
+  const { attempt } = await ctx.core.journal.record({
+    moduleId: MODULE_ID,
+    mechanicId: item.mechanic,
+    level: CARD_LEVEL[direction],
+    itemRef: cardRef(card.id, direction),
+    lexiconRefs: [],
+    modifiers: card.tags.filter((t) => FORM_TAGS.includes(t)),
+    expected: direction === 'en-ru' ? card.ru : card.en,
+    promptKey: `card:${card.id}:${direction}`,
+    answer: null,
+    result: o.known ? 'correct' : 'wrong',
+    checkedBy: 'self',
+    responseMs: Math.max(0, Math.round(o.responseMs)),
+    shownAt: o.shownAt,
+  });
+  return attempt;
+}
+
+/** Карточки, которым пора на повторение (FSRS). */
+export async function cardsDue(ctx: ModuleContext): Promise<Set<string>> {
+  const due = await ctx.core.scheduler.due();
+  return new Set(due.map((k) => k.itemRef).filter((r) => r.startsWith('constructions:card:')));
 }

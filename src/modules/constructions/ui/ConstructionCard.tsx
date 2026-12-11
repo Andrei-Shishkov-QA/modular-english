@@ -1,28 +1,43 @@
 import { useMemo } from 'preact/hooks';
 import type { Construction } from '../content-schema.ts';
 import { formsOf } from '../engine/forms.ts';
-import { FREQUENCY_LABEL, type ConstructionProgress } from '../engine/overview.ts';
+import { FREQUENCY_LABEL } from '../engine/overview.ts';
 import type { ConstructionsPack } from '../engine/pack.ts';
 import s from './card.module.css';
 import type { Say } from './speak.ts';
-import { STAGE_TEXTS } from './stage-texts.ts';
 
 /**
  * Карточка конструкции (макет v0.2): что это, как строится, примеры, путь по этапам;
  * «Заниматься · 5 минут» (только эта конструкция) и «Я это уже знаю».
+ * Путь по этапам приходит снаружи: карточки (ADR-0023) или замороженный генератор.
  */
 
+export interface PathStep {
+  n: number;
+  name: string;
+  what: string;
+}
+
 export function ConstructionCard(props: {
-  progress: ConstructionProgress;
+  construction: Construction;
+  locked: boolean;
   /** Чья очередь перед этой (для замка). */
   prevTitle: string | undefined;
   pack: ConstructionsPack;
   say: Say;
-  onStudy: (c: Construction) => void;
-  onKnowIt: (c: Construction) => void;
+  path: readonly PathStep[];
+  /** Номер шага пути «ты здесь». */
+  here: number;
+  /** Пояснение под путём (например, «карточки готовятся»). */
+  note?: string | undefined;
+  /** Нет — кнопки нет. */
+  onStudy?: ((c: Construction) => void) | undefined;
+  onKnowIt?: ((c: Construction) => void) | undefined;
+  knowLabel: string;
 }) {
-  const { progress: p, pack } = props;
-  const c = p.construction;
+  const { pack } = props;
+  const p = { locked: props.locked };
+  const c = props.construction;
   const variant = c.variants[0];
   const forms = useMemo(
     () => (variant ? formsOf(variant, pack, pack.grammar) : []),
@@ -91,11 +106,13 @@ export function ConstructionCard(props: {
 
       <div class={s['stack']} data-testid="card-stages">
         <p class={s['label']}>Путь по этапам</p>
-        {STAGE_TEXTS.map((st, i) => {
-          const here = !p.locked && i === p.stage;
+        {props.path.map((st) => {
+          const here = !p.locked && st.n === props.here;
           return (
             <div key={st.name} class={`${s['stage']} ${here ? s['here'] : ''}`}>
-              <span class={`${s['dot']} ${!p.locked && i <= p.stage ? s['done'] : ''}`}>{i}</span>
+              <span class={`${s['dot']} ${!p.locked && st.n <= props.here ? s['done'] : ''}`}>
+                {st.n}
+              </span>
               <div>
                 <p class={s['stageName']}>
                   {st.name}
@@ -109,24 +126,29 @@ export function ConstructionCard(props: {
       </div>
 
       <div class={s['actions']}>
-        {!p.locked && (
+        {props.note && (
+          <p class={s['muted']} data-testid="card-note">
+            {props.note}
+          </p>
+        )}
+        {!p.locked && props.onStudy && (
           <button
             type="button"
             class={s['primary']}
             data-testid="study"
-            onClick={() => props.onStudy(c)}
+            onClick={() => props.onStudy?.(c)}
           >
             Заниматься · 5 минут
           </button>
         )}
-        {p.stage < 3 && (
+        {props.onKnowIt && (
           <button
             type="button"
             class={s['secondary']}
             data-testid="know-it"
-            onClick={() => props.onKnowIt(c)}
+            onClick={() => props.onKnowIt?.(c)}
           >
-            Я это уже знаю — проверка из 5 заданий
+            {props.knowLabel}
           </button>
         )}
       </div>

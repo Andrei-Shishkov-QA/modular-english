@@ -1,6 +1,7 @@
 import type { ContentSchema, LearningModule } from '@core/api';
 import { h, render } from 'preact';
 import { packOf } from './runtime.ts';
+import { LegacyRoot } from './ui/LegacyRoot.tsx';
 import { Root } from './ui/Root.tsx';
 import { readPack, type ConstructionsPack } from './engine/pack.ts';
 import { validatePack } from './engine/validate.ts';
@@ -35,7 +36,9 @@ export const constructionsModule: LearningModule = {
   mount(target, ctx, params) {
     // С главной можно сразу открыть занятие: { view: 'lesson', mode: 'normal' | 'short' | 'review' }.
     const mode = params.view === 'lesson' ? lessonMode(params['mode']) : undefined;
-    render(h(Root, { ctx, ...(mode ? { start: mode } : {}) }), target);
+    // { legacy: true } — замороженный генератор заданий (ADR-0023), только для его тестов.
+    const view = params['legacy'] === true ? LegacyRoot : Root;
+    render(h(view, { ctx, ...(mode ? { start: mode } : {}) }), target);
     return () => render(null, target);
   },
 };

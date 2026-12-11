@@ -1,21 +1,27 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { ModuleContext } from '@core/api';
 import type { Construction } from '../content-schema.ts';
+import {
+  cardsOverview,
+  needToPass,
+  pathShare,
+  type CardsProgress,
+} from '../engine/cards-progress.ts';
 import type { LessonMode } from '../engine/lesson.ts';
-import { overview, type ConstructionProgress } from '../engine/overview.ts';
-import { loadHistory, packOf, tzOffsetMin } from '../runtime.ts';
+import { loadHistory, packOf } from '../runtime.ts';
+import { CardsKnow } from './CardsKnow.tsx';
+import { CardsLesson } from './CardsLesson.tsx';
+import { CARD_STAGES } from './card-stage-texts.ts';
 import { ConstructionCard } from './ConstructionCard.tsx';
-import { ConstructionList } from './ConstructionList.tsx';
-import { KnowTest } from './KnowTest.tsx';
-import { LessonView } from './LessonView.tsx';
+import { ConstructionList, type ListItem } from './ConstructionList.tsx';
 import s from './lesson.module.css';
 import { Sources } from './Sources.tsx';
 import { speaker } from './speak.ts';
 import { Start } from './Start.tsx';
 
 /**
- * Экран модуля: режимы и список конструкций → карточка → занятие (вся программа или одна
- * конструкция) или «Я это знаю» → обратно.
+ * Экран модуля на карточках (ADR-0023): режимы и список конструкций → карточка
+ * конструкции → занятие (вся программа или одна конструкция) или «Я это знаю» → обратно.
  */
 type View =
   | { kind: 'home' }
@@ -24,70 +30,97 @@ type View =
   | { kind: 'know'; c: Construction }
   | { kind: 'sources' };
 
+function listItem(p: CardsProgress, i: number, all: readonly CardsProgress[]): ListItem {
+  const prev = all
+    .slice(0, i)
+    .filter((x) => x.cards.length > 0)
+    .at(-1);
+  const { stage, started } = p.info;
+  const label =
+    p.cards.length === 0
+      ? 'Карточки готовятся'
+      : stage === 5
+        ? 'Изучена'
+        : !started
+          ? 'Новая'
+          : `Этап ${stage} из 4`;
+  return {
+    construction: p.construction,
+    locked: p.locked,
+    stage,
+    label,
+    share: pathShare(p),
+    waitFor: prev?.construction.title,
+  };
+}
+
 export function Root({ ctx, start }: { ctx: ModuleContext; start?: LessonMode }) {
   const [view, setView] = useState<View>(
     start ? { kind: 'lesson', mode: start } : { kind: 'home' },
   );
-  const [tilesMode, setTilesMode] = useState(false);
-  const [list, setList] = useState<ConstructionProgress[]>([]);
+  const [list, setList] = useState<CardsProgress[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const say = useMemo(() => speaker(ctx, setNotice), [ctx]);
   const pack = packOf(ctx).data;
 
   useEffect(() => {
-    void ctx.core.settings.get<boolean>('tilesMode').then((v) => setTilesMode(v ?? false));
-  }, []);
-
-  useEffect(() => {
     if (view.kind !== 'home' && view.kind !== 'card') return;
-    void loadHistory(ctx).then((h) => setList(overview(pack.constructions, h, tzOffsetMin(ctx))));
+    void loadHistory(ctx).then((h) => setList(cardsOverview(pack.constructions, pack.cards, h)));
   }, [view.kind]);
 
   const home = () => setView({ kind: 'home' });
-  const changeTiles = (on: boolean) => {
-    setTilesMode(on);
-    void ctx.core.settings.set('tilesMode', on);
-  };
 
   if (view.kind === 'lesson') {
     const back = view.focus ? () => setView({ kind: 'card', id: view.focus as string }) : home;
     return (
-      <LessonView
+      <CardsLesson
         ctx={ctx}
         mode={view.mode}
-        tilesMode={tilesMode}
         onExit={back}
         {...(view.focus ? { focus: view.focus } : {})}
       />
     );
   }
   if (view.kind === 'know') {
-    return (
-      <KnowTest
-        ctx={ctx}
-        construction={view.c}
-        onExit={() => setView({ kind: 'card', id: view.c.id })}
-      />
-    );
+    const back = () => setView({ kind: 'card', id: view.c.id });
+    return <CardsKnow ctx={ctx} construction={view.c} onExit={back} />;
   }
   if (view.kind === 'sources') return <Sources constructions={pack.constructions} onBack={home} />;
   if (view.kind === 'card') {
     const i = list.findIndex((p) => p.construction.id === view.id);
-    const progress = list[i];
+    const p = list[i];
+    const has = !!p && p.cards.length > 0;
+    const prev = list
+      .slice(0, Math.max(0, i))
+      .filter((x) => x.cards.length > 0)
+      .at(-1);
     return (
       <div>
         <button type="button" class={s['link']} data-testid="card-back" onClick={home}>
           ‹ Все конструкции
         </button>
         {notice && <p class={s['meta']}>{notice}</p>}
-        {progress && (
+        {p && (
           <ConstructionCard
-            progress={progress}
-            prevTitle={list[i - 1]?.construction.title}
+            construction={p.construction}
+            locked={p.locked}
+            prevTitle={prev?.construction.title}
             pack={pack}
             say={say}
-            onStudy={(c) => setView({ kind: 'lesson', mode: 'short', focus: c.id })}
-            onKnowIt={(c) => setView({ kind: 'know', c })}
+            path={CARD_STAGES}
+            here={has ? p.info.stage : 0}
+            note={
+              !has
+                ? 'Карточки для этой конструкции ещё готовятся.'
+                : p.info.stage < 5
+                  ? `Следующий этап — когда «знаю» у ${needToPass(p.cards.length)} из ${p.cards.length} карточек. Сейчас: ${p.info.known}.`
+                  : undefined
+            }
+            onStudy={
+              has ? (c) => setView({ kind: 'lesson', mode: 'short', focus: c.id }) : undefined
+            }
+            onKnowIt={has && p.info.stage < 4 ? (c) => setView({ kind: 'know', c }) : undefined}
+            knowLabel="Я это уже знаю — проверка из 10 карточек"
           />
         )}
       </div>
@@ -97,13 +130,11 @@ export function Root({ ctx, start }: { ctx: ModuleContext; start?: LessonMode })
     <div>
       <Start
         constructions={pack.constructions.length}
-        tilesMode={tilesMode}
-        onTilesMode={changeTiles}
         onStart={(mode) => setView({ kind: 'lesson', mode })}
       />
       {list.length > 0 && (
         <ConstructionList
-          list={list}
+          list={list.map(listItem)}
           onOpen={(c) => setView({ kind: 'card', id: c.id })}
           onSources={() => setView({ kind: 'sources' })}
         />

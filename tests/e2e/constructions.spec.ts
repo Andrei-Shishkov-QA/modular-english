@@ -1,50 +1,66 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Шаг 6: занятие от начала до итога на настоящем пакете R-01 (Chromium + WebKit iPhone).
+// Карточки как в DuoCards (ADR-0023) на настоящем пакете (Chromium + WebKit iPhone).
 
-async function solveTiles(page: Page) {
-  const tiles = page.getByTestId('tile');
-  await expect(tiles.first()).toBeVisible();
-  const n = await tiles.count();
-  for (let i = 0; i < n; i++) await page.locator(`[data-testid="tile"][data-order="${i}"]`).click();
-  await page.getByRole('button', { name: 'Готово' }).click();
+/** Смахнуть карточку мышью/пальцем от x0 на dx. */
+async function swipe(page: Page, x0: number, dx: number) {
+  const box = await page.getByTestId('card-face').boundingBox();
+  if (!box) throw new Error('нет карточки');
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x0, y);
+  await page.mouse.down();
+  await page.mouse.move(x0 + dx / 2, y + 2, { steps: 5 });
+  await page.mouse.move(x0 + dx, y + 2, { steps: 5 });
+  await page.mouse.up();
 }
 
-test('занятие от начала до итога: знакомство → плитки → вслух → итог', async ({ page }) => {
+test('занятие на карточках: на слух → «Показать» → кнопки и смахивание → итог', async ({
+  page,
+}) => {
   await page.goto('./');
   await page.getByTestId('constructions-link').click();
   const list = page.getByTestId('construction');
   await expect(list).toHaveCount(10);
   await expect(list.first()).toContainText('Ядро — учить первым');
-  await expect(list.nth(1)).toHaveAttribute('data-locked', 'true');
   await page.getByTestId('start-normal').click();
 
-  const intro = page.getByTestId('intro');
-  await expect(intro).toBeVisible();
-  await expect(intro.locator('li')).not.toHaveCount(0);
-  await intro.getByRole('button', { name: 'Попробовать' }).click();
+  const card = page.getByTestId('flashcard');
+  await expect(card).toHaveAttribute('data-direction', 'listen');
+  await expect(page.getByTestId('stage-pill')).toContainText('этап 1: на слух');
+  await expect(page.getByTestId('card-en')).toHaveCount(0);
 
-  await solveTiles(page);
-  await expect(page.getByTestId('verdict')).toContainText('Верно');
-  await page.getByTestId('next').click();
+  // 1) кнопка «Знаю»
+  await page.getByTestId('reveal').click();
+  await expect(page.getByTestId('card-en')).toBeVisible();
+  await expect(page.getByTestId('card-ru')).toBeVisible();
+  await page.getByTestId('know').click();
+  await expect(page.getByTestId('cards-count')).toHaveText('1');
 
-  await page.getByTestId('stage-go').click(); // экран «Новый этап»
-  await expect(page.getByTestId('task')).toHaveAttribute('data-mechanic', 'slot');
-  await page.getByTestId('said').click();
-  await expect(page.getByTestId('reference')).toBeVisible();
-  await page.getByTestId('self-ok').click();
-  await expect(page.getByText('Заданий: 2')).toBeVisible();
+  // 2) смахивание вправо — знаю (от середины экрана)
+  await page.getByTestId('reveal').click();
+  const width = page.viewportSize()?.width ?? 400;
+  await swipe(page, width / 2 - 40, 160);
+  await expect(page.getByTestId('cards-count')).toHaveText('2');
+
+  // 3) от самого края — жест системы, карточка не уезжает
+  await page.getByTestId('reveal').click();
+  await swipe(page, 4, 200);
+  await expect(page.getByTestId('know')).toBeVisible();
+  await expect(page.getByTestId('cards-count')).toHaveText('2');
+
+  // 4) влево — не знаю
+  await swipe(page, width / 2 + 40, -160);
+  await expect(page.getByTestId('cards-count')).toHaveText('3');
 
   await page.getByTestId('stop').click();
-  await expect(page.getByTestId('summary-counts')).toContainText('Заданий: 2 · верно: 2');
-  await expect(page.getByTestId('summary-table').locator('tbody tr')).toHaveCount(1);
+  await expect(page.getByTestId('summary-counts')).toHaveText('Карточек: 3 · знаю: 2 · не знаю: 1');
   await page.getByTestId('finish').click();
   await expect(page.getByTestId('start')).toBeVisible();
-  await expect(list.first()).toHaveAttribute('data-stage', '1');
+  await expect(list.first()).toContainText('Этап 1 из 4');
 
   // всё записано в журнал ядра — видно в настройках («Мои данные»)
   await page.goto('./#/settings');
-  await expect(page.getByTestId('data-counts')).toContainText('Попыток: 2');
+  await expect(page.getByTestId('data-counts')).toContainText('Попыток: 3');
 });
 
 test('модуль работает офлайн после первого открытия', async ({ page, context }) => {
@@ -75,5 +91,5 @@ test('главная: тема и цвет меняются и сохраняю�
 test('главная: «Начать занятие» сразу открывает занятие', async ({ page }) => {
   await page.goto('./');
   await page.getByTestId('lesson-link').click();
-  await expect(page.getByTestId('intro')).toBeVisible();
+  await expect(page.getByTestId('flashcard')).toBeVisible();
 });

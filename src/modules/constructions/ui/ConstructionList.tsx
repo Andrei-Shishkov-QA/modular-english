@@ -12,8 +12,29 @@ export const STAGE_NAMES = ['не начата', 'форма', 'свои сло�
 const stageLabel = (stage: number) =>
   stage === 0 ? 'Новая' : stage === 4 ? 'Изучена' : `Этап ${stage} из 4`;
 
+/** Строка списка: этап (для data-stage), подпись и доля пути. */
+export interface ListItem {
+  construction: Construction;
+  locked: boolean;
+  stage: number;
+  label: string;
+  /** 0–1. */
+  share: number;
+  /** Чья очередь перед этой (для замка); нет — предыдущая в списке. */
+  waitFor?: string | undefined;
+}
+
+/** Замороженный генератор (ADR-0023): этапы 0–4. */
+export const legacyItem = (p: ConstructionProgress): ListItem => ({
+  construction: p.construction,
+  locked: p.locked,
+  stage: p.stage,
+  label: stageLabel(p.stage),
+  share: p.stage / 4,
+});
+
 export function ConstructionList(props: {
-  list: readonly ConstructionProgress[];
+  list: readonly ListItem[];
   onOpen: (c: Construction) => void;
   onSources: () => void;
 }) {
@@ -25,7 +46,7 @@ export function ConstructionList(props: {
       <ol class={s['list']}>
         {props.list.map((p, i) => {
           const c = p.construction;
-          const prev = i > 0 ? props.list[i - 1]?.construction.title : undefined;
+          const prev = p.waitFor ?? (i > 0 ? props.list[i - 1]?.construction.title : undefined);
           const example = c.variants[0]?.examples[0];
           return (
             <li key={c.id}>
@@ -47,7 +68,7 @@ export function ConstructionList(props: {
                       </g>
                     </svg>
                   ) : (
-                    <span class={s['stage']}>{stageLabel(p.stage)}</span>
+                    <span class={s['stage']}>{p.label}</span>
                   )}
                 </span>
                 <span class={s['muted']}>
@@ -61,7 +82,7 @@ export function ConstructionList(props: {
                 )}
                 {!p.locked && (
                   <span class={s['bar']} aria-hidden="true">
-                    <span style={{ width: `${p.stage * 25}%` }} />
+                    <span style={{ width: `${Math.round(p.share * 100)}%` }} />
                   </span>
                 )}
                 {p.locked && prev && (
