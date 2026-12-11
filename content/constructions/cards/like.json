@@ -1,0 +1,245 @@
+{
+  "construction": "cx.like",
+  "cards": [
+    {
+      "id": "like.01",
+      "en": "I like reading.",
+      "ru": "Я люблю читать.",
+      "tags": ["i"]
+    },
+    {
+      "id": "like.02",
+      "en": "She likes cooking.",
+      "ru": "Она любит готовить.",
+      "tags": ["she"]
+    },
+    {
+      "id": "like.03",
+      "en": "We like walking around Yerevan.",
+      "ru": "Мы любим гулять по Еревану.",
+      "tags": ["we"]
+    },
+    {
+      "id": "like.04",
+      "en": "He likes writing tests.",
+      "ru": "Ему нравится писать тесты.",
+      "tags": ["he"]
+    },
+    {
+      "id": "like.05",
+      "en": "They like traveling.",
+      "ru": "Они любят путешествовать.",
+      "tags": ["they"]
+    },
+    {
+      "id": "like.06",
+      "en": "My cat likes sleeping on my laptop.",
+      "ru": "Мой кот любит спать на ноутбуке.",
+      "tags": ["it"]
+    },
+    {
+      "id": "like.07",
+      "en": "I like working from home.",
+      "ru": "Мне нравится работать из дома.",
+      "tags": ["i"]
+    },
+    {
+      "id": "like.08",
+      "en": "She likes drinking coffee in the morning.",
+      "ru": "Она любит пить кофе по утрам.",
+      "tags": ["she"]
+    },
+    {
+      "id": "like.09",
+      "en": "We like eating out on Fridays.",
+      "ru": "По пятницам мы любим ходить в ресторан.",
+      "tags": ["we"]
+    },
+    {
+      "id": "like.10",
+      "en": "He likes playing chess.",
+      "ru": "Он любит играть в шахматы.",
+      "tags": ["he"]
+    },
+    {
+      "id": "like.11",
+      "en": "They like hiking in the mountains.",
+      "ru": "Они любят ходить в горы.",
+      "tags": ["they"]
+    },
+    {
+      "id": "like.12",
+      "en": "I like finding bugs.",
+      "ru": "Мне нравится находить баги.",
+      "tags": ["i"]
+    },
+    {
+      "id": "like.13",
+      "en": "I don't like waiting.",
+      "ru": "Не люблю ждать.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "like.14",
+      "en": "She doesn't like driving at night.",
+      "ru": "Она не любит водить ночью.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "like.15",
+      "en": "We don't like working late.",
+      "ru": "Мы не любим задерживаться на работе.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "like.16",
+      "en": "He doesn't like talking on the phone.",
+      "ru": "Он не любит разговаривать по телефону.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "like.17",
+      "en": "They don't like flying.",
+      "ru": "Они не любят летать.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "like.18",
+      "en": "You don't like cooking.",
+      "ru": "Ты не любишь готовить.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "like.19",
+      "en": "I don't like writing reports.",
+      "ru": "Не люблю писать отчёты.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "like.20",
+      "en": "Do you like dancing?",
+      "ru": "Ты любишь танцевать?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "like.21",
+      "en": "Does she like swimming?",
+      "ru": "Она любит плавать?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "like.22",
+      "en": "Do they like living in Yerevan?",
+      "ru": "Им нравится жить в Ереване?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "like.23",
+      "en": "Does he like testing?",
+      "ru": "Ему нравится тестировать?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "like.24",
+      "en": "Do you like working in a team?",
+      "ru": "Тебе нравится работать в команде?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "like.25",
+      "en": "Does your dog like swimming?",
+      "ru": "Твоя собака любит плавать?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "like.26",
+      "en": "Do you like going to the gym?",
+      "ru": "Ты любишь ходить в спортзал?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "like.27",
+      "en": "I liked playing football as a kid.",
+      "ru": "В детстве я любил играть в футбол.",
+      "tags": ["i", "past"]
+    },
+    {
+      "id": "like.28",
+      "en": "She liked living in Tbilisi.",
+      "ru": "Ей нравилось жить в Тбилиси.",
+      "tags": ["she", "past"]
+    },
+    {
+      "id": "like.29",
+      "en": "We liked swimming in Lake Sevan.",
+      "ru": "Нам нравилось купаться в Севане.",
+      "tags": ["we", "past"]
+    },
+    {
+      "id": "like.30",
+      "en": "He didn't like working in an office.",
+      "ru": "Ему не нравилось работать в офисе.",
+      "tags": ["he", "past", "neg"]
+    },
+    {
+      "id": "like.31",
+      "en": "They didn't like waiting in line.",
+      "ru": "Им не нравилось стоять в очереди.",
+      "tags": ["they", "past", "neg"]
+    },
+    {
+      "id": "like.32",
+      "en": "Did you like living there?",
+      "ru": "Тебе нравилось там жить?",
+      "tags": ["you", "past", "q"]
+    },
+    {
+      "id": "like.33",
+      "en": "I didn't like studying at school.",
+      "ru": "В школе я не любил учиться.",
+      "tags": ["i", "past", "neg"]
+    },
+    {
+      "id": "like.34",
+      "en": "Did she like working there?",
+      "ru": "Ей нравилось там работать?",
+      "tags": ["she", "past", "q"]
+    },
+    {
+      "id": "like.35",
+      "en": "We like trying new food.",
+      "ru": "Мы любим пробовать новую еду.",
+      "tags": ["we"]
+    },
+    {
+      "id": "like.36",
+      "en": "Do they like watching football?",
+      "ru": "Они любят смотреть футбол?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "like.37",
+      "en": "He doesn't like getting up early.",
+      "ru": "Он не любит рано вставать.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "like.38",
+      "en": "I like learning languages.",
+      "ru": "Мне нравится учить языки.",
+      "tags": ["i"]
+    },
+    {
+      "id": "like.39",
+      "en": "Does he like cooking?",
+      "ru": "Он любит готовить?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "like.40",
+      "en": "She liked dancing at school.",
+      "ru": "В школе она любила танцевать.",
+      "tags": ["she", "past"]
+    }
+  ]
+}
