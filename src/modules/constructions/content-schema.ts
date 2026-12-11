@@ -159,6 +159,24 @@ export const ruVerbSchema = z.strictObject({
   past: z.array(z.string()).length(3).optional(),
 });
 
+/**
+ * Карточки конструкции (ADR-0023): готовые проверенные пары «английский — русский».
+ * Файл `cards/<конструкция>.json`; ровно 40 карточек, разные лица и формы.
+ */
+export const CARD_TAGS = ['i', 'you', 'he', 'she', 'it', 'we', 'they', 'neg', 'q', 'past'] as const;
+export const cardSchema = z.strictObject({
+  /** «be-adj.01» — не меняется, к нему привязан прогресс. */
+  id: z.string().regex(/^[a-z0-9-]+\.\d{2}$/),
+  en: z.string().min(2),
+  ru: z.string().min(2),
+  /** Кто (одно лицо) и формы: «не», вопрос, «вчера». */
+  tags: z.array(z.enum(CARD_TAGS)).min(1),
+});
+export const cardsFileSchema = z.strictObject({
+  construction: z.string().startsWith('cx.'),
+  cards: z.array(cardSchema),
+});
+
 export const FILE_SCHEMAS = {
   construction: constructionSchema,
   collocations: z.array(collocationSchema),
@@ -166,6 +184,7 @@ export const FILE_SCHEMAS = {
   modifiers: z.array(modifierSchema),
   'irregular-verbs': z.array(irregularSchema),
   'ru-verbs': z.array(ruVerbSchema),
+  cards: cardsFileSchema,
 } as const;
 
 export type Part = z.infer<typeof partSchema>;
@@ -177,6 +196,8 @@ export type Subject = z.infer<typeof subjectSchema>;
 export type ModifierInfo = z.infer<typeof modifierSchema>;
 export type Irregular = z.infer<typeof irregularSchema>;
 export type RuVerb = z.infer<typeof ruVerbSchema>;
+export type Card = z.infer<typeof cardSchema>;
+export type CardsFile = z.infer<typeof cardsFileSchema>;
 export type Modifier = (typeof MODIFIERS)[number];
 export type Frequency = (typeof FREQUENCIES)[number];
 export type VerbForm = (typeof VERB_FORMS)[number];

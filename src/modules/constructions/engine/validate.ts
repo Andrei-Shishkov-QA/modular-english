@@ -1,5 +1,6 @@
 import type { Collocation, Subject, Variant } from '../content-schema.ts';
 import { AssembleError, assemble, modifierSets, type Grammar } from './assemble.ts';
+import { checkCards } from './cards-validate.ts';
 import type { Filler } from './fillers.ts';
 import { MODALS } from './morphology.ts';
 import { readPack, type ContentFile } from './pack.ts';
@@ -162,6 +163,7 @@ export function validatePack(files: readonly ContentFile[]): Report {
       warnings.push(`${v.id}: примеров ${v.examples.length}, нужно 6–8`);
     }
   }
+  for (const [cx, list] of pack.cards) errors.push(...checkCards(cx, list, knownIds));
   for (const type of ['noun_phrase', 'verb_phrase'] as const) {
     const needed = live.some((v) => Object.values(v.slots).some((s) => s.type === type));
     const have = collocations.filter((c) => c.slotTypes.includes(type)).length;

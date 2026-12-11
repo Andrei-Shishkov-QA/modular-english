@@ -4,6 +4,8 @@ import {
   type Collocation,
   type Construction,
   type ModifierInfo,
+  type Card,
+  type CardsFile,
   type RuVerb,
   type Subject,
   type Variant,
@@ -29,6 +31,8 @@ export interface ConstructionsPack {
   collocations: Collocation[];
   subjects: Subject[];
   grammar: Grammar;
+  /** Карточки по конструкциям (ADR-0023): id конструкции → карточки. */
+  cards: Map<string, Card[]>;
 }
 
 /** Что лежит в файле — по его пути внутри пакета. */
@@ -39,6 +43,7 @@ export function kindOf(path: string): FileKind | null {
   if (path === 'grammar/modifiers.json') return 'modifiers';
   if (path === 'grammar/irregular-verbs.json') return 'irregular-verbs';
   if (path === 'grammar/ru-verbs.json') return 'ru-verbs';
+  if (/^cards\/[^/]+\.json$/.test(path)) return 'cards';
   return null;
 }
 
@@ -65,6 +70,7 @@ export function readPack(files: readonly ContentFile[]): {
   let modifiers: ModifierInfo[] = [];
   let irregular: Grammar['irregular'] = new Map();
   let ruVerbs: NonNullable<Grammar['ruVerbs']> = new Map();
+  const cards = new Map<string, Card[]>();
 
   for (const f of files) {
     const kind = kindOf(f.path);
@@ -81,11 +87,21 @@ export function readPack(files: readonly ContentFile[]): {
     if (kind === 'subjects') subjects = r.data as Subject[];
     if (kind === 'modifiers') modifiers = r.data as ModifierInfo[];
     if (kind === 'irregular-verbs') irregular = irregularTable(r.data as never);
+    if (kind === 'cards') {
+      const file = r.data as CardsFile;
+      cards.set(file.construction, file.cards);
+    }
     if (kind === 'ru-verbs') ruVerbs = new Map((r.data as RuVerb[]).map((v) => [v.inf, v]));
   }
   constructions.sort(studyOrder);
   return {
-    pack: { constructions, collocations, subjects, grammar: { irregular, modifiers, ruVerbs } },
+    pack: {
+      constructions,
+      collocations,
+      subjects,
+      grammar: { irregular, modifiers, ruVerbs },
+      cards,
+    },
     errors,
   };
 }

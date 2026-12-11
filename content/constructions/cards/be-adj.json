@@ -1,0 +1,245 @@
+{
+  "construction": "cx.be-adj",
+  "cards": [
+    {
+      "id": "be-adj.01",
+      "en": "I'm ready.",
+      "ru": "Я готов.",
+      "tags": ["i"]
+    },
+    {
+      "id": "be-adj.02",
+      "en": "She's busy today.",
+      "ru": "Она сегодня занята.",
+      "tags": ["she"]
+    },
+    {
+      "id": "be-adj.03",
+      "en": "We're tired.",
+      "ru": "Мы устали.",
+      "tags": ["we"]
+    },
+    {
+      "id": "be-adj.04",
+      "en": "He's hungry.",
+      "ru": "Он голоден.",
+      "tags": ["he"]
+    },
+    {
+      "id": "be-adj.05",
+      "en": "They're late.",
+      "ru": "Они опаздывают.",
+      "tags": ["they"]
+    },
+    {
+      "id": "be-adj.06",
+      "en": "You're right.",
+      "ru": "Ты прав.",
+      "tags": ["you"]
+    },
+    {
+      "id": "be-adj.07",
+      "en": "It's cold today.",
+      "ru": "Сегодня холодно.",
+      "tags": ["it"]
+    },
+    {
+      "id": "be-adj.08",
+      "en": "I'm free tonight.",
+      "ru": "Я сегодня вечером свободен.",
+      "tags": ["i"]
+    },
+    {
+      "id": "be-adj.09",
+      "en": "The coffee is hot.",
+      "ru": "Кофе горячий.",
+      "tags": ["it"]
+    },
+    {
+      "id": "be-adj.10",
+      "en": "My boss is happy.",
+      "ru": "Мой начальник доволен.",
+      "tags": ["he"]
+    },
+    {
+      "id": "be-adj.11",
+      "en": "The office is closed.",
+      "ru": "Офис закрыт.",
+      "tags": ["it"]
+    },
+    {
+      "id": "be-adj.12",
+      "en": "I'm sure.",
+      "ru": "Я уверен.",
+      "tags": ["i"]
+    },
+    {
+      "id": "be-adj.13",
+      "en": "We're at home.",
+      "ru": "Мы дома.",
+      "tags": ["we"]
+    },
+    {
+      "id": "be-adj.14",
+      "en": "It's important.",
+      "ru": "Это важно.",
+      "tags": ["it"]
+    },
+    {
+      "id": "be-adj.15",
+      "en": "I'm not ready.",
+      "ru": "Я не готов.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "be-adj.16",
+      "en": "He isn't busy.",
+      "ru": "Он не занят.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "be-adj.17",
+      "en": "We aren't late.",
+      "ru": "Мы не опаздываем.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "be-adj.18",
+      "en": "She isn't sure.",
+      "ru": "Она не уверена.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "be-adj.19",
+      "en": "It isn't expensive.",
+      "ru": "Это недорого.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "be-adj.20",
+      "en": "They aren't at home.",
+      "ru": "Их нет дома.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "be-adj.21",
+      "en": "You aren't wrong.",
+      "ru": "Ты не ошибаешься.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "be-adj.22",
+      "en": "I'm not hungry.",
+      "ru": "Я не голоден.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "be-adj.23",
+      "en": "Are you ready?",
+      "ru": "Ты готов?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "be-adj.24",
+      "en": "Is she busy?",
+      "ru": "Она занята?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "be-adj.25",
+      "en": "Are they at home?",
+      "ru": "Они дома?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "be-adj.26",
+      "en": "Is it far?",
+      "ru": "Это далеко?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "be-adj.27",
+      "en": "Are you tired?",
+      "ru": "Ты устал?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "be-adj.28",
+      "en": "Is he sure?",
+      "ru": "Он уверен?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "be-adj.29",
+      "en": "Is the shop open?",
+      "ru": "Магазин открыт?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "be-adj.30",
+      "en": "Are we late?",
+      "ru": "Мы опаздываем?",
+      "tags": ["we", "q"]
+    },
+    {
+      "id": "be-adj.31",
+      "en": "I was tired yesterday.",
+      "ru": "Я вчера устал.",
+      "tags": ["i", "past"]
+    },
+    {
+      "id": "be-adj.32",
+      "en": "She was at work.",
+      "ru": "Она была на работе.",
+      "tags": ["she", "past"]
+    },
+    {
+      "id": "be-adj.33",
+      "en": "They were happy.",
+      "ru": "Они были довольны.",
+      "tags": ["they", "past"]
+    },
+    {
+      "id": "be-adj.34",
+      "en": "It was cold yesterday.",
+      "ru": "Вчера было холодно.",
+      "tags": ["it", "past"]
+    },
+    {
+      "id": "be-adj.35",
+      "en": "We were late.",
+      "ru": "Мы опоздали.",
+      "tags": ["we", "past"]
+    },
+    {
+      "id": "be-adj.36",
+      "en": "He wasn't ready.",
+      "ru": "Он не был готов.",
+      "tags": ["he", "past", "neg"]
+    },
+    {
+      "id": "be-adj.37",
+      "en": "I wasn't sure.",
+      "ru": "Я не был уверен.",
+      "tags": ["i", "past", "neg"]
+    },
+    {
+      "id": "be-adj.38",
+      "en": "Were you busy yesterday?",
+      "ru": "Ты вчера был занят?",
+      "tags": ["you", "past", "q"]
+    },
+    {
+      "id": "be-adj.39",
+      "en": "Was it expensive?",
+      "ru": "Это было дорого?",
+      "tags": ["it", "past", "q"]
+    },
+    {
+      "id": "be-adj.40",
+      "en": "You were right.",
+      "ru": "Ты был прав.",
+      "tags": ["you", "past"]
+    }
+  ]
+}
