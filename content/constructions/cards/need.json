@@ -1,0 +1,245 @@
+{
+  "construction": "cx.need",
+  "cards": [
+    {
+      "id": "need.01",
+      "en": "I need a coffee.",
+      "ru": "Мне нужен кофе.",
+      "tags": ["i"]
+    },
+    {
+      "id": "need.02",
+      "en": "We need more time.",
+      "ru": "Нам нужно больше времени.",
+      "tags": ["we"]
+    },
+    {
+      "id": "need.03",
+      "en": "She needs a new phone.",
+      "ru": "Ей нужен новый телефон.",
+      "tags": ["she"]
+    },
+    {
+      "id": "need.04",
+      "en": "He needs to fix this bug.",
+      "ru": "Ему нужно исправить этот баг.",
+      "tags": ["he"]
+    },
+    {
+      "id": "need.05",
+      "en": "They need a bigger apartment.",
+      "ru": "Им нужна квартира побольше.",
+      "tags": ["they"]
+    },
+    {
+      "id": "need.06",
+      "en": "You need to see this.",
+      "ru": "Ты должен это увидеть.",
+      "tags": ["you"]
+    },
+    {
+      "id": "need.07",
+      "en": "I need to go.",
+      "ru": "Мне пора.",
+      "tags": ["i"]
+    },
+    {
+      "id": "need.08",
+      "en": "It needs more salt.",
+      "ru": "Тут не хватает соли.",
+      "tags": ["it"]
+    },
+    {
+      "id": "need.09",
+      "en": "We need to talk.",
+      "ru": "Нам надо поговорить.",
+      "tags": ["we"]
+    },
+    {
+      "id": "need.10",
+      "en": "I need your help.",
+      "ru": "Мне нужна твоя помощь.",
+      "tags": ["i"]
+    },
+    {
+      "id": "need.11",
+      "en": "She needs to call the bank.",
+      "ru": "Ей нужно позвонить в банк.",
+      "tags": ["she"]
+    },
+    {
+      "id": "need.12",
+      "en": "The car needs a wash.",
+      "ru": "Машину пора помыть.",
+      "tags": ["it"]
+    },
+    {
+      "id": "need.13",
+      "en": "I don't need a bag, thanks.",
+      "ru": "Пакет не нужен, спасибо.",
+      "tags": ["i", "neg"]
+    },
+    {
+      "id": "need.14",
+      "en": "You don't need to come.",
+      "ru": "Можешь не приходить.",
+      "tags": ["you", "neg"]
+    },
+    {
+      "id": "need.15",
+      "en": "We don't need a taxi.",
+      "ru": "Такси нам не нужно.",
+      "tags": ["we", "neg"]
+    },
+    {
+      "id": "need.16",
+      "en": "He doesn't need help.",
+      "ru": "Ему не нужна помощь.",
+      "tags": ["he", "neg"]
+    },
+    {
+      "id": "need.17",
+      "en": "She doesn't need to work tomorrow.",
+      "ru": "Ей завтра не надо на работу.",
+      "tags": ["she", "neg"]
+    },
+    {
+      "id": "need.18",
+      "en": "They don't need a visa.",
+      "ru": "Им не нужна виза.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "need.19",
+      "en": "It doesn't need to be perfect.",
+      "ru": "Не нужно, чтобы было идеально.",
+      "tags": ["it", "neg"]
+    },
+    {
+      "id": "need.20",
+      "en": "Do you need anything?",
+      "ru": "Тебе что-нибудь нужно?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "need.21",
+      "en": "Do I need a passport?",
+      "ru": "Мне нужен паспорт?",
+      "tags": ["i", "q"]
+    },
+    {
+      "id": "need.22",
+      "en": "Does she need a ride?",
+      "ru": "Её подвезти?",
+      "tags": ["she", "q"]
+    },
+    {
+      "id": "need.23",
+      "en": "Do we need to book a table?",
+      "ru": "Нам нужно бронировать столик?",
+      "tags": ["we", "q"]
+    },
+    {
+      "id": "need.24",
+      "en": "Does he need more time?",
+      "ru": "Ему нужно больше времени?",
+      "tags": ["he", "q"]
+    },
+    {
+      "id": "need.25",
+      "en": "Do they need help?",
+      "ru": "Им нужна помощь?",
+      "tags": ["they", "q"]
+    },
+    {
+      "id": "need.26",
+      "en": "Do you need to leave early?",
+      "ru": "Тебе нужно уйти пораньше?",
+      "tags": ["you", "q"]
+    },
+    {
+      "id": "need.27",
+      "en": "Does it need to be ready by Monday?",
+      "ru": "Это должно быть готово к понедельнику?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "need.28",
+      "en": "I needed a break.",
+      "ru": "Мне нужен был перерыв.",
+      "tags": ["i", "past"]
+    },
+    {
+      "id": "need.29",
+      "en": "We needed to wait an hour.",
+      "ru": "Нам пришлось ждать час.",
+      "tags": ["we", "past"]
+    },
+    {
+      "id": "need.30",
+      "en": "She needed to finish the report.",
+      "ru": "Ей нужно было закончить отчёт.",
+      "tags": ["she", "past"]
+    },
+    {
+      "id": "need.31",
+      "en": "He didn't need a map.",
+      "ru": "Ему не понадобилась карта.",
+      "tags": ["he", "past", "neg"]
+    },
+    {
+      "id": "need.32",
+      "en": "They needed a doctor.",
+      "ru": "Им нужен был врач.",
+      "tags": ["they", "past"]
+    },
+    {
+      "id": "need.33",
+      "en": "Did you need a visa?",
+      "ru": "Тебе нужна была виза?",
+      "tags": ["you", "past", "q"]
+    },
+    {
+      "id": "need.34",
+      "en": "I didn't need to go to the office yesterday.",
+      "ru": "Вчера мне не надо было в офис.",
+      "tags": ["i", "past", "neg"]
+    },
+    {
+      "id": "need.35",
+      "en": "You need to try the dolma here.",
+      "ru": "Тебе обязательно надо попробовать здешнюю долму.",
+      "tags": ["you"]
+    },
+    {
+      "id": "need.36",
+      "en": "We need to buy bread.",
+      "ru": "Нам надо купить хлеба.",
+      "tags": ["we"]
+    },
+    {
+      "id": "need.37",
+      "en": "Does the app need an update?",
+      "ru": "Приложение нужно обновить?",
+      "tags": ["it", "q"]
+    },
+    {
+      "id": "need.38",
+      "en": "He needs to sleep.",
+      "ru": "Ему надо поспать.",
+      "tags": ["he"]
+    },
+    {
+      "id": "need.39",
+      "en": "They don't need to know.",
+      "ru": "Им не обязательно знать.",
+      "tags": ["they", "neg"]
+    },
+    {
+      "id": "need.40",
+      "en": "Did she need help?",
+      "ru": "Ей нужна была помощь?",
+      "tags": ["she", "past", "q"]
+    }
+  ]
+}
