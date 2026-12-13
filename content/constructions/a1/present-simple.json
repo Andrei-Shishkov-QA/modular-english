@@ -6,10 +6,38 @@
   "priority": 2,
   "frequency": "core",
   "title": "Что ты делаешь обычно и что делал",
+  "name": "Present Simple",
+  "subtitle": "Что делаю обычно и что делал",
   "grammar": "Present Simple (и Past Simple)",
   "formula": "кто + действие (he, she — с -s)",
   "meaning": "Что обычно делаю, что делал вчера.",
   "explanation": "Обычное действие: I check, he checks. Отрицание и вопрос — через do/does, в прошедшем — через did: Did you check?",
+  "uses": [
+    {
+      "label": "привычка",
+      "en": "I work from home."
+    },
+    {
+      "label": "факт",
+      "en": "It costs ten dollars."
+    },
+    {
+      "label": "вопрос",
+      "en": "Where do you live?"
+    },
+    {
+      "label": "отрицание",
+      "en": "He doesn't drink coffee."
+    },
+    {
+      "label": "прошлое",
+      "en": "I bought a car."
+    },
+    {
+      "label": "вопрос о прошлом",
+      "en": "Did you call him?"
+    }
+  ],
   "variants": [
     {
       "id": "cx.present-simple.base",

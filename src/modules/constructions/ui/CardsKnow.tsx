@@ -58,7 +58,8 @@ export function CardsKnow(props: {
   return (
     <div data-testid="know-test">
       <p class={ls['meta']}>
-        «Я это знаю»: {props.construction.title} · карточка {shown + 1} из {items.length}
+        «Я это знаю»: {props.construction.name ?? props.construction.title} · карточка {shown + 1}{' '}
+        из {items.length}
       </p>
       <FlashCard
         key={shown}

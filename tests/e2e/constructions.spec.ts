@@ -21,7 +21,7 @@ test('занятие на карточках: на слух → «Показат
   await page.getByTestId('constructions-link').click();
   const list = page.getByTestId('construction');
   await expect(list).toHaveCount(10);
-  await expect(list.first()).toContainText('Ядро — учить первым');
+  await expect(list.first()).toContainText('to be + adjective');
   await expect(page.getByTestId('start')).toHaveCount(0); // занятия по программе скрыты
   await list.first().click();
   await page.getByTestId('study').click();
@@ -54,12 +54,12 @@ test('занятие на карточках: на слух → «Показат
   await swipe(page, width / 2 + 40, -160);
   await expect(page.getByTestId('cards-count')).toHaveText('3');
 
+  // ✕ — сразу выход без итога (ADR-0025): ответы уже в журнале
   await page.getByTestId('stop').click();
-  await expect(page.getByTestId('summary-counts')).toHaveText('Карточек: 3 · знаю: 2 · не знаю: 1');
-  await page.getByTestId('finish').click();
   await expect(page.getByTestId('construction-card')).toBeVisible();
+  await expect(page.getByTestId('card-stages')).toContainText('2 / 32');
   await page.getByTestId('card-back').click();
-  await expect(list.first()).toContainText('Этап 1 из 4');
+  await expect(list.first()).toHaveAttribute('aria-label', /Этап 1 из 4/);
 
   // всё записано в журнал ядра — видно в настройках («Мои данные»)
   await page.goto('./#/settings');
@@ -103,7 +103,8 @@ test('главная: занятий по программе нет; прямо�
 test('«Понять»: шаг «Выбери шаблон» — тап, пометка и «почему», в журнал', async ({ page }) => {
   await page.goto('./#/m/constructions');
   await page.getByTestId('construction').first().click();
-  await expect(page.getByTestId('understand-block')).toBeVisible();
+  await page.getByTestId('theory').locator('summary').first().click();
+  await page.getByTestId('understand-block').locator('summary').click();
   await page.getByTestId('u-step-pick').click();
   await page.getByTestId('u-why').click();
   await expect(page.getByTestId('u-why-text')).toBeVisible();
@@ -112,5 +113,7 @@ test('«Понять»: шаг «Выбери шаблон» — тап, пом�
   await page.getByTestId('u-next').click();
   await expect(page.getByTestId('u-count')).toHaveText('2 / 6');
   await page.getByTestId('u-stop').click();
+  await page.getByTestId('theory').locator('summary').first().click();
+  await page.getByTestId('understand-block').locator('summary').click();
   await expect(page.getByTestId('u-step-pick')).toContainText('верно 1 из 6');
 });

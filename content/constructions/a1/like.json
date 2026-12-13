@@ -6,10 +6,30 @@
   "priority": 7,
   "frequency": "common",
   "title": "Что ты любишь делать",
+  "name": "like + -ing",
+  "subtitle": "Что люблю делать",
   "grammar": "like + глагол с -ing",
   "formula": "кто + like / likes + действие с -ing",
   "meaning": "Что люблю делать.",
   "explanation": "like + действие с -ing: I like cooking. Отрицание и вопрос — через do/does/did: Do you like cooking?",
+  "uses": [
+    {
+      "label": "люблю",
+      "en": "I like reading."
+    },
+    {
+      "label": "он / она",
+      "en": "She likes cooking."
+    },
+    {
+      "label": "вопрос",
+      "en": "Do you like hiking?"
+    },
+    {
+      "label": "не люблю",
+      "en": "I don't like waiting."
+    }
+  ],
   "variants": [
     {
       "id": "cx.like.ing",

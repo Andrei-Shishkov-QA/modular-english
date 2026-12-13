@@ -1,7 +1,8 @@
 // Все английские фразы пакета конструкций — для озвучки заранее (ADR-0018).
-// node scripts/tts/list-phrases.ts [--first] > phrases.json
-//   --first — только первые слова каждой разновидности (этап 1): то, что слышно с самого начала.
-//   Английские фразы карточек (content/constructions/cards/) — всегда, в начале списка.
+// node scripts/tts/list-phrases.ts [--generator [--first]] > phrases.json
+//   По умолчанию — то, что звучит в приложении (ADR-0025): карточки и примеры носителей.
+//   --generator — ещё и все фразы генератора заданий (заморожен, ADR-0023), ~6 тыс.;
+//   --first — у генератора только первые слова каждой разновидности (этап 1).
 // Свои слова пользователя (DuoCards) сюда не попадают: их фразы читает голос телефона.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -14,6 +15,7 @@ import { audioKey } from '../../src/shared/audio-key.ts';
 
 const dir = 'content/constructions';
 const first = process.argv.includes('--first');
+const generator = process.argv.includes('--generator');
 
 function* files(d: string): Generator<string> {
   for (const e of readdirSync(d, { withFileTypes: true })) {
@@ -37,9 +39,11 @@ const add = (en: string) => out.set(audioKey(en), en);
 // Карточки (ADR-0023) — первыми: они звучат в занятиях с первой минуты. Всегда, и с --first.
 for (const c of pack.constructions) for (const card of pack.cards.get(c.id) ?? []) add(card.en);
 
-for (const c of pack.constructions) {
+for (const c of pack.constructions)
+  for (const v of liveVariants(c)) for (const e of v.examples) add(e.en);
+
+for (const c of generator ? pack.constructions : []) {
   for (const v of liveVariants(c)) {
-    for (const e of v.examples) add(e.en);
     const { pools } = wordsFor({
       variant: v,
       stage: first ? 1 : 3,

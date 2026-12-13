@@ -1,18 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Speech } from '@ports/speech';
 import { audioKey } from '@shared/audio-key';
-import { createRecordedSpeech } from './recorded-speech';
-
-function base(): Speech & { said: string[] } {
-  const said: string[] = [];
-  return {
-    said,
-    isAvailable: () => true,
-    voices: async () => [],
-    speak: async (t) => void said.push(t),
-    cancel: vi.fn(),
-  };
-}
+import { createRecordedSpeech, SilentError } from './recorded-speech';
 
 function audio() {
   const made: { src: string; playbackRate: number; play: () => Promise<void> }[] = [];
@@ -41,57 +29,74 @@ describe('озвучка записями (ADR-0018)', () => {
     expect(audioKey('x')).toMatch(/^[0-9a-z]{14}$/);
   });
 
-  it('есть запись — играет её с нужной скоростью; нет — голос телефона', async () => {
-    const b = base();
+  it('есть запись — играет её; скорость = rate × настройка', async () => {
     const a = audio();
     const s = createRecordedSpeech({
-      base: b,
       baseUrl: './',
       makeAudio: a.make,
       loadManifest: async () => [audioKey('We are ready.')],
     });
     expect(await s.ready).toBe(1);
-    await s.speak('We are ready.', { lang: 'en-US', rate: 0.9 });
+    s.setRate(0.8);
+    await s.speak('We are ready.', { lang: 'en-US', rate: 0.5 });
     expect(a.made[0]?.src).toBe(`./audio/en-US-Neural2-F/${audioKey('We are ready.')}.mp3`);
-    expect(a.made[0]?.playbackRate).toBe(0.9);
-    await s.speak('I need my own word.', { lang: 'en-US' });
-    await s.speak('We are ready.', { lang: 'ru-RU' });
-    expect(b.said).toEqual(['I need my own word.', 'We are ready.']);
-    s.cancel();
-    expect(b.cancel).toHaveBeenCalled();
+    expect(a.made[0]?.playbackRate).toBeCloseTo(0.4);
+    s.setRate(9);
+    await s.speak('We are ready.', { lang: 'en-US' });
+    expect(a.made[1]?.playbackRate).toBe(1.2);
   });
 
-  it('список записей не скачался — всё читает голос телефона', async () => {
-    const b = base();
+  it('голоса телефона нет: фразы нет в курсе или не английский — ошибка «missing»', async () => {
+    const a = audio();
     const s = createRecordedSpeech({
-      base: b,
       baseUrl: './',
+      makeAudio: a.make,
+      loadManifest: async () => [audioKey('We are ready.')],
+    });
+    await s.ready;
+    await expect(s.speak('My own word.', { lang: 'en-US' })).rejects.toMatchObject({
+      reason: 'missing',
+    });
+    await expect(s.speak('We are ready.', { lang: 'ru-RU' })).rejects.toBeInstanceOf(SilentError);
+    expect(a.made).toHaveLength(0);
+    expect(await s.voices('en')).toEqual([]);
+  });
+
+  it('список не скачался — всё равно пробует запись (она может быть в кэше)', async () => {
+    const a = audio();
+    const s = createRecordedSpeech({
+      baseUrl: './',
+      makeAudio: a.make,
       loadManifest: async () => {
         throw new Error('offline');
       },
     });
     expect(await s.ready).toBe(0);
     await s.speak('We are ready.', { lang: 'en-US' });
-    expect(b.said).toEqual(['We are ready.']);
-    expect(await s.voices('en')).toEqual([]);
+    expect(a.made).toHaveLength(1);
   });
 
-  it('запись не играет — ошибка (ядро переключится на голос телефона)', async () => {
-    const b = base();
+  it('запись не загрузилась без сети — причина «offline»', async () => {
     const s = createRecordedSpeech({
-      base: b,
       baseUrl: './',
-      makeAudio: () => ({
-        src: '',
-        playbackRate: 1,
-        onended: null,
-        onerror: null,
-        play: () => Promise.reject(new Error('NotAllowed')),
-        pause: () => {},
-      }),
+      online: () => false,
+      makeAudio: () => {
+        const x = {
+          src: '',
+          playbackRate: 1,
+          onended: null as (() => void) | null,
+          onerror: null as (() => void) | null,
+          play: () => {
+            queueMicrotask(() => x.onerror?.());
+            return Promise.resolve();
+          },
+          pause: () => {},
+        };
+        return x;
+      },
       loadManifest: async () => [audioKey('Hi.')],
     });
     await s.ready;
-    await expect(s.speak('Hi.', { lang: 'en' })).rejects.toThrow('NotAllowed');
+    await expect(s.speak('Hi.', { lang: 'en' })).rejects.toMatchObject({ reason: 'offline' });
   });
 });

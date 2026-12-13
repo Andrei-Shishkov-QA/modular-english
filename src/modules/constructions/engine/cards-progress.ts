@@ -67,8 +67,19 @@ export function cardKnowBoosts(attempts: readonly AttemptLike[]): number[] {
   return out.sort((a, b) => a - b);
 }
 
+/** Возврат на пройденный этап после отката (ADR-0025). */
+export interface Refresh {
+  /** Куда вернётся конструкция, когда этап снова подтвердится. */
+  resume: CardStage;
+  /** Ответов на этом этапе после отката и «знаю» среди последних REFRESH_COUNT. */
+  answered: number;
+  known: number;
+}
+
 export interface CardStageInfo {
   stage: CardStage;
+  /** Идёт возврат на пройденный этап (откат); null — обычный ход. */
+  refresh: Refresh | null;
   /** Карточек с «знаю» на текущем этапе (последний ответ). */
   known: number;
   /** Последний ответ по карточке на текущем этапе: true — знаю. */
@@ -77,7 +88,20 @@ export interface CardStageInfo {
   started: boolean;
 }
 
-/** Этап конструкции: «проигрываем» попытки её карточек по времени. */
+interface RefreshState {
+  resume: CardStage;
+  resumeLatest: Map<string, Latest>;
+  answers: boolean[];
+}
+
+const lastN = (xs: readonly boolean[], n: number) => xs.slice(Math.max(0, xs.length - n));
+
+/**
+ * Этап конструкции: «проигрываем» попытки её карточек по времени.
+ * Откат (ADR-0025): ответы в направлении уже пройденного этапа (повторения, вперемешку)
+ * копятся; много «не знаю» — конструкция возвращается на тот этап, пока он снова не
+ * подтвердится (REFRESH_COUNT ответов, «знаю» ≥ PASS_SHARE), затем — туда, где была.
+ */
 export function cardStageOf(
   cards: readonly Card[],
   attempts: readonly AttemptLike[],
@@ -90,19 +114,56 @@ export function cardStageOf(
   const boosts = cardKnowBoosts(mine);
   let stage: CardStage = 1;
   let latest = new Map<string, Latest>();
+  let refresh: RefreshState | null = null;
+  const checks = new Map<number, boolean[]>();
   let b = 0;
   const jump = () => {
     stage = 4;
     latest = new Map();
+    refresh = null;
   };
   for (const a of mine) {
     while (b < boosts.length && (boosts[b] as number) <= a.answeredAt) {
       if (stage < 4) jump();
       b++;
     }
+    const ref = parseCardRef(a.itemRef) as { cardId: string; dir: Direction };
+    const ok = a.result === 'correct';
+    const r = refresh as RefreshState | null;
+    if (r) {
+      if (a.mechanicId !== CARD_MECHANIC[stage as 1 | 2 | 3]) continue;
+      r.answers.push(ok);
+      latest.set(ref.cardId, { ok, ms: a.responseMs });
+      const last = lastN(r.answers, CARDS.REFRESH_COUNT);
+      if (
+        last.length >= CARDS.REFRESH_COUNT &&
+        last.filter(Boolean).length >= last.length * CARDS.PASS_SHARE
+      ) {
+        stage = r.resume;
+        latest = r.resumeLatest;
+        refresh = null;
+      }
+      continue;
+    }
+    const k = DIRECTIONS.indexOf(ref.dir) + 1;
+    if (
+      k < stage &&
+      a.mechanicId !== CARDS_KNOW &&
+      a.mechanicId !== CARD_MECHANIC[stage as 1 | 2 | 3 | 4]
+    ) {
+      const xs = lastN([...(checks.get(k) ?? []), ok], CARDS.ROLLBACK_WINDOW);
+      checks.set(k, xs);
+      const fails = xs.filter((x) => !x).length;
+      if (xs.length >= CARDS.ROLLBACK_MIN && fails / xs.length > CARDS.ROLLBACK_FAIL_SHARE) {
+        refresh = { resume: stage, resumeLatest: latest, answers: [] };
+        stage = k as CardStage;
+        latest = new Map();
+        checks.delete(k);
+      }
+      continue;
+    }
     if (stage === 5 || a.mechanicId !== CARD_MECHANIC[stage]) continue;
-    const id = parseCardRef(a.itemRef)?.cardId as string;
-    latest.set(id, { ok: a.result === 'correct', ms: a.responseMs });
+    latest.set(ref.cardId, { ok, ms: a.responseMs });
     if (passed(latest, cards.length, stage === 4)) {
       stage = (stage + 1) as CardStage;
       latest = new Map();
@@ -110,8 +171,16 @@ export function cardStageOf(
   }
   if (b < boosts.length && stage < 4) jump();
   const flat = new Map([...latest].map(([id, l]) => [id, l.ok]));
+  const rs = refresh as RefreshState | null;
   return {
     stage,
+    refresh: rs
+      ? {
+          resume: rs.resume,
+          answered: rs.answers.length,
+          known: lastN(rs.answers, CARDS.REFRESH_COUNT).filter(Boolean).length,
+        }
+      : null,
     known: [...flat.values()].filter(Boolean).length,
     latest: flat,
     started: mine.length > 0,
@@ -146,6 +215,7 @@ export function cardsOverview(
 /** Доля пути: этапы 1–4 по 25%, внутри этапа — по «знаю». */
 export function pathShare(p: CardsProgress): number {
   if (p.cards.length === 0) return 0;
+  if (p.info.refresh) return (p.info.refresh.resume - 1) / 4;
   if (p.info.stage === 5) return 1;
   const inStage = Math.min(1, p.info.known / Math.ceil(p.cards.length * CARDS.PASS_SHARE));
   return (p.info.stage - 1 + inStage) / 4;

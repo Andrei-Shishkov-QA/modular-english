@@ -122,8 +122,11 @@ describe('карточки: занятие', () => {
     expect(face.dataset['leaving']).toBeUndefined();
   });
 
-  it('ⓘ объясняет этап; ✕ → итог; «Закончить» → список', async () => {
-    await mount({ view: 'lesson', mode: 'normal' });
+  it('ⓘ объясняет этап; ✕ — сразу выход без итога, вернулся — та же карточка', async () => {
+    const core = await mount();
+    const items = await screen.findAllByTestId('construction');
+    fireEvent.click(items.find((i) => i.textContent?.includes('to be + adjective')) as HTMLElement);
+    fireEvent.click(await screen.findByTestId('study'));
     await screen.findByTestId('flashcard');
     fireEvent.click(screen.getByTestId('stage-pill'));
     expect(screen.getByTestId('stage-explain').textContent).toContain('Звучит английская фраза');
@@ -131,46 +134,58 @@ describe('карточки: занятие', () => {
     fireEvent.click(screen.getByTestId('dunno'));
     flyAway();
     await screen.findByTestId('reveal');
+    fireEvent.click(screen.getByTestId('listen-again'));
+    const said = speech.spoken.at(-1)?.text;
     fireEvent.click(screen.getByTestId('stop'));
-    expect((await screen.findByTestId('summary-counts')).textContent).toBe(
-      'Карточек: 1 · знаю: 0 · не знаю: 1',
-    );
-    fireEvent.click(screen.getByTestId('finish'));
-    expect(await screen.findByTestId('construction-list')).toBeTruthy();
+    await screen.findByTestId('construction-card');
+    expect(screen.queryByTestId('summary')).toBeNull();
+    expect(await attempts(core)).toHaveLength(1);
+    fireEvent.click(screen.getByTestId('study'));
+    await screen.findByTestId('flashcard');
+    await waitFor(() => expect(speech.spoken.at(-1)?.text).toBe(said));
+    expect(screen.getByTestId('cards-count').textContent).toBe('1');
   });
 
-  it('время вышло → итог после текущей карточки; «Ещё 3 минуты» продолжает', async () => {
+  it('порция: после N карточек — итог; «Ещё порцию» продолжает; порцию меняют чипом', async () => {
     await mount({ view: 'lesson', mode: 'short' });
-    await reveal();
-    svc.clock.advance(6 * 60_000);
-    fireEvent.click(screen.getByTestId('know'));
-    flyAway();
-    await screen.findByTestId('summary');
-    fireEvent.click(screen.getByTestId('extend'));
+    await screen.findByTestId('flashcard');
+    fireEvent.click(screen.getByTestId('portion-chip'));
+    fireEvent.click(screen.getByTestId('portion-custom'));
+    fireEvent.change(screen.getByTestId('portion-input'), { target: { value: '5' } });
+    for (let i = 0; i < 5; i++) {
+      await reveal();
+      fireEvent.click(screen.getByTestId('know'));
+      flyAway();
+    }
+    expect((await screen.findByTestId('summary-counts')).textContent).toBe(
+      'Карточек: 5 · знаю: 5 · не знаю: 0',
+    );
+    fireEvent.click(screen.getByTestId('more'));
     expect(await screen.findByTestId('flashcard')).toBeTruthy();
+    expect(screen.getByTestId('cards-count').textContent).toBe('0');
   });
 });
 
 describe('карточки: список и карточка конструкции', () => {
-  it('список: be-adj «Новая», следующая закрыта; путь — 5 шагов карточек', async () => {
+  it('список: be-adj «Новая», следующая закрыта; практика — 4 этапа с прогрессом', async () => {
     await mount();
     const items = await screen.findAllByTestId('construction');
-    const be = items.find((i) => i.textContent?.includes('Какой ты'));
-    expect(be?.textContent).toContain('Новая');
+    const be = items.find((i) => i.textContent?.includes('to be + adjective'));
+    expect(be?.getAttribute('aria-label')).toContain('Новая');
     expect(items[1]?.dataset['locked']).toBe('true'); // откроется после этапа 1 первой
     fireEvent.click(be as HTMLElement);
     const stages = await screen.findByTestId('card-stages');
     expect(stages.textContent).toContain('На слух');
     expect(stages.textContent).toContain('Вперемешку');
-    expect(screen.getByTestId('card-note').textContent).toContain('32 из 40');
+    expect(stages.textContent).toContain('0 / 32');
     fireEvent.click(screen.getByTestId('study'));
-    expect((await screen.findByTestId('stage-pill')).textContent).toContain('Какой ты');
+    expect((await screen.findByTestId('stage-pill')).textContent).toContain('to be + adjective');
   });
 
   it('«Я это знаю»: 10 карточек по-английски, 8+ «знаю» быстро → сразу этап 4', async () => {
     const core = await mount();
     const items = await screen.findAllByTestId('construction');
-    fireEvent.click(items.find((i) => i.textContent?.includes('Какой ты')) as HTMLElement);
+    fireEvent.click(items.find((i) => i.textContent?.includes('to be + adjective')) as HTMLElement);
     fireEvent.click(await screen.findByTestId('know-it'));
     for (let i = 0; i < 10; i++) {
       await reveal(1500);
@@ -186,5 +201,37 @@ describe('карточки: список и карточка конструкц�
         screen.getByTestId('card-stages').querySelector('[class*="here"]')?.textContent,
       ).toContain('Вперемешку'),
     );
+  });
+
+  it('«Учу A1 ▾»: уровень меняется сразу и сохраняется; выше A1 невыученные A1 — долг', async () => {
+    await mount();
+    await screen.findAllByTestId('construction');
+    expect(screen.queryByTestId('debt')).toBeNull();
+    fireEvent.click(screen.getByTestId('level-chip'));
+    fireEvent.click(screen.getByTestId('level-B1'));
+    expect((await screen.findByTestId('debt')).textContent).toContain('Долг A1: 10');
+    expect(screen.getByTestId('level-chip').textContent).toContain('B1');
+    unmount?.();
+    await mount();
+    expect((await screen.findByTestId('level-chip')).textContent).toContain('B1');
+  });
+
+  it('«Повторение»: нечего повторять — подсказка; после занятия — «Начать» ведёт в порцию', async () => {
+    await mount();
+    fireEvent.click(await screen.findByTestId('review-open'));
+    expect(await screen.findByTestId('review-empty')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('review-back'));
+    const items = await screen.findAllByTestId('construction');
+    fireEvent.click(items[0] as HTMLElement);
+    fireEvent.click(await screen.findByTestId('study'));
+    await reveal();
+    fireEvent.click(screen.getByTestId('know'));
+    flyAway();
+    await screen.findByTestId('reveal');
+    fireEvent.click(screen.getByTestId('stop'));
+    fireEvent.click(await screen.findByTestId('card-back'));
+    fireEvent.click(await screen.findByTestId('review-open'));
+    fireEvent.click(await screen.findByTestId('review-start'));
+    expect(await screen.findByTestId('flashcard')).toBeTruthy();
   });
 });

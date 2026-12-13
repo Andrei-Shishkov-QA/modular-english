@@ -1,0 +1,230 @@
+/* Экраны v0.3 (ADR-0025): карточка конструкции, теория, этапы, «Повторение». */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.link {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.title {
+  margin: 0.6rem 0 0.15rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.box {
+  margin-top: 1rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.acc > summary,
+.accRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.acc > summary::-webkit-details-marker {
+  display: none;
+}
+
+.acc > summary::after {
+  content: '▾';
+  color: var(--muted);
+}
+
+.acc[open] > summary::after {
+  content: '▴';
+}
+
+.inner {
+  border-top: 1px solid var(--line);
+}
+
+.inner .acc + .acc,
+.inner .acc + .accRow {
+  border-top: 1px solid var(--line);
+}
+
+.body {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0 0 0.9rem;
+}
+
+.formula {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--bg);
+  color: var(--accent);
+  font-family: ui-monospace, monospace;
+  font-size: 0.88rem;
+}
+
+.use {
+  display: grid;
+  gap: 0.2rem;
+  min-height: 3.2rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--bg);
+}
+
+.useLabel {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.ex {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.step {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.6rem;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.cta {
+  width: 100%;
+  min-height: 3.2rem;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.label {
+  margin: 1.2rem 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.stages {
+  padding: 0.2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.stageRow {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stageRow:last-child {
+  border-bottom: 0;
+}
+
+.stageTop {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stageRow.off {
+  color: var(--muted);
+}
+
+.stageRow.here .stageTop {
+  font-weight: 600;
+}
+
+.track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.track span {
+  display: block;
+  height: 4px;
+  background: var(--accent);
+}
+
+.center {
+  display: block;
+  margin: 0.8rem auto 0;
+}
+
+.input {
+  width: 100%;
+  min-height: 2.6rem;
+  margin-top: 0.5rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.4rem;
+}
+
+.panel {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}

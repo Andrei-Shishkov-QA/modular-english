@@ -6,10 +6,30 @@
   "priority": 10,
   "frequency": "core",
   "title": "Пообещать или решить сразу",
+  "name": "will (future)",
+  "subtitle": "Решить сейчас или пообещать",
   "grammar": "will + глагол",
   "formula": "кто + will + действие",
   "meaning": "Обещать или решить сейчас, что сделаю.",
   "explanation": "will + глагол без to: I'll check the logs. Отрицание — won't, вопрос — перестановкой: Will you help?",
+  "uses": [
+    {
+      "label": "решение",
+      "en": "I'll take it."
+    },
+    {
+      "label": "обещание",
+      "en": "I'll call you later."
+    },
+    {
+      "label": "просьба",
+      "en": "Will you help me?"
+    },
+    {
+      "label": "отказ",
+      "en": "I won't tell anyone."
+    }
+  ],
   "variants": [
     {
       "id": "cx.will.base",

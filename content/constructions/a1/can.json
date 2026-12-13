@@ -13,10 +13,38 @@
     }
   ],
   "title": "Что ты умеешь и можешь",
+  "name": "can + verb",
+  "subtitle": "Умею, могу, можно ли",
   "grammar": "can + глагол",
   "formula": "кто + can + действие",
   "meaning": "Умею, могу, можно ли.",
   "explanation": "После can глагол без to и без -s: he can swim. Вопрос — перестановкой: Can I pay by card? Прошедшее — could.",
+  "uses": [
+    {
+      "label": "умение",
+      "en": "I can swim."
+    },
+    {
+      "label": "возможность",
+      "en": "We can meet tomorrow."
+    },
+    {
+      "label": "просьба",
+      "en": "Can you help me?"
+    },
+    {
+      "label": "разрешение",
+      "en": "Can I pay by card?"
+    },
+    {
+      "label": "не могу",
+      "en": "I can't hear you."
+    },
+    {
+      "label": "прошлое",
+      "en": "I couldn't sleep."
+    }
+  ],
   "variants": [
     {
       "id": "cx.can.base",

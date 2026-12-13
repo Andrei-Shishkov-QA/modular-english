@@ -66,4 +66,17 @@ export const CARDS = {
   /** «Я это знаю»: карточек «по-английски»; проходит при PASS_SHARE и медиане ≤ KNOW_MEDIAN_MS. */
   KNOW_TEST: 10,
   KNOW_MEDIAN_MS: 5000,
+  /**
+   * Откат этапа (ADR-0025): в повторениях пройденного направления смотрим последние
+   * ROLLBACK_WINDOW ответов; если их не меньше ROLLBACK_MIN и «не знаю» больше
+   * ROLLBACK_FAIL_SHARE — конструкция возвращается на этот этап.
+   */
+  ROLLBACK_WINDOW: 10,
+  ROLLBACK_MIN: 6,
+  ROLLBACK_FAIL_SHARE: 0.3,
+  /** Возврат после отката: из последних REFRESH_COUNT ответов этапа «знаю» ≥ PASS_SHARE. */
+  REFRESH_COUNT: 10,
+  /** После перерыва дольше BREAK_DAYS дней разогрев длиннее: WARMUP_AFTER_BREAK карточек. */
+  BREAK_DAYS: 3,
+  WARMUP_AFTER_BREAK: 10,
 } as const;

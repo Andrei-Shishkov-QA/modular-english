@@ -2,15 +2,11 @@ import type { ModuleManifest } from '@core/api';
 import { bundledPacks } from '@core/content/bundled';
 import { startModule, type ModuleState } from '@core/modules/host';
 import { GOOGLE_KEY, selectedAsr } from './recognition';
-import { voicedSpeech } from '@core/speech/voices';
 import { manifest as constructions } from '@modules/constructions/manifest';
 import type { App } from './boot';
 
 /** Модули приложения (ADR-0004): новый модуль — новая строка здесь. */
 export const MANIFESTS: readonly ModuleManifest[] = [constructions];
-
-/** Ключ настройки устройства с выбранным голосом (ADR-0009). */
-export const VOICE_KEY = 'voiceId';
 
 const log = {
   warn: (m: string, x?: unknown) => console.warn(m, x ?? ''),
@@ -32,7 +28,7 @@ export function moduleFor(app: App, id: string): Promise<ModuleState> {
           user: app.core.forUser(userId),
           clock: app.platform.clock,
           random: app.platform.random,
-          speech: raw ? voicedSpeech(raw, () => app.core.deviceSettings.get(VOICE_KEY)) : undefined,
+          speech: raw,
           recognition: selectedAsr(
             app.platform.asrEngines(() => app.core.deviceSettings.get<string>(GOOGLE_KEY)),
             app.core.deviceSettings,

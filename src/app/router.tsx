@@ -3,7 +3,6 @@ import type { App } from './boot';
 import { DevData } from './screens/DevData';
 import { Home } from './screens/Home';
 import { ModuleScreen } from './screens/ModuleScreen';
-import { VoiceSettings } from './screens/VoiceSettings';
 import { Words } from './screens/Words';
 import { GOOGLE_KEY } from './recognition';
 import { RecognitionSettings } from './screens/RecognitionSettings';
@@ -47,8 +46,6 @@ export function Router({ app }: { app: App }) {
       );
     case '/settings':
       return <Settings app={app} />;
-    case '/settings/voice':
-      return <VoiceSettings app={app} />;
     case '/settings/asr': // распознавание речи (ADR-0020)
     case '/dev/asr':
       return (

@@ -77,6 +77,14 @@
       "type": "string",
       "minLength": 1
     },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1
+    },
     "grammar": {
       "type": "string",
       "minLength": 1
@@ -92,6 +100,29 @@
     "explanation": {
       "type": "string",
       "minLength": 1
+    },
+    "uses": {
+      "minItems": 2,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label",
+          "en"
+        ],
+        "additionalProperties": false
+      }
     },
     "variants": {
       "minItems": 1,

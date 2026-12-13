@@ -12,7 +12,8 @@ build() { # ветка, папка на сайте, канал
   (
     cd "$dir"
     npm ci --no-audit --no-fund
-    # Проба озвучки: только первые фразы (этап 1) — до решения Андрея.
+    # Озвучка (ADR-0025): то, что звучит в приложении — карточки и примеры, целиком.
+    # У старой ветки main нет нового режима: там --first даёт карточки + первые фразы.
     node scripts/tts/list-phrases.ts --first > "../$ref-phrases.json"
     VITE_CHANNEL=$channel npm run build
   )
@@ -32,7 +33,7 @@ for f in sys.argv[1:]:
         if p['key'] not in seen: seen.add(p['key']); out.append(p)
 json.dump(out, sys.stdout)
 PY
-python3 scripts/tts/google_tts.py _work/phrases.json ".tts-cache/$voice" "$voice" --limit 40
+python3 scripts/tts/google_tts.py _work/phrases.json ".tts-cache/$voice" "$voice"
 
 python3 - "$voice" <<'PY'
 import json, os, shutil, sys

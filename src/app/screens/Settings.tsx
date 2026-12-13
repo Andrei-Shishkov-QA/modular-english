@@ -5,6 +5,7 @@ import { Page } from '@ui/Page';
 import type { App } from '../boot';
 import { applyLook, DEFAULT_LOOK, loadLook, saveLook, SCHEMES, THEMES, type Look } from '../theme';
 import { BackupPanel } from './BackupPanel';
+import { SpeedSetting } from './SpeedSetting';
 import styles from './Home.module.css';
 import s from './Settings.module.css';
 
@@ -68,10 +69,8 @@ export function Settings({ app }: { app: App }) {
       </div>
 
       <h2 class={styles['h2']}>Звук и микрофон</h2>
+      <SpeedSetting app={app} />
       <nav class={s['links']}>
-        <a href="#/settings/voice" data-testid="voice-link">
-          Голос озвучки
-        </a>
         <a href="#/settings/asr" data-testid="asr-link">
           Распознавание речи
         </a>

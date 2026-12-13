@@ -4,6 +4,7 @@ import type { SettingsScope } from '@core/settings/settings';
 import type { Auth, ProfileStore, User } from '@ports/auth';
 import { createLocalAuth } from '@services/web/auth';
 import type { Platform } from './platform';
+import { SPEED_KEY } from './speed';
 
 /** Всё, что нужно экранам: сервисы, ядро, вход и текущий пользователь. */
 export interface App {
@@ -35,5 +36,7 @@ export async function boot(platform: Platform, appVersion: string): Promise<App>
   const auth = await createLocalAuth(profileStore(core.deviceSettings), core.newId);
   const user = auth.currentUser();
   await core.forUser(user.id).sessions.abandonStale();
+  const rate = await core.deviceSettings.get<number>(SPEED_KEY);
+  if (typeof rate === 'number') platform.speech?.setRate?.(rate);
   return { platform, core, auth, user: signal(user), dataVersion: signal(0) };
 }

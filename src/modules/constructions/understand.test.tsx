@@ -48,7 +48,7 @@ const history = (core: Awaited<ReturnType<typeof openCore>>) =>
 
 async function openBeAdj() {
   const items = await screen.findAllByTestId('construction');
-  fireEvent.click(items.find((i) => i.textContent?.includes('Какой ты')) as HTMLElement);
+  fireEvent.click(items.find((i) => i.textContent?.includes('to be + adjective')) as HTMLElement);
   return screen.findByTestId('understand-block');
 }
 
@@ -85,10 +85,11 @@ const answerFor = (chips: string[]) =>
   answers[chips.find((c) => c in answers) as string] as string[];
 
 describe('«Понять»', () => {
-  it('карточка: справка свёрнута, три шага с числом заданий', async () => {
+  it('карточка: теория свёрнута, внутри справка и три шага с числом заданий', async () => {
     await mount();
     const block = await openBeAdj();
-    expect(screen.getByTestId('u-info').hasAttribute('open')).toBe(false);
+    expect(screen.getByTestId('theory').hasAttribute('open')).toBe(false);
+    expect(screen.getByTestId('u-info').textContent).not.toBe('');
     expect(block.textContent).toContain('Выбери шаблон');
     expect(screen.getByTestId('u-step-quiz').textContent).toContain('40 заданий');
   });

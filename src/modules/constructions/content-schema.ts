@@ -91,12 +91,22 @@ export const constructionSchema = z.strictObject({
     .optional(),
   /** Название человеческими словами: «Какой ты: готов, занят» (v0.2). */
   title: z.string().min(1),
+  /** Название, как в учебниках: «to be + adjective» (ADR-0025) — главное на экранах. */
+  name: z.string().min(1).optional(),
+  /** Одна строка по-русски под названием: «Сказать, какой кто-то или что-то». */
+  subtitle: z.string().min(1).optional(),
   /** Грамматическое название: «be + прилагательное». */
   grammar: z.string().min(1).optional(),
   /** Формула простыми словами для карточки: «кто + am / is / are + какой». */
   formula: z.string().min(1).optional(),
   meaning: z.string().min(1),
   explanation: z.string().min(1),
+  /** «Что можно сказать» (ADR-0025): варианты употребления, 2–6, плашками 2×N. */
+  uses: z
+    .array(z.strictObject({ label: z.string().min(1), en: z.string().min(1) }))
+    .min(2)
+    .max(6)
+    .optional(),
   variants: z.array(variantSchema).min(1),
   note: z.string().optional(),
 });

@@ -5,8 +5,8 @@ import ls from './lesson.module.css';
 import s from './cards.module.css';
 import { ASK, cardStageText } from './card-stage-texts.ts';
 
-/** Короткое имя конструкции для плашки: «Какой ты: готов, занят» → «Какой ты». */
-export const shortTitle = (c: Construction) => c.title.split(':')[0]?.trim() ?? c.title;
+/** Имя конструкции для плашки: как в учебниках (ADR-0025), иначе короткое русское. */
+export const shortTitle = (c: Construction) => c.name ?? c.title.split(':')[0]?.trim() ?? c.title;
 
 /** Плашка над карточкой: конструкция · этап; ⓘ — что делать (макет). */
 export function StagePill({ item }: { item: CardItem }) {
@@ -59,7 +59,7 @@ export function NewStage({ change, onNext }: { change: StageChange; onNext: () =
   const next = cardStageText(change.to);
   return (
     <section class={ls['card']} data-testid="new-stage">
-      <p class={ls['meta']}>{change.construction.title}</p>
+      <p class={ls['meta']}>{shortTitle(change.construction)}</p>
       <h2>
         {change.to === 5 ? 'Конструкция выучена!' : `Этап ${next.n}: ${next.name.toLowerCase()}`}
       </h2>

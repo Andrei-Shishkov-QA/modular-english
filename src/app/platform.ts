@@ -14,8 +14,7 @@ import { createRecorder } from '@services/web/utterance';
 import { createWebMic } from '@services/web/mic';
 import { createWebNetwork } from '@services/web/network';
 import { createWebRandom } from '@services/web/random';
-import { createRecordedSpeech } from '@services/web/recorded-speech';
-import { createWebSpeech } from '@services/web/speech';
+import { createRecordedSpeech, type RecordedSpeech } from '@services/web/recorded-speech';
 import { createWebStorage } from '@services/web/storage';
 
 /**
@@ -29,8 +28,8 @@ export interface Platform {
   random: Random;
   files: Files;
   network: Network;
-  /** Необязательный сервис: может отсутствовать (правило 6). */
-  speech: Speech | undefined;
+  /** Необязательный сервис: может отсутствовать (правило 6). Только записи Google (ADR-0025). */
+  speech: (Speech & { setRate?: RecordedSpeech['setRate'] }) | undefined;
   /** Необязательный: начало речи по громкости (C-91). */
   mic: Mic | undefined;
   /** Движки распознавания (ADR-0020): Google (ключ из настроек устройства) и Apple, если есть. */
@@ -38,7 +37,6 @@ export interface Platform {
 }
 
 export function createPlatform(): Platform {
-  const speech = createWebSpeech();
   const mic = createWebMic();
   return {
     storage: createWebStorage(),
@@ -46,8 +44,8 @@ export function createPlatform(): Platform {
     random: createWebRandom(),
     files: createWebFiles(),
     network: createWebNetwork(),
-    // Фразы курса — записанным нейроголосом, остальное — голосом телефона (ADR-0018).
-    speech: createRecordedSpeech({ base: speech, baseUrl: import.meta.env.BASE_URL }),
+    // Только записанный нейроголос Google, голоса телефона нет (ADR-0018, ADR-0025).
+    speech: createRecordedSpeech({ baseUrl: import.meta.env.BASE_URL }),
     mic: mic.isAvailable() ? mic : undefined,
     asrEngines: (() => {
       // Один микрофон на все движки: iPhone спрашивает разрешение один раз.

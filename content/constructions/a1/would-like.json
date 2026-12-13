@@ -6,10 +6,30 @@
   "priority": 8,
   "frequency": "common",
   "title": "Вежливо попросить",
+  "name": "would like",
+  "subtitle": "Вежливо попросить или предложить",
   "grammar": "would like (I'd like…, Would you like…?)",
   "formula": "кто + would like + что или to + действие",
   "meaning": "Вежливо попросить или предложить.",
   "explanation": "I'd like = I would like, вежливое «хочу». Would you like…? — вежливое предложение.",
+  "uses": [
+    {
+      "label": "попросить",
+      "en": "I'd like a coffee."
+    },
+    {
+      "label": "хочу сделать",
+      "en": "I'd like to ask a question."
+    },
+    {
+      "label": "предложить",
+      "en": "Would you like some tea?"
+    },
+    {
+      "label": "вопрос",
+      "en": "What would you like?"
+    }
+  ],
   "variants": [
     {
       "id": "cx.would-like.noun",
